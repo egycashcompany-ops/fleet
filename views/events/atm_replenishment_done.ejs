@@ -1,0 +1,829 @@
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATM Replenishment Done</title>
+  <link rel="icon" type="image/x-icon" href="\atm.png">
+  <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+      <!--  Flatpickr  -->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/themes/dark.css">
+    
+
+  <style>
+    .form-grid {
+  display: grid;
+  grid-template-columns: 150px 130px 250px 200px 210px 200px 200px 205px 120px  ;
+  gap: 10px;
+}
+
+.form-grid3 {
+  display: grid;
+  grid-template-columns: 180px 180px 180px 200px;
+  gap: 10px;
+}
+
+.export-btns {
+      direction: ltr;
+    }
+
+    .export-btns button {
+      margin-right: 10px;
+      
+    }
+
+table {
+      width: 100%;
+      border-collapse: separate; /* Don't collapse */
+      border-spacing: 0;
+      margin-bottom: 20px;
+    }
+   td {
+      
+      
+      padding: 8px;
+      text-align: left;
+      background-color: transparent;
+      border-top: 1px solid #d8d8d8;
+      border-bottom: 1px solid #d8d8d8;
+      border-right: 1px solid #d8d8d8;
+      border-left: 1px solid #d8d8d8;
+      
+    }
+table th:first-child {
+  /* Apply a left border on the first <td> or <th> in a row */
+  border-left: 1px solid #d8d8d8;
+}
+    
+    th {
+      
+      /* border: 1px solid #d8d8d8; */
+      padding: 8px;
+      text-align: left;
+      background-color: #ffffff;
+      border-top: 1px solid #d8d8d8;
+      border-bottom: 1px solid #d8d8d8;
+      border-right: 1px solid #d8d8d8;
+      border-left: 1px solid #d8d8d8;
+    }
+
+
+    .export-btns button {
+      margin-right: 10px;
+    }
+
+    
+    .edit-btn {
+      color: black;
+      border: none;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+
+    }
+
+    
+    .edit-btn3 {
+      color: green;
+      border: none;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+
+    }
+
+
+    .edit-btn2 {
+      color: red;
+      border: none;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgb(0,0,0);
+      background-color: rgba(0,0,0,0.7);
+      padding-top: 10%;
+    }
+    .modal-content {
+  background-color: rgba(255, 255, 255, 0.1); 
+  backdrop-filter: blur(10px); 
+  -webkit-backdrop-filter: blur(10px); 
+  margin:  5% auto;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2); 
+  width: 99%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+  border-radius: 10px; 
+ 
+}
+
+    .filter-select {
+      width: 100%;
+    }
+
+
+
+    .form-contain03033 {
+  max-width: 1760px;
+  direction: ltr;
+  margin: 20px 0px 0px 0px;
+  background: #e7e7e7;
+  border-radius: 10px;
+  border-color: #333;
+  border-style: solid;
+  border-width: 1px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 10px;
+  font-size: 18px;
+  font-family: mainfonts;
+  font-weight: bold;
+}
+.form-contain000 {
+  max-width: 291px;
+  margin: 10px 0px 0px auto;
+  background: #e7e7e7;
+  border-radius: 10px;
+  border-color: #333;
+  border-style: solid;
+  border-width: 1px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 10px;
+  font-size: 18px;
+  font-family: mainfonts;
+  font-weight: bold;
+}
+    
+</style>
+  
+</head>
+<body>
+
+<div class="navigation">
+  <div class="toggle"></div>
+  <div class="fullscreen">
+    <i class="sicon" onclick="openFullscreen();"><ion-icon name="resize-outline"></ion-icon></i>
+  </div>
+  <div class="fullscreen active">
+    <i class="sicon" onclick="closeFullscreen();"><ion-icon name="close-circle-outline"></ion-icon></i>
+  </div>
+  <ul>
+         
+    <!-- ============= atm_replenishment ============= -->
+    <li class="list">
+      <a href="/atm_replenishment">
+        <span class="icon"><ion-icon name="cash-outline"></ion-icon></span>
+        <span class="title" >Replenish</span>
+      </a>
+    </li>
+    <!-- ============= atm_replenishment_done ============= -->
+    <li class="list active">
+      <a href="/">
+        <span class="icon"><ion-icon name="checkbox"></ion-icon></span>
+        <span class="title">R- Done</span>
+      </a>
+    </li>
+    <!-- ============= atm_maintenance ============= -->
+    <li class="list">
+      <a href="/atm_maintenance">
+        <span class="icon"><ion-icon src="/icons/build-outline.svg"></ion-icon></span>
+        <span class="title" >Mainten</span>
+      </a>
+    </li>
+    <!-- ============= atm_maintenance_done ============= -->
+    <li class="list">
+      <a href="/atm_maintenance_done">
+        <span class="icon"><ion-icon name="checkbox"></ion-icon></span>
+        <span class="title">M- Done</span>
+      </a>
+    </li>
+    <!-- ============= reports_atm ============= -->
+    <li class="list">
+      <a href="/reports_atm">
+        <span class="icon"><ion-icon name="stats-chart"></ion-icon></span>
+        <span class="title">Reports</span>
+      </a>
+    </li>
+    <!-- ============= data_edit_atm ============= -->
+    <li class="list">
+      <a href="/data_edit_atm">
+        <span class="icon"><ion-icon name="server-outline"></ion-icon></span>
+        <span class="title">Data</span>
+      </a>
+    </li>
+    <!-- ============= login ============= -->
+    <li class="list">
+      <form action="/login" class="action_btnn1" method="get">
+      <a href="/login">
+        
+        <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+        <span class="title">خروج</span>
+        <input class="textx160" type="number" value="1" id="logout_val" name="logout_val"/>
+      
+      </a>
+    </form>
+    </li>
+
+  </ul>
+  
+</div>
+
+<div class="main">
+<div class="header">
+  <h1>ATM Replenishment Done</h1>
+
+  <div class="headerTitle" >
+    <h1 class="h1" style="left: 150px;"><%= user_data.user %></h1>
+  </div>
+
+  <span class="title" style="left: 150px;">
+
+    
+
+    <ion-icon name="person-circle"></ion-icon>
+    <a href="/home" style="text-decoration:none">
+    <ion-icon name="home"></ion-icon>
+  </a>
+  
+  </span>
+  <img style=" position: absolute; height: 30px; top: 20px; left: 20px; " src="\logo2.png" style="text-decoration:none">
+  
+</div>
+
+
+<form name="atm_replenishment" action="/atm_replenishment"  class="action_btnn105" method="POST">
+  <input type="text" name="user_name" style="display: none;" value="<%= user_data.user %>" />
+  <div class="form-contain000">
+    <div class="form-grid3">
+      <!-- <div class="form-group">
+        <label for="mach_num">كود ماكينات الـ ATM</label>
+        <textarea id="mach_num" name="mach_num" style="width: 180px; text-align: center;padding: 10px;width: 180px;text-align: center;font-size: 20px;height: 60px;border: 1px solid #ccc;border-radius: 10px;font-family: mainfonts;" onfocusout="mainBankValidation_fromBranch()" placeholder="كود الماكينات" required></textarea>
+    </div>
+      <div class="form-group">
+        <label for="Schedule0">Schedule Time</label>
+        <textarea type="text" id="Schedule0" name="Schedule0" style="width: 180px; text-align: center;padding: 10px;width: 180px;text-align: center;font-size: 20px;height: 60px;border: 1px solid #ccc;border-radius: 10px;font-family: mainfonts;" onfocusout="mainBankValidation_fromBranch()" placeholder="Schedule Time " ></textarea>
+      </div> -->
+      <div class="form-group">
+        <label for="mach_num">  توقيت ATM</label>
+        <input type="date" id="mach_num0" name="mach_num0" style="width: 180px; text-align: center;" onfocusout="mainBankValidation_fromBranch()" placeholder="كود الماكينات" >
+      </div>
+      <div class="submit-button" style="width: 80px;">
+        <button type="submit" id="sub_one">إضافة</button>
+      </div>
+    </div>
+  </div>
+</form>
+<% if (machs_arr_not_found.length > 0) {%>
+<h1 id="alert_area" style="margin-right: 900px; margin-top: 50px; position: absolute; color: red; opacity: 1; visibility: visible; transition: height 0s, opacity 300ms ease-in-out; "><span id="alert_data"><%=machs_arr_not_found%></span> هذه الماكينات غير موجودة</h1>
+<%}%>
+<div class="export-btns" title="Export To Excel" style="padding-top: 90px;">
+  <!-- <button onclick="exportToCSV()">Export to CSV</button> -->
+  <!-- <button onclick="exportToExcel()">Export to Excel</button> -->
+  <!-- <ion-icon name="download-outline" class="download00" onclick="exportToExcel()"></ion-icon> -->
+  <svg onclick="exportToExcel()" style="position: relative; cursor: pointer;"  xmlns="http://www.w3.org/2000/svg" height="40" width="60" viewBox="-343.4625 -532.5 2976.675 3195"><path d="M1437.75 1011.75L532.5 852v1180.393c0 53.907 43.7 97.607 97.607 97.607h1562.036c53.907 0 97.607-43.7 97.607-97.607V1597.5z" fill="#185C37"/><path d="M1437.75 0H630.107C576.2 0 532.5 43.7 532.5 97.607V532.5l905.25 532.5L1917 1224.75 2289.75 1065V532.5z" fill="#21A366"/><path d="M532.5 532.5h905.25V1065H532.5z" fill="#107C41"/><path d="M1180.393 426H532.5v1331.25h647.893c53.834-.175 97.432-43.773 97.607-97.607V523.607c-.175-53.834-43.773-97.432-97.607-97.607z" opacity=".1"/><path d="M1127.143 479.25H532.5V1810.5h594.643c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z" opacity=".2"/><path d="M1127.143 479.25H532.5V1704h594.643c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z" opacity=".2"/><path d="M1073.893 479.25H532.5V1704h541.393c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z" opacity=".2"/><linearGradient gradientTransform="matrix(1 0 0 -1 0 2132)" y2="404.982" x2="967.987" y1="1729.018" x1="203.513" gradientUnits="userSpaceOnUse" id="a"><stop offset="0" stop-color="#18884f"/><stop offset=".5" stop-color="#117e43"/><stop offset="1" stop-color="#0b6631"/></linearGradient><path d="M97.607 479.25h976.285c53.907 0 97.607 43.7 97.607 97.607v976.285c0 53.907-43.7 97.607-97.607 97.607H97.607C43.7 1650.75 0 1607.05 0 1553.143V576.857c0-53.907 43.7-97.607 97.607-97.607z" fill="url(#a)"/><path d="M302.3 1382.264l205.332-318.169L319.5 747.683h151.336l102.666 202.35c9.479 19.223 15.975 33.494 19.49 42.919h1.331a798.667 798.667 0 0121.3-44.677L725.371 747.79H864.3l-192.925 314.548L869.2 1382.263H721.378L602.79 1160.158a186.298 186.298 0 01-14.164-29.66h-1.757a140.458 140.458 0 01-13.739 28.755l-122.102 223.011z" fill="#FFF"/><path d="M2192.143 0H1437.75v532.5h852V97.607C2289.75 43.7 2246.05 0 2192.143 0z" fill="#33C481"/><path d="M1437.75 1065h852v532.5h-852z" fill="#107C41"/></svg>
+</div>
+
+<div class="material05050">
+  <table id="transactionTable" style="direction: ltr;">
+    <thead style="position: sticky; top: 0; z-index: 10;" id="thead_thead">
+      <tr>
+        <th style="width: 10px; background-color: #ffffff;">Close</th>
+        <th style="width: 100px;">Bank<br><select class="filter-select" onchange="filterTable(1)"><option value="">All</option></select></th>
+        <th style="width: 60px;">ID<br><select class="filter-select" onchange="filterTable(2)"><option value="">All</option></select></th>
+        <th style="width: 240px;">ATM Name<br><select class="filter-select" onchange="filterTable(3)"><option value="">All</option></select></th>
+        <th>Schedule Time<br><select class="filter-select" onchange="filterTable(4)"><option value="">All</option></select></th>
+        <th style="width: 150px;">Area<br><select class="filter-select" onchange="filterTable(5)"><option value="">All</option></select></th>
+        <th style="width: 220px;">Open Time<br><select class="filter-select" onchange="filterTable(6)"><option value="">All</option></select></th>
+        <th style="width: 220px;">Close Time<br><select class="filter-select" onchange="filterTable(7)"><option value="">All</option></select></th>
+        <th style="width: 140px;">Taken Time<br><select class="filter-select" onchange="filterTable(8)"><option value="">All</option></select></th>
+        <th>Leader Name<br><select class="filter-select" onchange="filterTable(9)"><option value="">All</option></select></th>
+        <th>Closed By<br><select class="filter-select" onchange="filterTable(10)"><option value="">All</option></select></th>
+        <!-- <th style="width: 60px;">Actions</th> -->
+      </tr>
+    </thead>
+    
+  <tbody>
+
+       
+      <% machs_rep.forEach(mach_rep => {%>
+        <% if(mach_rep.end == 1){%>
+      <tr style="background-color: rgb(219, 255, 219);">
+        <td style="text-align: center;"><img src="\done.png" width="50px"></td>
+        
+        <td style="text-align: center; "><%= mach_rep.bank%></td>
+        <td style="padding-right: 20px; padding-left: 20px; text-align: center;"><%= mach_rep.mach_id%></td>
+        <td><%= mach_rep.name%></td>
+        <td><%= mach_rep.schedule_time%></td>
+        <td style="text-align: center;"><%= mach_rep.area%></td>
+
+        <td> <%if (mach_rep.open_time !=null) {%><%= mach_rep.open_time.getUTCDate().toString().padStart(2, '0'); %>-<%= (mach_rep.open_time.getUTCMonth()+1).toString().padStart(2, '0'); %>-<%= mach_rep.open_time.getUTCFullYear(); %>    <% if (mach_rep.open_time.getUTCHours()>12){%><%=(mach_rep.open_time.getUTCHours()-12).toString().padStart(2, '0');%><%} else {%><%=((mach_rep.open_time.getUTCHours())+3).toString().padStart(2, '0');%><%}%>h : <%= (mach_rep.open_time.getUTCMinutes()).toString().padStart(2, '0'); %>m <% if (mach_rep.open_time.getUTCHours()>12){%>PM<%} else {%>AM<%}%><% } %>  </td>
+        <td> <%if (mach_rep.close_time !=null) {%><%= mach_rep.close_time.getUTCDate().toString().padStart(2, '0'); %>-<%= (mach_rep.close_time.getUTCMonth()+1).toString().padStart(2, '0'); %>-<%= mach_rep.close_time.getUTCFullYear(); %>    <% if (mach_rep.close_time.getUTCHours()>12){%><%=(mach_rep.close_time.getUTCHours()-12).toString().padStart(2, '0');%><%} else {%><%=((mach_rep.close_time.getUTCHours())+3).toString().padStart(2, '0');%><%}%>h : <%= (mach_rep.close_time.getUTCMinutes()).toString().padStart(2, '0'); %>m <% if (mach_rep.close_time.getUTCHours()>12){%>PM<%} else {%>AM<%}%><% } %>  </td>
+        <td style="text-align: center; "><%=new Date((mach_rep.close_time).getTime()-(mach_rep.open_time).getTime()).getUTCHours()%>h : <%=new Date((mach_rep.close_time).getTime()-(mach_rep.open_time).getTime()).getUTCMinutes()%>m</td>
+
+        <td><%= mach_rep.leader%></td>
+        <td><%= mach_rep.ops_emp2%></td>
+        <!-- <td>
+          <ion-icon src="/icons/create-outline.svg" class="edit-btn" style="font-size: 1.3em;"
+          onclick="pass_data('<%= mach_rep._id%>','<%= mach_rep.bank%>','<%= mach_rep.mach_id%>','<%= mach_rep.name%>','<%= mach_rep.area%>','<%= mach_rep.open_time%>','<%= mach_rep.close_time%>','<%= mach_rep.schedule_time%>','<%= mach_rep.leader%>')"></ion-icon>
+          
+          <ion-icon src="/icons/trash-outline.svg" class="edit-btn2" style="font-size: 1.3em; padding-right: 0px;"
+          onclick="pass_data2('<%= mach_rep._id%>','<%= mach_rep.bank%>','<%= mach_rep.mach_id%>','<%= mach_rep.name%>','<%= mach_rep.area%>','<%= mach_rep.open_time%>','<%= mach_rep.close_time%>','<%= mach_rep.schedule_time%>','<%= mach_rep.leader%>')"></ion-icon>
+        </td> -->
+        
+      </tr>
+      <%}%>
+      <% }) %>
+    </tbody>
+    
+    <tbody id="tableBody"></tbody>
+  </table>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    populateFilters();
+  });
+  
+  function populateFilters() {
+    var table = document.getElementById("transactionTable");
+    var headers = table.querySelectorAll("thead tr th");
+    var filters = document.querySelectorAll(".filter-select");
+  
+    filters.forEach((filter, index) => {
+      var uniqueValues = new Set();
+      var rows = table.querySelectorAll("tbody tr");
+      rows.forEach(row => {
+        var cell = row.cells[index + 1]; // Skip the first column (Close)
+        if (cell) {
+          uniqueValues.add(cell.textContent.trim());
+        }
+      });
+  
+      uniqueValues.forEach(value => {
+        var option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        filter.appendChild(option);
+      });
+    });
+  }
+  
+  function filterTable(columnIndex) {
+    var table = document.getElementById("transactionTable");
+    var rows = table.getElementsByTagName("tr");
+    var selectElements = document.querySelectorAll(".filter-select");
+    var filters = Array.from(selectElements).map(select => select.value.toUpperCase());
+  
+    for (var i = 1; i < rows.length; i++) {
+      var row = rows[i];
+      var cells = row.getElementsByTagName("td");
+      var showRow = true;
+  
+      for (var j = 1; j < cells.length - 1; j++) { // Skip first and last column
+        var cell = cells[j];
+        if (cell) {
+          var cellValue = cell.textContent || cell.innerText;
+          if (filters[j - 1] && cellValue.toUpperCase().indexOf(filters[j - 1]) === -1) {
+            showRow = false;
+            break;
+          }
+        }
+      }
+  
+      if (showRow) {
+        row.style.display = "";
+      } else {
+        row.style.display = "none";
+      }
+    }
+  }
+  </script>
+
+</div>
+
+
+
+</div>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+<script>
+  function download(content, filename, contentType) {
+    const blob = new Blob([content], { type: contentType });
+    const link = document.createElement("a");
+    if (link.download !== undefined) {
+      const url = URL.createObjectURL(blob);
+      link.setAttribute("href", url);
+      link.setAttribute("download", filename);
+      link.style.visibility = "hidden";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  }
+
+  function exportToExcel() {
+    const headers = [
+      "Bank",
+      "ID",
+      "ATM Name",
+      "Schedule Time",
+      "Area",
+      "Open Time",
+      "Close Time",
+      "Taken Time",
+      "Leader Name",
+      "Closed By"
+    ];
+
+    const table = document.querySelector("table");
+    const rows = Array.from(table.querySelectorAll("tr"));
+    const dataRows = rows.slice(1); // Adjust the filter condition as needed
+    const data = [
+      headers, // Include headers as the first row
+      ...dataRows.map((row) =>
+        Array.from(row.querySelectorAll("th, td"))
+          .slice(1) // Exclude the first column
+          .map((cell) => cell.textContent.trim())
+      ),
+    ];
+
+    const worksheet = XLSX.utils.aoa_to_sheet(data);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "ATM_Replenishment");
+    const currentDate = new Date();
+    const dateString =
+      currentDate.getFullYear() +
+      "-" +
+      (currentDate.getMonth() + 1) +
+      "-" +
+      currentDate.getDate();
+    const filename = "ATM Replenishment Done_" + dateString + ".xlsx";
+
+    // Set RTL for the workbook view
+    if (workbook.Workbook) {
+      if (!workbook.Workbook.Views) {
+        workbook.Workbook.Views = [{}];
+      }
+      workbook.Workbook.Views[0].RTL = true;
+    }
+
+    XLSX.writeFile(workbook, filename);
+  }
+</script>
+
+<!-- <script>
+  function download(content, filename, contentType) {
+    const blob = new Blob([content], { type: contentType });
+    const link = document.createElement('a');
+    if (link.download !== undefined) { 
+      const url = URL.createObjectURL(blob);
+      link.setAttribute('href', url);
+      link.setAttribute('download', filename);
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  }
+  
+  function exportToCSV() {
+    const table = document.querySelector('table');
+    const rows = Array.from(table.querySelectorAll('tr'));
+    const csv = rows.map(row => Array.from(row.querySelectorAll('th, td')).map(cell => cell.textContent).join(',')).join('\n');
+    download(csv, 'table.csv', 'text/csv;charset=utf-8;');
+    const currentDate = new Date();
+    const dateString = currentDate.getFullYear() + '-' + (currentDate.getMonth() + 1) + '-' + currentDate.getDate();
+    const filename = 'table_' + dateString + '.xlsx';
+  }
+  
+  function exportToExcel() {
+    const table = document.querySelector('table');
+    const rows = Array.from(table.querySelectorAll('tr'));
+    const data = rows.map(row => Array.from(row.querySelectorAll('th, td')).map(cell => cell.textContent));
+    
+    const worksheet = XLSX.utils.aoa_to_sheet(data);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'تشغيلة يوم');
+    const currentDate = new Date();
+    const dateString = currentDate.getFullYear() + '-' + (currentDate.getMonth() + 1) + '-' + currentDate.getDate();
+    const filename = 'table_' + dateString + '.xlsx';
+    
+    XLSX.writeFile(workbook, filename);
+  }
+  </script> -->
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      var today = new Date();
+      var dateString = today.toISOString().split('T')[0];
+      document.getElementById('shipmentDate').value = dateString;
+      // document.getElementById('deliveryDate').value = dateString;
+
+      var options = { year: 'numeric', month: 'long', day: 'numeric' };
+      var todayString = today.toLocaleDateString('ar-EG', options);
+      document.getElementById('currentDate').textContent = todayString;
+
+      var formElements = document.querySelectorAll('.form-group select, .form-group input');
+      formElements.forEach(function(element, index) {
+          element.addEventListener('change', function() {
+              if (index < formElements.length - 1) {
+                  formElements[index + 1].focus();
+              }
+          });
+      });
+
+  });
+
+  $("#shipmentDate").flatpickr({
+  enableTime: false,
+  // dateFormat: "y-m-d",
+  minDate: "today",
+  "disable": [
+      function(date) {
+         return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+      }
+  ],
+  "locale": {
+      "firstDayOfWeek": 0 // set start day of week to Monday
+  }
+});
+</script>
+
+<script>
+
+
+  $("#mohDate").flatpickr({
+  enableTime: false,
+  // dateFormat: "y-m-d",
+  minDate: "today",
+  "disable": [
+      function(date) {
+         return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+      }
+  ],
+  "locale": {
+      "firstDayOfWeek": 0 // set start day of week to Monday
+  }
+});
+</script>
+
+<script>
+  document.getElementById("shipmentType").onchange = function(){ 
+  var xt = document.getElementById("shipmentType").value;
+  if (xt == "يومي") {
+    document.getElementById("mosana").style.visibility = "hidden";
+  } else {
+    document.getElementById("mosana").style.visibility = "visible";
+  };
+};
+</script>
+
+
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<script>
+  let navigation = document.querySelector('.navigation');
+  let toggle = document.querySelector('.toggle');
+  let mains = document.querySelector('.main');
+  toggle.onclick = function (){
+    navigation.classList.toggle('active');
+    mains.classList.toggle('active');
+  }  
+</script>
+
+
+
+<script>
+  let list = document.querySelectorAll('.list');
+  for (let i=0; i<list.length; i++){
+    list[i].onclick = function(){
+      let j = 0;
+      while(j < list.length){
+        list[j++].className = 'list';
+      }
+      list[i].className = 'list active';
+    }
+  }
+</script>
+
+<script>
+
+  var elem = document.documentElement;
+  function openFullscreen() {
+    if (elem.requestFullscreen) {
+      elem.requestFullscreen();
+    } else if (elem.webkitRequestFullscreen) { /* Safari */
+      elem.webkitRequestFullscreen();
+    } else if (elem.msRequestFullscreen) { /* IE11 */
+      elem.msRequestFullscreen();
+    }
+  }
+  
+  function closeFullscreen() {
+    if (document.exitFullscreen) {
+    
+      document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) { /* Safari */
+      document.webkitExitFullscreen();
+    } else if (document.msExitFullscreen) { /* IE11 */
+      document.msExitFullscreen();
+    }
+  }
+  </script>
+
+<script>
+  
+  let fullscreen = document.querySelectorAll('.fullscreen');
+  for (let i=0; i<fullscreen.length; i++){
+    fullscreen[i].onclick = function(){
+      let j = 0;
+      while(j < fullscreen.length){
+        fullscreen[j++].className = 'fullscreen';
+      }
+      fullscreen[i].className = 'fullscreen active';
+    }
+  }
+</script>
+
+<script>
+
+  function search_click(){
+    var num = 'hello';
+  document.getElementById("demo").innerHTML = num;
+  }
+
+</script>
+
+<script>
+  function getVal() {
+  let val1 = document.getElementById('projectId').value;
+  let val2 = document.getElementById('contractId').value;
+  let val3 = document.getElementById('contractorId').value;
+  
+  // console.log(val1 + val2 + val3);
+}
+</script>
+
+
+<!-- <script>
+
+var inputField = document.getElementById("contractValue");
+// var inputInsurance = document.getElementById("insurance");
+
+inputField.onkeyup = function(){
+  var removeChar = this.value.replace(/[^0-9\.]/g,'');
+  var removeDot = removeChar.replace(/\./g,'');
+  this.value = removeDot;
+
+  var formatedNumber = this.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+  this.value = formatedNumber;
+
+//   inputInsurance.value = parseInt(removeDot*0.05);
+
+//   var formatedNumber2 = inputInsurance.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+//   inputInsurance.value = formatedNumber2;
+
+}
+
+// inputInsurance.onkeyup = function(){
+//   var removeChar = this.value.replace(/[^0-9\.]/g,'');
+//   var removeDot = removeChar.replace(/\./g,'');
+//   this.value = removeDot;
+
+//   var formatedNumber = this.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+//   this.value = formatedNumber;
+// }
+</script> -->
+
+<!-- <script>
+
+  var inputField = document.getElementById("amm");
+  
+  inputField.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+</script> -->
+
+
+<script>
+
+// var x = 50;
+var x = document.getElementById("logout_val").value;
+// console.log(x);
+
+</script>
+
+
+<!-- <script>
+  var  minutesLabel = document.querySelectorAll(".minutes");
+  var  secondsLabel = document.querySelectorAll(".seconds");
+  
+
+  minutesLabel.forEach(minutesLabel => {
+    console.log(minutesLabel.innerHTML*60);
+    setInterval(setTime, 1000);
+    var totalSeconds = (minutesLabel.innerHTML)*60;
+  function setTime() {
+    ++totalSeconds;
+    // secondsLabel[i].innerHTML = pad(totalSeconds % 60);
+    minutesLabel.innerHTML = pad(parseInt(totalSeconds / 60));
+  }
+  
+  function pad(val) {
+    var valString = val + "";
+    if (valString.length < 2) {
+      return "0" + valString;
+    } else {
+      return valString;
+    }
+  }
+});
+
+  </script> -->
+
+  
+<script>
+  var  minutesLabel2 = document.querySelectorAll(".minutes");
+  var  secondsLabel2 = document.querySelectorAll(".seconds");
+  var  hours2 = document.querySelectorAll(".hours");
+  var  alltime2 = document.querySelectorAll(".alltime");
+  var  alerts = document.querySelectorAll(".alert");
+  var totalSeconds = [];
+  var date_now = new Date();
+  // console.log(date_now.getUTCHours());
+  // console.log(date_now.getUTCMinutes());
+  // console.log(date_now.getUTCSeconds());
+  var seconds_now = (date_now.getUTCHours()+3)*60*60 + date_now.getUTCMinutes()*60 + date_now.getUTCSeconds();
+  for (i=0; i < alltime2.length; i++) {
+    
+    totalSeconds[i] = seconds_now - alltime2[i].innerHTML;
+    
+    
+  };
+
+  setInterval(setTime, 1000); 
+  function setTime() {
+  for (t=0; t < alltime2.length; t++) {
+  
+    ++totalSeconds[t];
+    secondsLabel2[t].innerHTML = pad(totalSeconds[t] % 60);
+    // console.log(totalSeconds[t]);
+    minutesLabel2[t].innerHTML = pad(parseInt(totalSeconds[t] / 60  % 60));
+    hours2[t].innerHTML = pad(parseInt(totalSeconds[t] / 60 / 60  % 12));
+
+    if (hours2[t].innerHTML == 1) {
+      alerts[t].style.backgroundColor = "LawnGreen";
+    } else if (hours2[t].innerHTML == 2 ) {
+      alerts[t].style.backgroundColor = "Yellow";
+    } else if (hours2[t].innerHTML >= 3 ) {
+      alerts[t].style.backgroundColor = "Crimson";
+    }
+
+  };
+
+  }
+
+
+function pad(val) {
+    var valString = val + "";
+    if (valString.length < 2) {
+      return "0" + valString;
+    } else {
+      return valString;
+    }
+  };
+
+  </script>
+
+  <script>
+    
+
+    setInterval(alertend, 2000);
+    function alertend() {
+      // document.getElementById("alert_area").style.display = "none";
+      // document.getElementById("alert_area").style.visibility = "hidden";
+      document.getElementById("alert_area").style.opacity = 0 ;
+      
+      // document.getElementById("alert_data").innerHTML =   `<%=machs_arr_not_found%>`;
+    }
+  </script>
+
+</body>
+</html>

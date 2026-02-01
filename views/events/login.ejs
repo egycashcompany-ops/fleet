@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit-no">
+  <title>Login</title>
+  <link rel="stylesheet" type="text/css" href="/style.css"> <!-- Update path as needed -->
+  <style>
+    body {
+      background-image: url("indexback.jpg");
+      background-size: cover;
+      background-position-y: -170px;
+      text-align: center;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+
+    footer {
+     
+     color: #ffffff;
+     text-align: center;
+     padding: 20px;
+     position: fixed;
+     bottom: 0;
+     width: 100%;
+     font-family: Arial, sans-serif;
+   }
+
+   footer a {
+     color: #d59554;
+     text-decoration: none;
+     margin: 0 5px;
+   }
+
+   footer a:hover {
+     text-decoration: underline;
+   }
+   
+  </style>
+</head>
+<body>
+  <div class="logocontainer">
+    <img style="height: 70px; margin-top: 20%;" src="logo2.png"> <!-- Update path as needed -->
+    <div class="" style="background-color:#003847; color: white; position: absolute; top: 140px; left: 0px; height: 8px; width: 305px; text-align: left; margin-top: 0px;"></div>
+  </div>
+
+  <div>
+    <form name="auth-form" id="auth-form" action="/login" class="action_btnn1" method="POST">
+      <div class="lines"> 
+        <div class="glass-panel2">
+          <div class="glass-toolbar2">
+            <!-- Login Fields -->
+            <div id="login-fields" <% if (pass === 3) { %> style="display: none;" <% } %>>
+              <span class="glass-button2">
+                <ion-icon name="person-outline"></ion-icon>
+                <input class="glass-input2" type="text" id="username_up" name="username_up" placeholder="User Name"  />
+              </span>
+              <br><br><br>
+              <span class="glass-button2">
+                <ion-icon name="code-working-outline"></ion-icon>
+                <input class="glass-input2" id="Password_up" name="Password_up" placeholder="Password" type="password"  />
+              </span>
+              <br><br><br>
+              <span class="glass-button3">
+                <button class="title203" type="submit">تسجيل الدخول</button>
+              </span>
+            </div>
+
+            <!-- Logout Fields -->
+            <div id="logout-fields" <% if (pass !== 3) { %> style="display: none;" <% } %>>
+              <span class="title202" id="title204" style="top: 0px; margin-top: 0px;">المستخدم مسجل الدخول من جلسة أخرى</span><br>
+              <span class="title202" id="title204" style="top: 0px; margin-top: 0px;">هل تريد تسجيل الخروج؟</span><br>
+              <% if (typeof username !== 'undefined') { %>
+                <input type="hidden" name="logout_input" value="<%= username %>">
+              <% } %>
+              <span class="glass-button3">
+                <button class="title203" type="submit">نعم </button>
+              </span>
+            </div>
+
+            <br><br>
+            <% if (pass === 2) { %>
+              <span class="title202" id="title202">أسم المستخدم غير موجود</span>
+            <% } %>
+            <% if (pass === 0) { %>
+              <span class="title202" id="title203">كلمة المرور غير صحيحة</span>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+
+
+
+  
+  <!-- <footer dir="ltr">
+    <p> IT Developed by <a href="https://www.linkedin.com/in/mark-roby-shafik/" target="_blank">Mark</a> & <a href="https://www.linkedin.com/in/polakhalil/" target="_blank">Pola</a></p>
+    <p>&copy; 2024 All rights reserved.</p>
+  </footer> -->
+
+
+
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+  <script>
+    // JavaScript to handle the fading out of messages
+    $(document).ready(function() {
+      setTimeout(function() {
+        $('#title202').fadeOut('slow');
+      }, 2000);
+
+      setTimeout(function() {
+        $('#title203').fadeOut('slow');
+      }, 2000);
+    });
+  </script>
+</body>
+</html>

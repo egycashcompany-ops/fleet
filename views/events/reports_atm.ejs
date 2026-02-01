@@ -1,0 +1,565 @@
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التقارير</title>
+  <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+  <link href="css-circular-prog-bar.css" rel="stylesheet">
+  <!-- <script src="https://cdn.anychart.com/releases/8.11.1/js/anychart-core.min.js"></script>
+  <script src="https://cdn.anychart.com/releases/8.11.1/js/anychart-pie.min.js"></script> -->
+
+  <script src="https://cdn.anychart.com/releases/v8/js/anychart-base.min.js"></script>
+  <script src="https://cdn.anychart.com/releases/v8/js/anychart-cartesian-3d.min.js"></script>
+  <script src="https://cdn.anychart.com/releases/v8/js/anychart-ui.min.js"></script>
+  <script src="https://cdn.anychart.com/releases/v8/js/anychart-exports.min.js"></script>
+  <link href="https://cdn.anychart.com/releases/v8/css/anychart-ui.min.css" type="text/css" rel="stylesheet">
+  <link href="https://cdn.anychart.com/releases/v8/fonts/css/anychart-font.min.css" type="text/css" rel="stylesheet">
+  
+  
+  <style type="text/css">
+    
+    :root {
+      --abc : 165;
+}
+  </style>
+
+</head>
+
+<body>
+
+  <div class="navigation">
+    <div class="toggle"></div>
+    <div class="fullscreen">
+      <i class="icon"><ion-icon name="resize-outline" onclick="changeIcon(this)"></ion-icon></i>
+    </div>
+    <ul>
+
+      <li class="list">
+        <a href="/main_ops">
+          <span class="icon"><ion-icon name="swap-horizontal-outline"></ion-icon></span>
+          <span class="title">يومي</span>
+        </a>
+      </li>
+
+      <!-- <li class="list">
+        <a href="/contracts-amal">
+          <span class="icon"><ion-icon name="file-tray-full-outline"></ion-icon></span>
+          <span class="title">العقود</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/contractors">
+          <span class="icon"><ion-icon name="person-outline"></ion-icon></span>
+          <span class="title">المقاولين</span>
+        </a>
+      </li> -->
+
+      <li class="list">
+        <a href="/mohsana">
+          <span class="icon"><ion-icon name="archive-outline"></ion-icon></span>
+          <span class="title">المحصنات</span>
+        </a>
+      </li>
+
+      
+    <li class="list">
+      <a href="/tashghela">
+        <span class="icon"><ion-icon name="git-compare-outline"></ion-icon></span>
+        <span class="title">التشغيلة </span>
+      </a>
+    </li>
+
+      <li class="list active">
+        <a href="/reports">
+          <span class="icon"><ion-icon name="podium-outline"></ion-icon></span>
+          <span class="title">التقارير</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/data_edit">
+          <span class="icon"><ion-icon name="server-outline"></ion-icon></span>
+          <span class="title">البيانات</span>
+        </a>
+      </li>
+
+      <!-- <li class="list">
+        <a href="/settings">
+          <span class="icon"><ion-icon name="settings-outline"></ion-icon></span>
+          <span class="title">الإعدادات</span>
+        </a>
+      </li> -->
+
+      <li class="list">
+        <a href="/login">
+          <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+          <span class="title">خروج</span>
+        </a>
+      </li>
+
+    </ul>
+
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <h1>التقارير / تقرير يوم <span id="currentDate" name="currentDate"></span></h1>
+
+      <div class="headerTitle">
+        <h1 class="h1">
+          <%= user_data.user %>
+          
+        </h1>
+      </div>
+
+      <span class="title" style="left: 150px;">
+
+
+
+        <ion-icon name="person-circle"></ion-icon>
+        <a href="/home" style="text-decoration:none">
+          <ion-icon name="home"></ion-icon>
+        </a>
+
+      </span>
+      <img style=" position: absolute; height: 30px; top: 20px; left: 20px; " src="\logo2.png"
+        style="text-decoration:none">
+    </div>
+
+    <div class="materialw">
+      <i class="fa fa-bars" onclick="changeIcon"></i>
+
+        <div id="container" style="width: 100%; height: 100%; "></div>
+        <!-- <div id="containerzxx" style="width: 100%; height: 100%; display: inline-table;"></div> -->
+        <!-- <div class="card2">
+          <div class="skill">
+            <div class="outer">
+              <div class="inner">
+                <div id="number">
+                  
+                </div>
+              </div>
+            </div>
+
+            <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="160px" height="160px">
+              <defs>
+                 <linearGradient id="GradientColor">
+                    <stop offset="0%" stop-color="#090979" />
+                    <stop offset="100%" stop-color="#335f67" />
+                 </linearGradient>
+              </defs>
+              <circle cx="80" cy="80" r="70" stroke-linecap="round" />
+            </svg>
+
+          </div>
+        </div> -->
+
+
+          
+
+          <!-- <a class="single" href="/reports/status" target="">
+            <button class="button-74" role="button" style="margin-left: 20px; ">
+              موقف العقود
+            </button>
+          </a>
+
+          <a class="single" href="/reports/tkafol_status_amal" target="">
+            <button class="button-74" role="button" style="margin-left: 20px; ">
+            حساب قيمة التكافل
+            </button>
+          </a>
+
+          <a class="single" href="/reports/fareq_qema_modafa_amal" target="">
+            <button class="button-74" role="button" style="margin-left: 20px; ">
+              حساب فارق ضريبة القيمة المضافة
+              </button>
+          </a>
+
+          <a class="single" href="/reports/qema_modafa_amal" target="">
+            <button class="button-74" role="button" style="margin-left: 20px; ">
+              حساب ضريبة القيمة المضافة
+              </button>
+          </a>
+
+          <a class="single" href="/reports/efa_amal_status" target="">
+            <button class="button-74" role="button" style="margin-left: 20px; ">
+              موقف شهادة الإعفاء الضريبي
+              </button>
+          </a>
+
+          <a class="single" href="/reports/sarf_status_amal" target="">
+            <button class="button-74" role="button" style="margin-left: 20px; ">
+              موقف الصرف
+              </button>
+          </a>
+
+          <a class="single" href="/reports/solfa" target="">
+            <button class="button-74" role="button" style="margin-left: 20px; ">
+              سُلفة المكتب
+              </button>
+          </a> -->
+
+    </div>
+  </div>
+
+  </div>
+  </div>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+    let navigation = document.querySelector('.navigation');
+    let toggle = document.querySelector('.toggle');
+    let main = document.querySelector('.main');
+    toggle.onclick = function () {
+      navigation.classList.toggle('active');
+      main.classList.toggle('active');
+    }  
+  </script>
+
+  <script>
+    let list = document.querySelectorAll('.list');
+    for (let i = 0; i < list.length; i++) {
+      list[i].onclick = function () {
+        let j = 0;
+        while (j < list.length) {
+          list[j++].className = 'list';
+        }
+        list[i].className = 'list active';
+      }
+    }
+  </script>
+
+  <script>
+    let changeIcon = function (icon) {
+      icon.classList.toggle('scan-outline');
+    }
+  </script>
+
+
+<script>
+
+
+
+  let number = document.getElementById("number");
+  let counter = 0;
+  setInterval(() => {
+    if(counter == 65){
+      clearInterval();
+    } else {
+      counter += 1;
+    number.innerHTML = counter + "%";
+    }
+    
+  }, 30)
+</script>
+
+<!-- <script>
+  (abc) = 165;
+</script> -->
+
+<!-- <script>
+  anychart.onDocumentReady(function () {  
+        // add the data
+        var data = anychart.data.set([
+          ["العقود السارية ", "500"],
+          ["العقود المنتهية ", "200"],
+        ]);
+
+        // create a color palette
+        var palette = anychart.palettes.distinctColors();
+          
+          // add the colors according to the brands
+          palette.items([
+            { color: "darkblue" },
+            { color: "darkred" },
+          ]);
+          // create a standalone label
+          var label = anychart.standalones.label();
+
+          label
+            .useHtml(true)
+            .text(
+              '<span style = "color: #313136; font-size:30px; ">عقود الأعمال</span>' +
+                '<br><br><br><span style = "color: #313136; font-size:35px;">500</span>'
+            )
+            .position("center")
+            .anchor("center")
+            .hAlign("center")
+            .vAlign("middle");
+
+          label.width("100%");
+          label.height("100%");
+        // create a pie chart instance with the passed data
+        var chart = anychart
+          .pie(data)
+          .palette(palette)
+          // set the inner radius to make a donut chart
+          .innerRadius("55%");
+        // set the container id for the chart
+        chart.labels().format('{%y}').fontSize(28).position("inside");
+        
+        chart.container("containerzx");
+        chart.legend().fontSize(20);
+        chart.center().content(label);
+        
+        // draw the resulting chart
+        chart.draw();
+      });
+</script> -->
+
+
+
+<!-- <script>
+
+  anychart.onDocumentReady(function () {
+    // create data set on our data
+    var chartData = {
+      title: '',
+      header: ['#', 'جنية مصري', 'دولار أمريكي'],
+      rows: [
+        ['البنك المركزي المصري', 9332, 8987 ],
+        ['البنك الأهلي المصري', 6229, 4376 ],
+        ['بنك المشرق', 9332, 4252 ],
+        ['بنك مصر', 9332, 8987 ],
+        ['بنك القاهرة', 9332, 6352 ],
+        ['QNB', 9332, 8987 ],
+        ['بنك فيصل', 9332, 2052 ],
+        ['الائتمان الزراعي', 9332, 1525 ],
+        ['سايب siab', 9332, 8587 ],
+        ['المصرف المتحد', 9332, 2354 ],
+        ['بنك قناه السويس', 9332, 8987 ],
+        ['CIB', 9332, 8987 ],
+        ['بنك أبو ظبي', 9332, 2135 ],
+        ['البنك العربي', 9332, 2543 ],
+        ['الاسكان والتعمير', 9332, 8987 ],
+        ['الاستثمار العربي', 9332, 8987 ],
+        ['التنمية الصناعية', 9332, 2581 ],
+        ['MCV العبور', 9332, 8987 ],
+        ['بنك تنمية الصادرات', 9332, 5456 ],
+        ['المصرف العربي الدولي', 9332, 6452 ],
+        ['كريدي اجريكول', 9332, 8542 ],
+        ['ABC', 9332, 1254 ],
+        ['أبو ظبي الأول', 9332, 9525 ]
+      ]
+    };
+
+    // create column chart
+    var chart = anychart.column3d();
+
+    // set chart data
+    chart.data(chartData);
+
+    // turn on chart animation
+    chart.animation(true);
+
+    chart.yAxis().labels().format('{%Value}{groupsSeparator: }');
+    chart.yAxis().title('جنية مصري');
+
+    var yAxis2 = chart.yAxis(2);
+    yAxis2.orientation("right");
+    yAxis2.title("دولار أمريكي");
+
+    
+
+    // turn on legend
+    chart.legend().enabled(true).fontSize(13).padding([0, 0, 20, 0]);
+
+    // set interactivity settings
+    chart.interactivity().hoverMode('single');
+
+    // set tooltip settings
+    chart
+      .tooltip()
+      .positionMode('point')
+      .position('center-top')
+      .anchor('center-bottom')
+      .offsetX(0)
+      .offsetY(5)
+      .format('{%SeriesName}: ${%Value}{groupsSeparator: }');
+
+    // set 3D settings
+    chart.zAspect('10%').zPadding(20).zAngle(45).zDistribution(true);
+
+    // set container id for the chart
+    chart.container('container');
+
+    // initiate chart drawing
+    chart.draw();
+  });
+
+</script> -->
+
+
+<script>
+
+
+anychart.onDocumentReady(function () {
+  // create data set on our data
+  var dataSet = anychart.data.set([
+        ['البنك المركزي المصري', 9332, 8987 ],
+        ['البنك الأهلي المصري', 6229, 4376 ],
+        ['بنك المشرق', 9332, 4252 ],
+        ['بنك مصر', 9332, 8987 ],
+        ['بنك القاهرة', 9332, 6352 ],
+        ['QNB', 9332, 8987 ],
+        ['بنك فيصل', 9332, 2052 ],
+        ['الائتمان الزراعي', 9332, 1525 ],
+        ['سايب siab', 9332, 8587 ],
+        ['المصرف المتحد', 9332, 2354 ],
+        ['بنك قناه السويس', 9332, 8987 ],
+        ['CIB', 9332, 8987 ],
+        ['بنك أبو ظبي', 9332, 2135 ],
+        ['البنك العربي', 9332, 2543 ],
+        ['الاسكان والتعمير', 9332, 8987 ],
+        ['الاستثمار العربي', 9332, 8987 ],
+        ['التنمية الصناعية', 9332, 2581 ],
+        ['MCV العبور', 9332, 8987 ],
+        ['بنك تنمية الصادرات', 9332, 5456 ],
+        ['المصرف العربي الدولي', 9332, 6452 ],
+        ['كريدي اجريكول', 9332, 8542 ],
+        ['ABC', 9332, 1254 ],
+        ['أبو ظبي الأول', 9332, 9525 ]
+      ]);
+
+  // map data for the first series, take x from the zero column and value from the first column of data set
+  var firstSeriesData = dataSet.mapAs({ x: 0, value: 1 });
+
+  // map data for the second series, take x from the zero column and value from the second column of data set
+  var secondSeriesData = dataSet.mapAs({ x: 0, value: 2 });
+
+  // create column chart
+  var chart = anychart.column();
+
+  // turn on chart animation
+  chart.animation(true);
+
+  // set chart title text settings
+  chart.title('Top 10 Products by Revenue in two Regions');
+
+  // temp variable to store series instance
+  var series;
+
+  // helper function to setup label settings for all series
+  var setupSeries = function (series, name) {
+    series.name(name);
+    series.selected().fill('#f48fb1 0.8').stroke('1.5 #c2185b');
+  };
+
+  // create first series with mapped data
+  series = chart.column(firstSeriesData);
+  series.xPointPosition(0.45);
+  setupSeries(series, 'Florida');
+
+  // create second series with mapped data
+  series = chart.column(secondSeriesData);
+  series.xPointPosition(0.25);
+  setupSeries(series, 'Texas');
+
+  // set chart padding
+  chart.barGroupsPadding(0.3);
+
+  // format numbers in y axis label to match browser locale
+  chart.yAxis().labels().format('${%Value}{groupsSeparator: }');
+
+  // set titles for Y-axis
+  chart.yAxis().title('Revenue in Dollars');
+
+  // turn on legend
+  chart.legend().enabled(true).fontSize(13).padding([0, 0, 20, 0]);
+
+  chart.interactivity().hoverMode('single');
+
+  chart.tooltip().format('${%Value}{groupsSeparator: }');
+
+  // set container id for the chart
+  chart.container('container');
+
+  // initiate chart drawing
+  chart.draw();
+});
+
+
+</script>
+
+
+<!-- <script>
+  anychart.onDocumentReady(function () {  
+        // add the data
+        var data = anychart.data.set([
+          ["العقود السارية ", ""],
+          ["العقود المنتهية ", ""],
+        ]);
+
+        // create a color palette
+        var palette = anychart.palettes.distinctColors();
+          
+          // add the colors according to the brands
+          palette.items([
+            { color: "darkblue" },
+            { color: "darkred" },
+          ]);
+          // create a standalone label
+          var label = anychart.standalones.label();
+
+          label
+            .useHtml(true)
+            .text(
+              '<span style = "color: #313136; font-size:30px; ">عقود التوريد</span>' +
+                '<br><br><br><span style = "color: #313136; font-size:35px;"></span>'
+            )
+            .position("center")
+            .anchor("center")
+            .hAlign("center")
+            .vAlign("middle");
+
+          label.width("100%");
+          label.height("100%");
+        // create a pie chart instance with the passed data
+        var chart = anychart
+          .pie(data)
+          .palette(palette)
+          // set the inner radius to make a donut chart
+          .innerRadius("55%");
+        // set the container id for the chart
+        chart.labels().format('{%y}').fontSize(28).position("inside");
+        
+        chart.container("containerzxx");
+        chart.legend().fontSize(20);
+        chart.center().content(label);
+        
+        // draw the resulting chart
+        chart.draw();  
+      });
+</script> -->
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      var today = new Date();
+      // var dateString = today.toISOString().split('T')[0];
+      // document.getElementById('shipmentDate').value = dateString;
+      // document.getElementById('deliveryDate').value = dateString;
+
+      var options = { year: 'numeric', month: 'long', day: 'numeric' };
+      var todayString = today.toLocaleDateString('ar-EG', options);
+      document.getElementById('currentDate').textContent = todayString;
+
+      var formElements = document.querySelectorAll('.form-group select, .form-group input');
+      formElements.forEach(function(element, index) {
+          element.addEventListener('change', function() {
+              if (index < formElements.length - 1) {
+                  formElements[index + 1].focus();
+              }
+          });
+      });
+  });
+</script>
+
+
+
+
+</body>
+
+</html>

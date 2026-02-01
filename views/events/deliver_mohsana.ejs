@@ -1,0 +1,1285 @@
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+
+    <title>توزيع المحصنات</title>
+
+    <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <!--  Flatpickr  -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/themes/dark.css">
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+
+
+    <style>
+        #vault_header {
+            font-family: mainfonts;
+        }
+
+        .area-footer {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 8px;
+            padding: 6px;
+            background: #f7f7f7;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .area-footer .counter {
+            font-weight: bold;
+        }
+
+        .trans_card {
+            background-color: white;
+            border: 1px solid #5e0000;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-family: mainfonts;
+            color: #333;
+            cursor: grab;
+        }
+
+        .trans_card:active {
+            cursor: grabbing;
+        }
+
+        .trans_card:hover {
+            background-color: #ffffff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .trans_card h3 {
+            margin: 0;
+            font-size: 16px;
+            color: #000000;
+        }
+
+        .trans_card h2 {
+            margin: 0;
+            font-size: 16px;
+            color: #741414;
+        }
+
+        .line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .fields {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .field {
+            background: #f3f6fb;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .field.egypt {
+            background: #e8f7e8;
+            color: #006400;
+            font-weight: bold;
+            margin: 6px 0;
+            padding: 4px 6px;
+        }
+
+        .field.others {
+            background: #fef7e6;
+            color: #7a4e00;
+            margin: 6px 0;
+            font-weight: bold;
+            padding: 4px 6px;
+        }
+
+        /* ==================== */
+
+        input {
+            padding: 10px;
+            font-size: 25px;
+            height: 60px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-family: mainfonts;
+            width: 270px;
+            text-align: center;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 200px 200px 200px 100px 190px 200px 170px 150px 170px 100px;
+            gap: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #d8d8d8;
+            padding: 8px;
+            text-align: right;
+            background-color: transparent;
+        }
+
+        th {
+            background-color: #ffffff;
+        }
+
+        .export-btns {
+            margin-top: 20px;
+        }
+
+        .export-btns button {
+            margin-right: 10px;
+        }
+
+        .edit-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 2px 2px;
+            cursor: pointer;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgb(0, 0, 0);
+            background-color: rgba(0, 0, 0, 0.7);
+            padding-top: 10%;
+        }
+
+        .modal-content {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            margin: 5% auto;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 99%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+
+        }
+
+        .filter-select {
+            width: 100%;
+        }
+
+
+
+
+
+
+
+
+        .cardddds {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .incardsss {
+            display: flex;
+            flex-direction: column;
+            /* align-items: center; */
+            padding-top: 20px;
+        }
+
+        .maincards {
+            display: flex;
+            flex-wrap: wrap;
+            /* Allow wrapping */
+            gap: 20px;
+            margin-bottom: 20px;
+            /* justify-content: center;  */
+
+        }
+
+        .area {
+            background-color: #fff;
+            /* border-radius: 10px; */
+            padding: 20px;
+            width: 320px;
+            min-height: 300px;
+            display: inline-block;
+            margin-right: 10px;
+
+            border: 2px solid #323232;
+            box-shadow: 4px 4px #323232;
+            border-radius: 5px;
+
+
+        }
+
+        .tasks {
+            background-color: #eef6ff;
+            border: 1px dashed #007BFF;
+            min-height: 100px;
+            padding: 10px;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        .tasks,
+        .vault_trans {
+            border: 1px dashed transparent;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .tasks.drag-over,
+        .vault_trans.drag-over {
+            border-color: #007BFF;
+            background-color: #e3f2ff;
+        }
+
+        .task {
+            background-color: white;
+            border: 1px solid #007BFF;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            cursor: grab;
+            text-align: center;
+        }
+
+        .task:hover {
+            background-color: #cce5ff;
+        }
+
+        .headers-wrapper {
+            display: grid;
+            /* تخلي العناصر جنب بعض */
+            gap: 10px;
+            /* مسافة بين العناصر */
+            justify-content: center;
+            /* لو عايزهم في النص */
+            grid-template-columns: 60px 210px;
+            /* margin-top: 10px; */
+            /* margin-bottom: 10px; */
+            font-family: mainfonts;
+        }
+
+        .headers-wrapper3 {
+            display: grid;
+            /* تخلي العناصر جنب بعض */
+            gap: 5px;
+            /* مسافة بين العناصر */
+            justify-content: center;
+            /* لو عايزهم في النص */
+            grid-template-columns: 30px 30px 210px;
+            /* margin-top: 10px; */
+            margin-bottom: 10px;
+
+        }
+
+        .headers-wrapper2 {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            background: #333;
+            border-radius: 6px;
+            font-size: 16px;
+            color: #ffffff;
+            font-family: mainfonts;
+            font-weight: bold;
+        }
+
+
+
+        .headerr {
+            background-color: #232564;
+            color: white;
+            padding-bottom: 5px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .leader {
+            /* padding: 10px; */
+
+            font-size: 20px;
+            /* height: 40px; */
+            border: 1px transparent;
+            border-radius: 10px;
+            font-family: mainfonts;
+            /* width: 250px; */
+            text-align: center;
+        }
+
+        .leader.icon {
+            padding-top: 5px;
+            padding-right: 5px;
+        }
+
+        .add-area-btn {
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            /* Circular button */
+            cursor: pointer;
+            position: relative;
+            /* Needed for positioning the "+" icon */
+            width: 50px;
+            /* Set a width */
+            height: 50px;
+            /* Set a height */
+            display: flex;
+            /* Use flexbox to center the "+" icon */
+            justify-content: center;
+            align-items: center;
+        }
+
+        .add-area-btn:before {
+
+            position: absolute;
+            left: 15px;
+            /* Position it to the left */
+            font-size: 20px;
+            /* Adjust the size of the "+" */
+        }
+
+        .add-area-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            /* Hidden by default */
+            position: fixed;
+            /* Stay in place */
+            z-index: 1000;
+            /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%;
+            /* Full width */
+            height: 100%;
+            /* Full height */
+            overflow: auto;
+            /* Enable scroll if needed */
+            background-color: rgba(0, 0, 0, 0.4);
+            /* Black w/ opacity */
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            /* 15% from the top and centered */
+            padding: 10px;
+            /* Smaller padding */
+            border: 1px solid #888;
+            width: 300px;
+            /* Smaller width */
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal h2 {
+            font-size: 18px;
+            /* Smaller font size for the header */
+            margin-bottom: 10px;
+            /* Smaller margin */
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        #areaName {
+            width: 100%;
+            padding: 5px;
+            /* Smaller padding */
+            margin-bottom: 10px;
+            /* Smaller margin */
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .modal button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            /* Smaller button padding */
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .modal button:hover {
+            background-color: #0056b3;
+        }
+
+        .add-more-area-in-the-same-card {
+            display: inline-block;
+            background-color: #c5c6dd;
+            color: #000000;
+            padding: 5px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            text-align: center;
+            width: 30px;
+            height: 30px;
+            line-height: 20px;
+            margin-right: 240px;
+            margin-top: -45;
+        }
+
+        .remove-area {
+            color: red;
+            cursor: pointer;
+            font-size: 20px;
+            margin-left: 10px;
+        }
+    </style>
+
+    <!-- <link rel="stylesheet" href="bootstrap/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/custom.css"> -->
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"> -->
+</head>
+
+<body>
+
+    <div class="navigation">
+        <div class="toggle"></div>
+        <div class="fullscreen">
+            <i class="sicon" onclick="openFullscreen();"><ion-icon name="resize-outline"></ion-icon></i>
+        </div>
+        <div class="fullscreen active">
+            <i class="sicon" onclick="closeFullscreen();"><ion-icon name="close-circle-outline"></ion-icon></i>
+        </div>
+        <ul>
+
+
+            <li class="list">
+                <a href="/vault1">
+                    <span class="icon"><ion-icon name="cash-outline"></ion-icon></span>
+                    <span class="title">بيان الشحنات</span>
+                </a>
+            </li>
+
+
+            <li class="list">
+                <a href="/receive_mohsana">
+                    <span class="icon"><ion-icon name="enter-outline"></ion-icon></span>
+                    <span class="title">إستلام</span>
+                </a>
+            </li>
+
+            <li class="list active">
+                <a href="">
+                    <span class="icon"><ion-icon name="exit-outline"></ion-icon></span>
+                    <span class="title">تسليم</span>
+                </a>
+            </li>
+
+
+            <li class="list">
+                <a href="/vault1_reports">
+                    <span class="icon"><ion-icon name="document-text-outline"></ion-icon></span>
+                    <span class="title">التقارير</span>
+                </a>
+            </li>
+
+            <li class="list">
+                <form action="/login" class="action_btnn1" method="get">
+                    <a href="/login">
+
+                        <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+                        <span class="title">خروج</span>
+                        <input class="textx160" type="number" value="1" id="logout_val" name="logout_val" />
+
+                    </a>
+                </form>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <h1>توزيع المحصنات - عن يوم <span id="currentDate" style="color: yellow;"></span></h1>
+
+            <div class="headerTitle">
+                <h1 class="h1" style="left: 150px;">
+                    <%= user_data.user %>
+                </h1>
+            </div>
+
+            <span class="title" style="left: 150px;">
+
+
+
+                <ion-icon name="person-circle"></ion-icon>
+                <a href="/home" style="text-decoration:none">
+                    <ion-icon name="home"></ion-icon>
+                </a>
+
+            </span>
+            <img style=" position: absolute; height: 30px; top: 20px; left: 20px; " src="\logo2.png"
+                style="text-decoration:none">
+
+        </div>
+
+        <br>
+
+        <form name="deliver_mohsana" id="deliver_mohsana" action="/deliver_mohsana" class="action_btnn105"
+            method="POST">
+
+            <div style="position: absolute;   display: flex; gap: 10px; align-items: center;">
+
+                <div style=" position: absolute; margin-top: 90px; margin-right: 10px;">
+                    <input type='date' id="date_up" name="date_up" placeholder="التاريخ" value="<%= dateUppx %>"
+                        style="text-align: center; font-size: 20px; width: 170px;" required autocomplete="off" />
+
+                </div>
+            </div>
+
+
+            <input type="hidden" name="tableData" id="tableDataInput">
+
+
+
+        </form>
+
+        <!-- القائمة الجانبية (Vault) -->
+        <div class="vault_trans"
+            style="position: fixed; width: 270px; bottom: 20px; left: 10px; top: 150px; background-color: #ecd0d0; padding: 10px; overflow-y: auto; border-radius: 8px;"
+            ondrop="drop(event)" ondragover="allowDrop(event)">
+
+            <!-- العنوان -->
+            <div id="vault_header"
+                style="font-weight: bold; font-size: 16px; margin-bottom: 10px; text-align: center; color:#000000;">
+                عدد المحصنات (0)
+            </div>
+
+            <!-- الكروت هتترمي هنا -->
+            <div id="vault_cards"></div>
+        </div>
+
+        <!-- أماكن الاسقاط -->
+        <div class="cardddds"
+            style="margin-top: 70px; margin-left: 280px; background-color: #d0ecd2; border-radius: 8px;">
+            <div class="incardsss">
+                <div class="maincards" id="container">
+
+
+                    <!-- Predefined Area 1 -->
+                    <% mohsanat.forEach((item, index)=> { %>
+
+                        <div class="area">
+                            <button class="btn btn-danger"
+                                style="font-family:mainfonts ; background: #642323; color: #fff;vertical-align: middle;cursor: pointer;text-align: center;text-decoration: none ; border-radius: 10px;padding: 5px 0 10px 0 ; font-size: larger ;width: 100%; margin-bottom: 0.5rem;">تسليم
+                                و طباعة</button>
+                            <!-- الرأس -->
+                            <div class="headers-wrapper">
+                                <div class="headerr">
+                                    <%= item.car_num %>
+                                </div>
+                                <div class="headerr">
+                                    <%= item.direction %>
+                                </div>
+                            </div>
+
+                            <!-- بيانات القائد -->
+                            <div class="headers-wrapper3">
+                                <div class="leader icon"><img src="pack.png" width="25" height="25" /></div>
+                                <div class="leader num">
+                                    <%= index + 1 %>
+                                </div>
+                                <div class="leader" data-fullname="<%= item.leader %>">
+                                    <%= item.leader ? item.leader.split(" ").slice(0, 3).join(" ") : "" %>
+    </div>
+
+    </div>
+
+    <!-- العدادات -->
+    <div class=" headers-wrapper2">
+                                        <div class="counter bags">0</div>
+                                        <div class="counter cartoons">0</div>
+                                        <div class="counter boxes">0</div>
+                                </div>
+
+                                <!-- منطقة الكروت -->
+                                <div class="tasks" ondrop="drop(event)" ondragover="allowDrop(event)">
+                                    <!-- الكروت هتترمي هنا -->
+                                </div>
+
+                            </div>
+                            <% }) %>
+
+
+
+                        </div>
+                </div>
+            </div>
+
+
+            <script>
+                const transaction_data = <%- JSON.stringify(transaction_data) %>;
+                const vaultCards = document.getElementById('vault_cards');
+                const vaultHeader = document.getElementById('vault_header');
+
+                // تحديث عداد Vault
+                function updateVaultCount() {
+                    const count = vaultCards.querySelectorAll('.trans_card').length;
+                    vaultHeader.textContent = `عدد المحصنات (${count})`;
+                }
+
+                // تحديث عداد كل Area + Counters
+                function updateAllAreasCount() {
+                    document.querySelectorAll('.area').forEach(areaEl => {
+                        const tasks = areaEl.querySelector('.tasks');
+                        const cards = tasks.querySelectorAll('.trans_card');
+
+                        // عداد المحصنات
+                        const numBox = areaEl.querySelector('.leader.num');
+                        if (numBox) numBox.textContent = cards.length;
+
+                        // Counters (حقائب - كراتين - صناديق)
+                        let totalBags = 0, totalCartoons = 0, totalBoxes = 0;
+                        cards.forEach(card => {
+                            totalBags += parseInt(card.dataset.bag) || 0;
+                            totalCartoons += parseInt(card.dataset.cartoon) || 0;
+                            totalBoxes += parseInt(card.dataset.box) || 0;
+                        });
+
+                        areaEl.querySelector('.counter.bags').textContent = `${totalBags} حقيبة`;
+                        areaEl.querySelector('.counter.cartoons').textContent = `${totalCartoons} كارتونة`;
+                        areaEl.querySelector('.counter.boxes').textContent = `${totalBoxes} صندوق`;
+                    });
+                }
+
+                // إنشاء الكروت
+                transaction_data.forEach((item, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'trans_card';
+                    card.id = "trans_" + idx;
+                    card.dataset.id = item._id;
+                    card.dataset.bag = item.bag;
+                    card.dataset.cartoon = item.cartoon;
+                    card.dataset.box = item.box;
+                    card.dataset.carNum2 = item.car_num2 || "";
+
+                    // تجميع العملات
+                    let egyptValue = 0, otherValue = 0;
+                    if (item.currencies && item.values) {
+                        item.currencies.forEach((cur, i) => {
+                            let val = parseFloat(item.values[i]) || 0;
+                            if (cur === "مصري") egyptValue += val;
+                            else otherValue += val;
+                        });
+                    }
+                    const egyptFormatted = egyptValue > 0 ? egyptValue.toLocaleString('en-US') + " مصري" : "";
+                    const otherFormatted = otherValue > 0 ? otherValue.toLocaleString('en-US') + " عملات" : "";
+
+                    card.innerHTML = `
+<div class="line"><h3>${item.sec_bank}</h3></div>
+<div class="line"><h3>${item.to_name}</h3><h2>${item.area}</h2></div>
+${egyptValue > 0 ? `<div class="field egypt">${egyptFormatted}</div>` : ""}
+${otherValue > 0 ? `<div class="field others">${otherFormatted}</div>` : ""}
+<div class="fields">
+  <div class="field"><span style="font-weight: bold;">${item.bag}</span> حقيبة</div>
+  <div class="field"><span style="font-weight: bold;">${item.cartoon}</span> كارتونة</div>
+  <div class="field"><span style="font-weight: bold;">${item.box}</span> صندوق</div>
+</div>
+`;
+                    vaultCards.appendChild(card);
+                });
+
+                // أول تحديث
+                updateVaultCount();
+                updateAllAreasCount();
+
+                // توزيع تلقائي للكروت حسب car_num2
+                function autoAssignCards() {
+                    const allCards = document.querySelectorAll('.trans_card');
+                    allCards.forEach(card => {
+                        const carNum2 = card.dataset.carNum2?.trim();
+                        if (carNum2 && carNum2 !== "null") {
+                            const targetArea = Array.from(document.querySelectorAll('.area')).find(area => {
+                                const carNum = area.querySelector('.headers-wrapper .headerr:first-child')?.innerText.trim();
+                                return carNum === carNum2;
+                            });
+                            if (targetArea) {
+                                const tasksDiv = targetArea.querySelector('.tasks');
+                                tasksDiv.appendChild(card);
+                            }
+                        }
+                    });
+                    updateVaultCount();
+                    updateAllAreasCount();
+                }
+
+                autoAssignCards();
+            </script>
+
+
+            <!-- سكريبت تعديل بيانات الشحنات حسب المناطق -->
+            <script>
+                document.getElementById('deliver_mohsana').addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    const allCards = document.querySelectorAll('.trans_card');
+                    const dataToSend = [];
+
+                    allCards.forEach(card => {
+                        const id = card.dataset.id || card.id.replace("trans_", "");
+                        let car_num = "";
+                        let leader_name = "";
+
+                        // نعرف هل الكارت جوه area؟
+                        const parentArea = card.closest('.area');
+                        if (parentArea) {
+                            car_num = parentArea.querySelector('.headers-wrapper .headerr:first-child')?.innerText.trim() || "";
+                            // 👇 هنا نجيب الاسم الكامل من الـ data attribute
+                            const leaderEl = parentArea.querySelector('.headers-wrapper3 .leader:last-child');
+                            leader_name = leaderEl?.dataset.fullname?.trim() || leaderEl?.innerText.trim() || "";
+                        }
+
+                        dataToSend.push({ id, car_num, leader_name });
+                    });
+
+                    // نحطها في input مخفي
+                    document.getElementById('tableDataInput').value = JSON.stringify(dataToSend);
+
+                    // نكمل الإرسال
+                    e.target.submit();
+                });
+
+            </script>
+
+
+        </div>
+
+
+    </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <script>
+        let navigation = document.querySelector('.navigation');
+        let toggle = document.querySelector('.toggle');
+        let mains = document.querySelector('.main');
+        toggle.onclick = function () {
+            navigation.classList.toggle('active');
+            mains.classList.toggle('active');
+        }  
+    </script>
+
+
+
+    <script>
+        let list = document.querySelectorAll('.list');
+        for (let i = 0; i < list.length; i++) {
+            list[i].onclick = function () {
+                let j = 0;
+                while (j < list.length) {
+                    list[j++].className = 'list';
+                }
+                list[i].className = 'list active';
+            }
+        }
+    </script>
+
+    <script>
+
+        var elem = document.documentElement;
+        function openFullscreen() {
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen();
+            } else if (elem.webkitRequestFullscreen) { /* Safari */
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) { /* IE11 */
+                elem.msRequestFullscreen();
+            }
+        }
+
+        function closeFullscreen() {
+            if (document.exitFullscreen) {
+
+                document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) { /* Safari */
+                document.webkitExitFullscreen();
+            } else if (document.msExitFullscreen) { /* IE11 */
+                document.msExitFullscreen();
+            }
+        }
+    </script>
+
+    <script>
+
+        let fullscreen = document.querySelectorAll('.fullscreen');
+        for (let i = 0; i < fullscreen.length; i++) {
+            fullscreen[i].onclick = function () {
+                let j = 0;
+                while (j < fullscreen.length) {
+                    fullscreen[j++].className = 'fullscreen';
+                }
+                fullscreen[i].className = 'fullscreen active';
+            }
+        }
+    </script>
+
+    <script>
+
+        function search_click() {
+            var num = 'hello';
+            document.getElementById("demo").innerHTML = num;
+        }
+
+    </script>
+
+
+    <script>
+
+        // var x = 50;
+        var x = document.getElementById("logout_val").value;
+        console.log(x);
+
+    </script>
+
+    <!-- ======================================================================== -->
+    <!-- ================================  طباعة ================================ -->
+    <!-- ======================================================================== -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var today = new Date(`<%= dateUppx %>`);
+            // today.setDate(today.getDate() + 1); // خليه بكرة
+
+            var dateString = today.toISOString().split('T')[0];
+            document.getElementById('date_up').value = dateString; // ✨ استخدم القيمة مباشرة
+
+            var options = { year: 'numeric', month: 'long', day: 'numeric' };
+            var todayString = today.toLocaleDateString('ar-EG', options);
+            document.getElementById('currentDate').textContent = todayString;
+
+            var formElements = document.querySelectorAll('.form-group select, .form-group input');
+            formElements.forEach(function (element, index) {
+                element.addEventListener('change', function () {
+                    if (index < formElements.length - 1) {
+                        formElements[index + 1].focus();
+                    }
+                });
+            });
+
+            // Flatpickr هيقرأ القيمة اللي جوه input تلقائيًا
+            flatpickr("#date_up", {
+                enableTime: false,
+                // dateFormat: "y-m-d",
+                // minDate: "today",
+                // "disable": [
+                //   function (date) {
+                //     return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+                //   }
+                // ],
+                locale: {
+                    firstDayOfWeek: 0
+                }
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const dateInput = document.getElementById("date_up");
+
+            dateInput.addEventListener("change", function () {
+                const selectedDate = this.value;
+                if (selectedDate) {
+                    // إعادة تحميل الصفحة مع التاريخ في GET
+                    window.location.href = `/deliver_mohsana?date_up=${selectedDate}`;
+                }
+            });
+        });
+    </script>
+    
+    <script>
+        // بيانات العربيات (جاية من السيرفر)
+        const cars = <%- JSON.stringify(mohsanat) %>;
+        const transactions = <%- JSON.stringify(transaction_data) %>;
+
+        // دالة لتحويل الأرقام إلى صيغة عربية مع فواصل
+        function toArabicNumberFormat(number) {
+            if (number == null || number === '') return '';
+            return Number(number).toLocaleString('ar-EG');
+        }
+
+        // دالة لتحويل الأرقام إلى نص بالعربية بصيغة مالية (مثلاً خمسون ألف جنيه فقط لا غير)
+        function numberToArabicWords(num) {
+            if (num === 0) return "صفر جنيه فقط لا غير";
+
+            const ones = ["", "واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة"];
+            const teens = ["عشرة", "أحد عشر", "اثنا عشر", "ثلاثة عشر", "أربعة عشر", "خمسة عشر", "ستة عشر", "سبعة عشر", "ثمانية عشر", "تسعة عشر"];
+            const tens = ["", "عشرة", "عشرون", "ثلاثون", "أربعون", "خمسون", "ستون", "سبعون", "ثمانون", "تسعون"];
+            const hundreds = ["", "مائة", "مائتان", "ثلاثمائة", "أربعمائة", "خمسمائة", "ستمائة", "سبعمائة", "ثمانمائة", "تسعمائة"];
+
+            function convertBelowThousand(n) {
+                let str = "";
+                const h = Math.floor(n / 100);
+                const remainder = n % 100;
+
+                if (h > 0) str += hundreds[h] + " ";
+
+                if (remainder > 0) {
+                    if (remainder < 10) str += ones[remainder];
+                    else if (remainder < 20) str += teens[remainder - 10];
+                    else {
+                        const t = Math.floor(remainder / 10);
+                        const o = remainder % 10;
+                        str += (o ? ones[o] + " و " : "") + tens[t];
+                    }
+                }
+                return str.trim();
+            }
+
+            let result = "";
+            if (num >= 1000000) {
+                const millions = Math.floor(num / 1000000);
+                result += convertBelowThousand(millions) + " مليون ";
+                num %= 1000000;
+            }
+            if (num >= 1000) {
+                const thousands = Math.floor(num / 1000);
+                result += convertBelowThousand(thousands) + " ألف ";
+                num %= 1000;
+            }
+            if (num > 0) result += convertBelowThousand(num);
+
+            return result.trim() + " جنيه فقط لا غير";
+        }
+
+// عند الضغط على زر "تسليم وطباعة"
+document.addEventListener('click', function (e) {
+    const button = e.target.closest('.area .btn-danger');
+    if (!button) return;
+
+    const area = button.closest('.area');
+
+    const carNum = area
+        .querySelector('.headers-wrapper .headerr')
+        ?.innerText.trim();
+
+    const carData = cars.find(c => c.car_num === carNum);
+
+    if (!carData) {
+        alert('❌ لم يتم العثور على بيانات هذه السيارة');
+        return;
+    }
+
+    const shipments = transactions.filter(t =>
+        t.car_num1 === carNum || t.car_num2 === carNum
+    );
+
+    if (shipments.length === 0) {
+        alert('🚫 لا توجد شحنات مرتبطة بهذه السيارة');
+        return;
+    }
+
+    console.log('carNum:', carNum);
+    openReport(carData, shipments);
+});
+
+
+
+        // فتح التقرير
+        function openReport(carData, shipments) {
+            const reportWindow = window.open('', '', 'width=1000,height=800');
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('ar-EG');
+            const timeStr = today.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+
+            let totalValue = 0, totalBags = 0, totalCartons = 0, totalBoxes = 0;
+
+            // shipments.forEach(s => {
+            // if (s.values && s.values.length > 0) {
+            //     totalValue += s.values.map(v => parseFloat(v) || 0).reduce((a, b) => a + b, 0);
+            // }
+            // totalBags += parseInt(s.bag || 0);
+            // totalCartons += parseInt(s.cartoon || 0);
+            // totalBoxes += parseInt(s.box || 0);
+            // });
+
+            const html = `
+            <html lang="ar" dir="rtl">
+                <head>
+                <title>نموذج استلام عهدة - إيجي كاش</title>
+                <style>
+                    body { font-family: 'mainfonts', sans-serif; margin: 10px 20px; direction: rtl; }
+                    h2, h3 { text-align: center; margin: 0; }
+                    .header { display:flex; justify-content: space-between; align-items: center; position: relative; }
+                    .header img { position: absolute; left: 20px; top: 10px; height: 60px; }
+                    .info { margin-top: 10px; line-height: 1.8; font-size: 15px; }
+                    .info div div p{ margin: 2px; font-size: 14px; }
+                    table { width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 14px; }
+                    th, td { border: 1px solid #000; padding: 6px; text-align: center; }
+                    th { background-color: #f4f4f4; }
+                    tfoot td { font-weight: bold; background: #f9f9f9; }
+                    .ack { margin-top: 15px; line-height: 1.6; text-align: justify; font-size: 14px; }
+                    .signatures { margin-top: 10px; line-height: 2; font-size: 14px; } 
+                    .signatures div p{ margin: 2px; font-size: 14px;  } 
+                    .print-btn { text-align: center; margin-top: 10px; }
+                    hr { border: 2px solid #000; margin: 10px 0; }
+                </style>
+                </head>
+                <body>
+                <div class="header">
+                    <img src="EgyCash Logo.png" alt="Logo">
+                    <div>
+                    <h2>إيجي كاش للحلول النقدية</h2>
+                    <h3>إدارة العمليات والتشغيل</h3>
+                    </div>
+                </div>
+    
+                <div class="info">
+                    <div style="display: flex; justify-content: space-around;">
+                    <div>
+                        <p><strong>مشرف العمليات:</strong> .......................</p>
+                        <p><strong>مسؤول العمليات:</strong> .......................</p>
+                        <p><strong>منطقة السير:</strong> ${carData.direction || 'غير محددة'}</p>
+                    </div>
+                    <div>
+                        <p><strong>كود السيارة:</strong> ${carData.car_num}</p>
+                        <p><strong>أمين الخزينة:</strong> .......................</p>
+                        <p><strong>ليوم:</strong> ${dateStr}</p>
+                    </div>
+                    </div>
+                    <hr>
+                    <div style="display: flex; justify-content: space-around;">
+                    <p><strong>التاريخ:</strong> ${dateStr}</p>
+                    <p><strong>وقت الاستلام (ساعة / دقيقة):</strong> ${timeStr}</p>
+                    </div>
+                </div>
+    
+                <h3>بيانات الشحنات</h3>
+                <table>
+                    <thead>
+                    <tr>
+                        <th>م</th>
+                        <th> اسم /الفرع /البنك /الشركه</th>
+                        <th> فرع</th>
+                        <th style="width: 150px;" >رقم السيلز</th>
+                        <th>القيمة</th>
+                        <th style="width: 15px;">عدد الحقائب</th>
+                        <th style="width: 15px;">عدد الكراتين</th>
+                        <th style="width: 15px;">عدد الصناديق</th>
+                        <th style="width: 100px;">ملاحظات</th>
+                    </tr>
+    <tbody>
+    ${shipments.map((s, i) => {
+                let currencies = Array.isArray(s.currencies) ? s.currencies : (typeof s.currencies === 'string' ? s.currencies.split(',').map(c => c.trim()) : []);
+                const values = Array.isArray(s.values) ? s.values : [];
+
+                const egyptianIndexes = [];
+                const foreignIndexes = [];
+
+                currencies.forEach((cur, idx) => {
+                    const c = cur.trim().toUpperCase();
+                    if (c === 'EGP' || c.includes('مصر')) egyptianIndexes.push(idx);
+                    else foreignIndexes.push(idx);
+                });
+
+                // مجموع المصري فقط لكل شحنة
+                const egyptianTotal = egyptianIndexes.map(i => parseFloat(values[i]) || 0).reduce((a, b) => a + b, 0);
+                totalValue += egyptianTotal;
+
+                totalBags += Number(s.bag || 0);
+                totalCartons += Number(s.cartoon || 0);
+                totalBoxes += Number(s.box || 0);
+
+                const formatRanges = (input) => {
+                    if (!input || input.length === 0) return '';
+                    const nums = input.join(',').split(',').map(n => parseInt(n)).filter(n => !isNaN(n)).sort((a, b) => a - b);
+                    if (nums.length === 0) return '';
+                    const ranges = [];
+                    let start = nums[0], prev = nums[0];
+                    for (let j = 1; j <= nums.length; j++) {
+                        if (nums[j] !== prev + 1) {
+                            ranges.push(start === prev ? `[${start}]` : `[${start}:${prev}]`);
+                            start = nums[j];
+                        }
+                        prev = nums[j];
+                    }
+                    return ranges.join(', ');
+                };
+
+                const sanitize = (str) => str ? String(str).replace(/[$\\]/g, '') : '';
+
+                const bag = formatRanges(s.bag_seals);
+                const box = formatRanges(s.box_seals);
+                let sealResult = '';
+                if (box) sealResult += 'ص ' + box + '<br>';
+                if (bag) sealResult += 'ح ' + bag;
+
+                let valueCell = '';
+                let noteCell = '';
+
+                if (egyptianIndexes.length > 0 && foreignIndexes.length > 0) {
+                    valueCell = `<div style="font-weight:bold;">${toArabicNumberFormat(egyptianTotal)}</div><div style="font-size:12px;color:#555;">عملات مختلفة</div>`;
+                    noteCell = s.receipt_num ? toArabicNumberFormat(s.receipt_num) : '';
+                } else if (egyptianIndexes.length > 0) {
+                    valueCell = `<div style="font-weight:bold;">${toArabicNumberFormat(egyptianTotal)}</div>`;
+                    noteCell = '';
+                } else if (foreignIndexes.length > 0) {
+                    valueCell = `<div style="font-size:12px;color:#555;">عملات مختلفة</div>`;
+                    noteCell = s.receipt_num ? toArabicNumberFormat(s.receipt_num) : '';
+                }
+
+                return `
+            <tr>
+                <td>${toArabicNumberFormat(i + 1)}</td>
+                <td>${sanitize(s.sec_bank)}</td>
+                <td>${sanitize(s.to_name)}</td>
+                <td>${sealResult}</td>
+                <td>${valueCell}</td>
+                <td>${toArabicNumberFormat(s.bag || 0)}</td>
+                <td>${toArabicNumberFormat(s.cartoon || 0)}</td>
+                <td>${toArabicNumberFormat(s.box || 0)}</td>
+                <td style="height: 40px;">${noteCell}</td>
+            </tr>
+        `;
+            }).join('')}
+    </tbody>
+    
+    <tfoot>
+    <tr>
+        <td colspan="4">إجمالي الشحنة بالأرقام</td>
+        <td>${toArabicNumberFormat(totalValue)}</td> <!-- المصري فقط -->
+        <td>${toArabicNumberFormat(totalBags)}</td>  <!-- كل الحقائب -->
+        <td>${toArabicNumberFormat(totalCartons)}</td> <!-- كل الكراتين -->
+        <td>${toArabicNumberFormat(totalBoxes)}</td>  <!-- كل الصناديق -->
+        <td></td>
+    </tr>
+    <tr>
+        <td colspan="4">إجمالي الشحنة بالحروف</td>
+        <td colspan="5">${numberToArabicWords(Math.floor(totalValue))}</td> <!-- المصري فقط -->
+    </tr>
+    </tfoot>
+    
+    
+    
+    
+                </table>
+    
+                <h3 style="margin-top:30px;">إقرار استلام عهدة</h3>
+                <hr>
+                <div class="ack">
+        نقر نحن طاقم السيارة ومن قام بالتوقيع أدناه بمسئوليتنا الكلية عن الشحنات التي تم استلامها والمذكورة تفصيليًا أعلاه،
+                وأن إجمالي النقدية في عهدتنا حتى تسليمها، ونقر بمسئوليتنا سواء الفردية أو الجماعية عن أي فقد أو عجز مثبت حتى تسليمها
+                بإيصالات تسليم معتمدة سواء للعميل أو الخزائن الخاصة بالشركة أو مندوبيها في تلك الخزائن ممن لهم حق استلام الشحنات،
+                وهذا إقرار منا بذلك.            </div>
+    
+                <div class="signatures" style="display: flex; justify-content: space-around;">
+                    <div>
+                    <p>اسم قائد الطاقم: .........................</p>
+                    <p>اسم أمن نقل الأموال: ...................</p>
+                    <p>اسم أمن نقل الأموال 2: .....................</p>
+                    <p>التاريخ: ${dateStr}</p>
+                    </div>
+                    <div>
+                    <p>التوقيع: ....................</p>
+                    <p>التوقيع: ....................</p>
+                    <p>التوقيع: ....................</p>
+                    <p>وقت المغادرة (ساعة / دقيقة): ...........</p>
+                    </div>
+                </div>
+    
+                <div class="print-btn">
+                    <button id="printBtn" style="padding:20px">🖨️ طباعة النموذج</button>
+                </div>
+    
+                <script>
+                    document.getElementById('printBtn').addEventListener('click', async function() {
+            this.style.display = 'none';
+            window.print();
+    
+            try {
+            await fetch('/deliver_mohsana/data', {  // عدل الرابط حسب باك أندك
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                car_id: '${carData._id}',                      // معرّف السيارة
+                shipment_ids: ${JSON.stringify(shipments.map(s => s._id))} // مصفوفة معرّفات الشحنات
+                })
+            });
+            } catch (err) {
+            console.error('❌ حدث خطأ أثناء إرسال البيانات:', err);
+            alert('❌ فشل إرسال البيانات للباك');
+            }
+    
+            window.print();
+        });
+                        
+                <\/script>
+                </body>
+            </html>
+            `;
+
+            reportWindow.document.write(html);
+            reportWindow.document.close();
+        }
+
+    </script>
+
+
+
+</body>
+
+</html>

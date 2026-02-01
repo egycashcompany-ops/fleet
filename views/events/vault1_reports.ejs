@@ -1,0 +1,425 @@
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التقارير</title>
+  <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+      <!--  Flatpickr  -->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/themes/dark.css">
+    
+
+  <style>
+
+
+    .form-contain-data{
+  /* position: fixed; */
+  margin-top: 10px;
+  width: 100%;
+  background: #e7e7e7;
+  border-radius: 10px;
+  border-color: #333;
+  border-style: solid;
+  border-width: 1px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 25px;
+  font-size: 18px;
+  font-family: mainfonts;
+  font-weight: bold;
+    }
+
+.form-contain-logo {
+  display: grid;
+    grid-template-columns: 30% 70%;
+    gap: 10px;
+  position: relative;
+  width: 100%;              /* make container span full width */
+  /* display: flex; */
+  justify-content: center;  /* center horizontally */
+ 
+}
+
+.form-contain-report {
+  display: grid;
+    grid-template-columns: 50% 50%;
+    gap: 10px;
+  position: relative;
+  width: 100%;              /* make container span full width */
+  /* display: flex; */
+  justify-content: center;  /* center horizontally */
+  margin-top: 30px;
+ 
+}
+
+  .form-contain-logo img {
+  height: 80px;
+  display: block;
+  margin: 0 30% 0 0;
+}
+
+.form-contain-title {
+  font-size: 30px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    gap: 20px;
+  }
+
+  /* From Uiverse.io by sekaiking */ 
+/* From Uiverse.io by Voxybuns */ 
+button {
+  /* Variables */
+  --button_radius: 0.75em;
+  --button_color: #e8e8e8;
+  --button_outline_color: #000000;
+  font-size: 17px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--button_radius);
+  background: var(--button_outline_color);
+}
+
+.button_top {
+  display: block;
+  box-sizing: border-box;
+  border: 2px solid var(--button_outline_color);
+  border-radius: var(--button_radius);
+  padding: 0.75em 1.5em;
+  background: var(--button_color);
+  color: var(--button_outline_color);
+  transform: translateY(-0.2em);
+  transition: transform 0.1s ease;
+}
+
+button:hover .button_top {
+  /* Pull the button upwards when hovered */
+  transform: translateY(-0.33em);
+}
+
+button:active .button_top {
+  /* Push the button downwards when pressed */
+  transform: translateY(0);
+}
+
+
+</style>
+
+
+  
+</head>
+<body>
+
+<div class="navigation">
+  <div class="toggle"></div>
+      <ul>
+      
+              
+      <li class="list">
+        <a href="/vault1">
+          <span class="icon"><ion-icon name="cash-outline"></ion-icon></span>
+          <span class="title">بيان الشحنات</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/receive_mohsana">
+          <span class="icon"><ion-icon name="enter-outline"></ion-icon></span>
+          <span class="title">إستلام</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/deliver_mohsana">
+          <span class="icon"><ion-icon name="exit-outline"></ion-icon></span>
+          <span class="title">تسليم</span>
+        </a>
+      </li>
+
+      
+      <li class="list active">
+        <a href="">
+          <span class="icon"><ion-icon name="document-text-outline"></ion-icon></span>
+          <span class="title">التقارير</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <form action="/login" class="action_btnn1" method="get">
+          <a href="/login">
+
+            <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+            <span class="title">خروج</span>
+            <input class="textx160" type="number" value="1" id="logout_val" name="logout_val" />
+
+          </a>
+        </form>
+      </li>
+
+    </ul>
+  
+</div>
+
+<div class="main">
+<div class="header">
+  <h1>التقارير</h1>
+
+  <div class="headerTitle" >
+    <h1 class="h1" style="left: 150px;"><%= user_data.user %></h1>
+  </div>
+
+  <span class="title" style="left: 150px;">
+    <ion-icon src="/icons/person-circle.svg"></ion-icon>
+    <a href="/home" style="text-decoration:none">
+    <ion-icon src="/icons/home.svg"></ion-icon>
+  </a>
+  
+  </span>
+  <img style=" position: absolute; height: 30px; top: 20px; left: 20px; " src="\logo2.png" style="text-decoration:none">
+  
+</div>
+
+<div class="form-grid">
+
+  <div class="form-group">
+    <div class="form-contain-data">
+      <div class="form-contain-logo">
+        <img src="\banks\cbe.png" alt="CBE Logo">
+        <div class="form-contain-title">البنك المركزي المصري</div>
+      </div>
+  
+      <div class="form-contain-report">
+        <button>
+          <span class="button_top"> Button </span>
+        </button>
+        <button>
+          <span class="button_top"> Button </span>
+        </button>
+      
+      </div>
+      </div>
+  </div>
+
+  <div class="form-group">
+    <div class="form-contain-data">
+      <div class="form-contain-logo">
+        <img src="\banks\el ahaly.png" alt="CBE Logo">
+        <div class="form-contain-title">البنك الأهلي المصري</div>
+      </div>
+  
+      <div class="form-contain-report">
+        <button>
+          <span class="button_top"> Button </span>
+        </button>
+        <button>
+          <span class="button_top"> Button </span>
+        </button>
+      
+      </div>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <div class="form-contain-data">
+      <div class="form-contain-logo">
+        <img src="\banks\misr.png" alt="CBE Logo">
+        <div class="form-contain-title">بنك مصر</div>
+      </div>
+  
+      <div class="form-contain-report">
+        <button>
+          <span class="button_top"> Button </span>
+        </button>
+        <button>
+          <span class="button_top"> Button </span>
+        </button>
+      
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  populateFilters();
+});
+
+function populateFilters() {
+  const table = document.getElementById("transactionTable");
+  const headers = table.querySelectorAll("thead th");
+  const rows = table.querySelectorAll("tbody tr");
+
+  headers.forEach((header, columnIndex) => {
+    // Skip "م" (index 0) and "قيمة الشحنه المراد تسليمها" (index 5) columns
+    if (columnIndex !== 0 && columnIndex < headers.length - 1) {
+      const select = header.querySelector("select");
+      if (select) {
+        const uniqueValues = new Set();
+        rows.forEach(row => {
+          const cell = row.querySelectorAll("td")[columnIndex];
+          if (cell) {
+            uniqueValues.add(cell.textContent.trim());
+          }
+        });
+        uniqueValues.forEach(value => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = value;
+          select.appendChild(option);
+        });
+      }
+    }
+  });
+
+  // WebSocket connection
+  const ws = new WebSocket('ws://pola:6060');
+
+  // When a message is received from the server
+  ws.onmessage = function(event) {
+    const message = JSON.parse(event.data); // Parse the received JSON message
+    // Update the table with the new data
+    // For example:
+    updateTable(message);
+  };
+
+  // Function to update the table with new data
+  function updateTable(data) {
+    // Implement logic to update the table based on the received data
+    // For example:
+    // Find the appropriate row in the table and update its content
+  }
+}
+
+function filterTable() {
+  const table = document.getElementById("transactionTable");
+  const rows = table.querySelectorAll("tbody tr");
+  const selects = table.querySelectorAll("thead select");
+
+  rows.forEach(row => {
+    let shouldDisplay = true;
+    selects.forEach((select, index) => {
+      // Skip "م" (index 0) and "قيمة الشحنه المراد تسليمها" (index 5) columns
+      if (index !== 0 && select.value !== "" && index < row.children.length) {
+        const cell = row.children[index];
+        if (cell && cell.textContent.trim() !== select.value) {
+          shouldDisplay = false;
+        }
+      }
+    });
+    row.style.display = shouldDisplay ? "" : "none";
+  });
+}
+</script>
+
+
+
+
+</div>
+
+
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+<script>
+  let navigation = document.querySelector('.navigation');
+  let toggle = document.querySelector('.toggle');
+  let mains = document.querySelector('.main');
+  toggle.onclick = function (){
+    navigation.classList.toggle('active');
+    mains.classList.toggle('active');
+  }  
+</script>
+
+
+
+<script>
+  let list = document.querySelectorAll('.list');
+  for (let i=0; i<list.length; i++){
+    list[i].onclick = function(){
+      let j = 0;
+      while(j < list.length){
+        list[j++].className = 'list';
+      }
+      list[i].className = 'list active';
+    }
+  }
+</script>
+
+<script>
+
+  var elem = document.documentElement;
+  function openFullscreen() {
+    if (elem.requestFullscreen) {
+      elem.requestFullscreen();
+    } else if (elem.webkitRequestFullscreen) { /* Safari */
+      elem.webkitRequestFullscreen();
+    } else if (elem.msRequestFullscreen) { /* IE11 */
+      elem.msRequestFullscreen();
+    }
+  }
+  
+  function closeFullscreen() {
+    if (document.exitFullscreen) {
+    
+      document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) { /* Safari */
+      document.webkitExitFullscreen();
+    } else if (document.msExitFullscreen) { /* IE11 */
+      document.msExitFullscreen();
+    }
+  }
+  </script>
+
+<script>
+  
+  let fullscreen = document.querySelectorAll('.fullscreen');
+  for (let i=0; i<fullscreen.length; i++){
+    fullscreen[i].onclick = function(){
+      let j = 0;
+      while(j < fullscreen.length){
+        fullscreen[j++].className = 'fullscreen';
+      }
+      fullscreen[i].className = 'fullscreen active';
+    }
+  }
+</script>
+
+<script>
+
+// var x = 50;
+var x = document.getElementById("logout_val").value;
+console.log(x);
+
+</script>
+
+<script>
+  document.getElementById("shipmentType_edit").onchange = function(){ 
+  var xt = document.getElementById("shipmentType_edit").value;
+  if (xt == "يومي") {
+    document.getElementById("mosana_edit00").style.visibility = "hidden";
+  } else {
+    document.getElementById("mosana_edit00").style.visibility = "visible";
+  };
+};
+
+</script>
+
+</body>
+</html>

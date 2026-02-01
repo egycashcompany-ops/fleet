@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> إنذارات الصيانة </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- <link rel="stylesheet" type="text/css" href="https://localhost:6060/style.css"> -->
+    <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <!-- Flatpickr -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/themes/dark.css">
+
+    <style>
+        :root {
+            max-height: 100vh !important;
+            max-width: calc(100vw - 5%) !important;
+        }
+
+        .header {
+            font-family: "mainfonts" !important;
+            margin-bottom: .5rem;
+        }
+
+        .navigation ul li a .icon {
+            padding-top: 6px;
+        }
+
+        .form-group input {
+                width: 80px;
+                text-align: center;
+        }
+
+        .right-table-container {
+            max-height: 780px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .right-table-container thead th {
+            position: sticky;
+            top: 0;
+            background: black;
+            /* الخلفية عشان تبان فوق */
+            color: white;
+            z-index: 2;
+        }
+
+        .left-table-container {
+            max-height: 780px;
+            overflow-y: auto;
+            /* يخلي الجدول يعمل scroll رأسي */
+            overflow-x: hidden;
+            /* يمنع الاسكرول الأفقي */
+        }
+
+        .left-table-container thead th {
+            position: sticky;
+            top: 0;
+            background: black;
+            /* الخلفية عشان تبان فوق */
+            color: white;
+            z-index: 2;
+        }
+
+        .table-font {
+            font-size: 20px;
+        }
+
+        #currency-tbody tr td {
+            padding: .2rem .2rem !important;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 155px 200px 200px 200px 150px 100px 195px 195px 165px;
+            gap: 10px;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+        }
+
+        .year-picker-container {
+            width: 250px;
+            text-align: center;
+        }
+
+        .year-input {
+            width: 100%;
+            padding: 10px;
+            font-size: 18px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .year-grid {
+            display: none;
+            position: absolute;
+            /* مهم */
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            z-index: 9999;
+            /* أعلى من أي حاجة في الصفحة */
+        }
+
+        .year-grid div {
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .year-grid div:hover {
+            background: #007bff;
+            color: #fff;
+        }
+
+        .multi-select-container {
+            position: relative;
+            width: 150px;
+        }
+
+        .multi-select-input {
+            width: 100%;
+            cursor: pointer;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .multi-select-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            background: #fff;
+            z-index: 9999;
+        }
+
+        .multi-select-dropdown label {
+            display: flex;
+            align-items: center;
+            padding: 3px 8px;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+
+        .multi-select-dropdown input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 5px;
+            margin-left: 5px;
+        }
+
+        table {
+            font-family: "mainfonts" !important;
+            font-weight: 500 !important;
+            /* font-size: 18px !important; */
+
+        }
+
+        #report-date,
+        #currency-date {
+            font-family: "mainfonts" !important;
+            font-weight: 500 !important;
+            /* font-size: 22px !important; */
+        }
+
+        thead tr th {
+            background-color: #e2e2e2 !important;
+        }
+
+        tbody tr td {
+            text-align: center;
+            vertical-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navigation">
+        <div class="toggle"></div>
+        
+        <ul style="padding-left: 0; margin-top: 50px;" >
+    
+    <li class="list">
+      <a href="/fleet">
+        <span class="icon"><ion-icon src="/icons/car-outline.svg"></ion-icon></span>
+        <span class="title">السيارات</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/one_car">
+        <span class="icon"><ion-icon src="/icons/document-text-outline.svg"></ion-icon></span>
+        <span class="title">بيانات سيارة</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/drivers">
+        <span class="icon"><ion-icon src="/icons/man-outline.svg"></ion-icon></span>
+        <span class="title">السائقين</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/fleet_attendance">
+        <span class="icon"><ion-icon src="/icons/finger-print-outline.svg"></ion-icon></span>
+        <span class="title">تمام الإدارة</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/cars_log">
+        <span class="icon"><ion-icon src="/icons/trail-sign-outline.svg"></ion-icon></span>
+        <span class="title">كشف حركة</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/cars_maintenance">
+        <span class="icon"><ion-icon src="/icons/build-outline.svg"></ion-icon></span>
+        <span class="title">الصيانات</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="">
+        <span class="icon"><ion-icon src="/icons/speedometer-outline.svg"></ion-icon></span>
+        <span class="title">التفويل</span>
+      </a>
+    </li>
+
+            <li class="list">
+      <a href="/fleet_accident">
+        <span class="icon"><ion-icon name="train"></ion-icon></span>
+        <span class="title">الحوادث</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/taeen_drivers">
+        <span class="icon"><ion-icon src="/icons/checkbox-outline.svg"></ion-icon></span>
+        <span class="title">التعيين</span>
+      </a>
+    </li>
+
+   <!-- <li class="list">
+      <a href="/tash_cars">
+        <span class="icon"><ion-icon src="/icons/sync-outline.svg"></ion-icon></span>
+        <span class="title">التشغيل</span>
+      </a>
+    </li> -->
+
+          <li class="list">
+        <a href="/fleet_data_edit">
+          <span class="icon"><ion-icon src="/icons/server.svg"></ion-icon></span>
+          <span class="title">البيانات</span>
+        </a>
+      </li>
+
+    <li class="list">
+      <a href="/fleet_dashboard">
+        <span class="icon"><ion-icon src="/icons/grid.svg"></ion-icon></span>
+        <span class="title">Dashboard</span>
+      </a>
+    </li>
+    
+    <li class="list active">
+      <a href="">
+        <span class="icon"><ion-icon name="settings-outline"></ion-icon></span>
+        <span class="title">إنذارات</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <form action="/login" class="action_btnn1" method="get">
+      <a href="/login">
+        
+        <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+        <span class="title">خروج</span>
+        <input class="textx160" type="number" value="1" id="logout_val" name="logout_val"/>
+      
+      </a>
+    </form>
+    </li>
+
+  </ul>
+    </div>
+
+    <div class="main">
+        <div class="header ">
+            <h1 style="font-size: 26px; padding-top: 6px;"> إنذارات الصيانة
+                <span id="currentDate1" style="color: yellow; ">
+
+                </span>
+            </h1>
+            <div class=""></div>
+            <div class="headerTitle">
+
+            </div>
+            <span class="title" style="left: 150px;">
+                <ion-icon name="person-circle"></ion-icon>
+                <a href="/home" style="text-decoration:none">
+                    <ion-icon name="home"></ion-icon>
+                </a>
+            </span>
+            <img style="position: absolute; height: 30px; top: 20px; left: 20px;" src="\logo2.png"
+                style="text-decoration:none">
+        </div>
+        <!-- ############################## Transaction with Tommy ######################################### -->
+  
+        <div>
+            <!-- الجزء الأول -->
+            <div style="height: 750px; width: 380px; overflow-x: hidden;">
+                <div class="form-container">
+                    <% TypeCar.forEach((car) => { %>
+                        <div class="row d-flex justify-content-start align-content-center text-center ">
+                            <div style="width: 51%;">
+                                <div style="margin: 10px;">
+                                    <%= car.fm_car_type %>
+                                </div>
+                            </div>
+
+                            <div class="col-2">
+                                <div class="form-group d-flex" style="margin: 5px;">
+                                    <input type="hidden" name="carType[]" value="<%= car.fm_car_type %>">
+
+                                    <input type="text" required autocomplete="off" name="carMaint[]"
+                                        value="<%= car.fm_car_maint %>" class="text-center" style="width:100px;">
+                                    <label style="margin: 10px;">KM</label>
+                                </div>
+                            </div>
+                        </div>
+                    <% }) %>
+
+                </div>
+            </div>
+
+            <!-- الجزء الثاني -->
+            <div style=" position: absolute; top: 70px; right: 420px; width: 290px; overflow-x: hidden;">
+                <div class="form-container d-flex justify-content-center align-content-center">
+                    <div class="text-center">
+
+                        <div class="form-group d-flex" style="margin: 5px;">
+                            <label style="margin: 10px;">إنذار <span style="background-color: yellow;"> اصفر </span> عند</label>
+                            <input type="text" required name="yellow_alarm" value="<%=yellow_alarm%>">
+                            <label style="margin: 10px;">KM</label>
+                        </div>
+
+                        <div class="form-group d-flex" style="margin: 5px;">
+                            <label style="margin: 10px;">إنذار <span style="background-color: red;"> احمر </span> عند</label>
+                            <input type="text" required name="red_alarm" value="<%=red_alarm%>">
+                            <label style="margin: 10px;">KM</label>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div style=" position: absolute; top: 240px; right: 420px; width: 290px; overflow-x: hidden; text-align: start; margin-top: 20px;">
+                <button type="submit" id="save" style="   background-color: #232564;
+                                                        color: #fff;
+                                                        border: none;
+                                                        font-size: 25px;
+                                                        width: 290px;
+                                                        height: 60px;
+                                                        border-radius: 10px;
+                                                        text-align: center;
+                                                        cursor: pointer;
+                                                        transition: background-color 0.3s ease;
+                                                        font-family: mainfonts;"> حفظ</button>
+            </div>
+            </div>
+       
+    </div>
+    <!-- ############################## Transaction with Tommy start ######################################### -->
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <!-- Flatpickr -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+    <!-- ======================= Toggle ======================= -->
+    <script>
+        let navigation = document.querySelector('.navigation');
+        let toggle = document.querySelector('.toggle');
+        let mains = document.querySelector('.main');
+        toggle.onclick = function () {
+            navigation.classList.toggle('active');
+            mains.classList.toggle('active');
+        }  
+    </script>
+    <script>
+        const saveBtn = document.getElementById('save');
+
+        saveBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+
+            // اقرأ البيانات من الفورم
+            const carTypes = [...document.getElementsByName('carType[]')].map(x => x.value);
+            const carMaint = [...document.getElementsByName('carMaint[]')].map(x => x.value);
+
+            const yellow = document.getElementsByName('yellow_alarm')[0].value;
+            const red = document.getElementsByName('red_alarm')[0].value;
+
+            // دمج type + maint في object array
+            const carTypesArray = carTypes.map((type, i) => ({
+                fm_car_type: type,
+                fm_car_maint: carMaint[i] || ""
+            }));
+
+            // الشكل النهائي للباك
+            const bodyData = {
+                carTypes: carTypesArray,
+                yellow_alarm: yellow,
+                red_alarm: red
+            };
+
+            console.log("Final body data:", bodyData);
+
+            // إرسال لـ backend
+            await fetch('/cars_alarm', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(bodyData)
+            });
+            alert("تم الحفظ بنجاح");
+
+        });
+    </script>
+
+
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

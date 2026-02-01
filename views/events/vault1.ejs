@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> شحنات المحصنة </title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css"> -->
+  <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <!-- Flatpickr -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/themes/dark.css">
+
+  <style>
+
+    .icon {
+      line-height : 80px !important;
+    }
+
+    .bg-info-subtle {
+      background-color: #dbdbdb !important;
+    }
+    :root {
+      max-height: 100vh !important;
+      max-width: calc(100vw - 5%) !important;
+    }
+
+    .header {
+      font-family: "mainfonts" !important;
+    }
+
+    .right-table-container {
+      max-height: 780px;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .right-table-container thead th {
+      position: sticky;
+      top: 0;
+      background: black;
+      /* الخلفية عشان تبان فوق */
+      color: white;
+      z-index: 2;
+    }
+
+    .left-table-container {
+      max-height: 780px;
+      overflow-y: auto;
+      /* يخلي الجدول يعمل scroll رأسي */
+      overflow-x: hidden;
+      /* يمنع الاسكرول الأفقي */
+    }
+
+    .left-table-container thead th {
+      position: sticky;
+      top: 0;
+      background: black;
+      /* الخلفية عشان تبان فوق */
+      color: white;
+      z-index: 2;
+    }
+
+    .table-font {
+      font-size: 20px;
+    }
+
+    #currency-tbody tr td {
+      padding: .2rem .2rem !important;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 155px 200px 200px 200px 150px 100px 195px 195px 165px;
+      gap: 10px;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      direction: rtl;
+    }
+
+    .year-picker-container {
+      width: 250px;
+      text-align: center;
+    }
+
+    .year-input {
+      width: 100%;
+      padding: 10px;
+      font-size: 18px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .year-grid {
+      display: none;
+      position: absolute;
+      /* مهم */
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      border: 1px solid #ddd;
+      padding: 10px;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      z-index: 9999;
+      /* أعلى من أي حاجة في الصفحة */
+    }
+
+    .year-grid div {
+      padding: 8px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .year-grid div:hover {
+      background: #007bff;
+      color: #fff;
+    }
+
+    .multi-select-container {
+      position: relative;
+      width: 150px;
+    }
+
+    .multi-select-input {
+      width: 100%;
+      cursor: pointer;
+      padding: 15px;
+      box-sizing: border-box;
+    }
+
+    .multi-select-dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      max-height: 200px;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      background: #fff;
+      z-index: 9999;
+    }
+
+    .multi-select-dropdown label {
+      display: flex;
+      align-items: center;
+      padding: 3px 8px;
+      cursor: pointer;
+      margin-left: 15px;
+    }
+
+    .multi-select-dropdown input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-right: 5px;
+      margin-left: 5px;
+    }
+
+    table {
+      font-family: "mainfonts" !important;
+      font-weight: 500 !important;
+      /* font-size: 18px !important; */
+
+    }
+
+    #report-date,
+    #currency-date {
+      font-family: "mainfonts" !important;
+      font-weight: 500 !important;
+      /* font-size: 22px !important; */
+    }
+  </style>
+</head>
+
+<body>
+  <div class="navigation">
+    <div class="toggle"></div>
+    <ul style="padding-left: 0; margin-top: 55px;">
+      
+      <li class="list active">
+        <a href="">
+          <span class="icon"><ion-icon name="cash-outline"></ion-icon></span>
+          <span class="title">بيان الشحنات</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/receive_mohsana">
+          <span class="icon"><ion-icon name="enter-outline"></ion-icon></span>
+          <span class="title">إستلام</span>
+        </a>
+      </li>
+
+
+      <li class="list">
+        <a href="/deliver_mohsana">
+          <span class="icon"><ion-icon name="exit-outline"></ion-icon></span>
+          <span class="title">تسليم</span>
+        </a>
+      </li>
+
+            
+      <li class="list">
+        <a href="/vault1_reports">
+          <span class="icon"><ion-icon name="document-text-outline"></ion-icon></span>
+          <span class="title">التقارير</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <form action="/login" class="action_btnn1" method="get">
+          <a href="/login">
+
+            <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+            <span class="title">خروج</span>
+            <input class="textx160" type="number" value="1" id="logout_val" name="logout_val" />
+
+          </a>
+        </form>
+      </li>
+    </ul>
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <h1 style="font-size: 26px; padding-top: 6px;"> بيان شحنات المحصنة عن يوم
+        <span id="currentDate1" style="color: yellow; ">
+          <%=start_date%>
+        </span>
+      </h1>
+      
+      <div class="headerTitlex">
+        <h1 class="h11" style="left: 150px;">
+          <%= user_data.user %>
+        </h1>
+      </div>
+      <span class="title" style="left: 150px;">
+        <ion-icon name="person-circle"></ion-icon>
+        <a href="/home" style="text-decoration:none">
+          <ion-icon name="home"></ion-icon>
+        </a>
+      </span>
+      <img style="position: absolute; height: 30px; top: 20px; left: 20px;" src="\logo2.png"
+        style="text-decoration:none">
+    </div>
+    <!-- ############################## Transaction with Tommy ######################################### -->
+    <div class="form-grid mt-2 " style="grid-template-columns: 220px 150px 1090px 200px;">
+      <div class="form-group me-4 ">
+        <div class="multi-select-container">
+          <input type="text" id="banks_input" placeholder="اختر البنك" autocomplete="off"
+            style="width: 200px; cursor: pointer;" required readonly>
+          <!-- القائمة -->
+          <div id="banks_dropdown" class="multi-select-dropdown"
+            style="left: auto; display:none; border: 1px solid #ccc; width: 210px; max-height: 200px; overflow-y: auto; background: #fff; position: absolute; z-index: 99999;">
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="">
+          <select id="choose-currency" name="choose-currency" style="width: 150px; cursor: pointer;">
+            <option value="كل العملات" selected>كل العملات</option>
+            <option value="مصرى">مصرى</option>
+            <option value="اجنبى">اجنبى</option>
+          </select>
+        </div>
+      </div>
+      <div class="malhoza d-flex">
+        <label class="mola">ملاحظة</label>
+        <input type="text" class="mol_input" id="malhoza" name="malhoza" style="width: 1090px; margin-right: -1000px; height: 56px; margin-top: 2px;"
+          placeholder="اكتب ملاحظة هنا">
+      </div>
+    </div>
+    <span class="icon mt-2 " style="cursor: pointer;" id="printBtn">
+      <ion-icon class=" " name="print-outline" style="position: fixed !important; left: 20px; top: 85px;"
+        size="large"></ion-icon>
+    </span>
+    <div class="row ms-0 ">
+      <div class="col-9">
+        <!-- ###################### Table 1 ###################### -->
+        <table id="banks_table"
+          class="table table-bordered table-striped m-3 border-5 right-table-container table-font">
+          <thead>
+            <tr class="text-center">
+              <th id="report-date" colspan="8" class="text-white" style="background-color: #2f2f35;">
+                بيان شحنات المحصنة عن يوم <span id="currentDate2" style="color: yellow; ">
+                  <%=start_date%>
+                </span>
+              </th>
+            </tr>
+            <tr class="text-center bg-info-subtle">
+              <td>م</td>
+              <td>اسم البنك</td>
+              <td>عدد المحصنات</td>
+              <td class="col-masry">المصري</td>
+              <td class="col-foreign">اجمالي العملات</td>
+              <td>الحقائب</td>
+              <td>كرتونه</td>
+              <td>صندوق</td>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+          <tfoot class="text-center">
+            <tr class="bg-info-subtle">
+              <td colspan="2" class="bg-info-subtle">الإجمالي</td>
+              <td id="total-fortified" class="bg-info-subtle"></td>
+              <td id="total-egp" class="bg-info-subtle col-masry"></td>
+              <td id="total-other" class="bg-info-subtle col-foreign"></td>
+              <td id="total-bags" class="bg-info-subtle"></td>
+              <td id="total-cartoons" class="bg-info-subtle"></td>
+              <td id="total-boxs" class="bg-info-subtle"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="col-3 left-table-container">
+        <!-- ###################### Table 2 ###################### -->
+        <table id="currency-table" class="table table-bordered table-striped m-3 border-5 table-font">
+          <thead>
+            <tr class="text-center table-striped">
+              <th id="currency-date" colspan="2" class="text-center m-3 text-white overflow-y-hidden"
+                style="background-color: #2f2f35;">
+                اجمالى العملة عن يوم <span id="currentDate3" style="color: yellow; ">
+                  <%=start_date%>
+                </span>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="currency-tbody">
+            <tr class="text-center m-3 ">
+              <td class="">امريكى</td>
+              <td class="">0</td>
+            </tr>
+            <tr class="text-center m-3 ">
+              <td class="">يورو</td>
+              <td class="">0</td>
+            </tr>
+            <tr class="text-center m-3 ">
+              <td class="p-1">جنيه استرلينى</td>
+              <td class="">0</td>
+            </tr>
+            <tr class="text-center m-3 ">
+              <td class="">اماراتى</td>
+              <td class="">0</td>
+            </tr>
+            <tr class="text-center m-3 ">
+              <td class="">سعودى</td>
+              <td class="">0</td>
+            </tr>
+            <tr class="text-center m-3 ">
+              <td class="">قطرى</td>
+              <td class="">0</td>
+            </tr>
+            <tr class="text-center m-3 ">
+              <td class="">عمانى</td>
+              <td class="">0</td>
+            </tr>
+            <tr class="text-center m-3 ">
+              <td class="">اردنى</td>
+              <td class="">0</td>
+            </tr>
+            <tr class="text-center m-3 ">
+              <td class="">كويتى</td>
+              <td class="">0</td>
+            </tr>
+            <tr class="text-center m-3 ">
+              <td class="">بحرينى</td>
+              <td class="">0</td>
+            </tr>
+            <tr class="text-center m-3 ">
+              <td class="">سويسرى</td>
+              <td class="">0</td>
+            </tr>
+            <tr class="text-center m-3 ">
+              <td class="">كندى</td>
+              <td class="">0</td>
+            </tr>
+            <tr class="text-center m-3 ">
+              <td class="">استرالى</td>
+              <td class="">0</td>
+            </tr>
+            <tr class="text-center m-3 ">
+              <td class="">سويدى</td>
+              <td class="">0</td>
+            </tr>
+            <tr class="text-center m-3 ">
+              <td class="">دنماركى</td>
+              <td class="">0</td>
+            </tr>
+            <tr class="text-center m-3 ">
+              <td class="">ين يابانى</td>
+              <td class="">0</td>
+            </tr>
+            <tr class="text-center m-3 ">
+              <td class="">نرويجي</td>
+              <td class="">0</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="text-center">
+              <td class="bg-info-subtle">الاجمالى</td>
+              <td id="currency-grand-total" class="bg-info-subtle">0</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+  <!-- ############################## Transaction with Tommy start ######################################### -->
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- jQuery JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <!-- Flatpickr -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+  <!-- ======================= Toggle ======================= -->
+  <script>
+    let navigation = document.querySelector('.navigation');
+    let toggle = document.querySelector('.toggle');
+    let mains = document.querySelector('.main');
+    toggle.onclick = function () {
+      navigation.classList.toggle('active');
+      mains.classList.toggle('active');
+    }  
+  </script>
+  <!-- ======================= Flatpickr ======================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      flatpickr("#start_date", {
+        enableTime: false,
+        dateFormat: "Y-m-d",
+        locale: { firstDayOfWeek: 6 }
+      });
+    });
+  </script>
+  <!-- ======================= تحديث الجدول ======================= -->
+  <script>
+    const rawData = '<%- data1 %>';
+    const onceParsed = JSON.parse(rawData);
+    const data1 = typeof onceParsed === "string" ? JSON.parse(onceParsed) : onceParsed;
+
+    const bankNames = data1[0].banks.map(item => item.bank);
+    const input = document.getElementById("banks_input");
+    const dropdown = document.getElementById("banks_dropdown");
+    let selectedBanks = [];
+
+    // استعادة العملة والبنوك من Local Storage
+    const savedCurrency = localStorage.getItem('selectedCurrency');
+    const savedBanks = JSON.parse(localStorage.getItem('selectedBanks') || '[]');
+
+    if (savedBanks.length) {
+      selectedBanks = savedBanks;
+      input.value = selectedBanks.join(', ');
+    }
+
+    if (savedCurrency) {
+      $("#choose-currency").val(savedCurrency);
+    }
+
+    // توليد قائمة البنوك مع checkboxes
+    function populateDropdown() {
+      dropdown.innerHTML = '';
+      bankNames.forEach(bank => {
+        const label = document.createElement('label');
+        label.style.display = 'flex';
+        label.style.alignItems = 'center';
+        label.style.padding = '3px 8px';
+        label.style.cursor = 'pointer';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.value = bank;
+        checkbox.style.width = '20px';
+        checkbox.style.marginRight = '5px';
+        checkbox.onchange = updateSelectedBanks;
+
+        // تحديد البنوك المحفوظة
+        if (selectedBanks.includes(bank)) {
+          checkbox.checked = true;
+        }
+
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(bank));
+        dropdown.appendChild(label);
+      });
+    }
+
+    // عرض/إخفاء dropdown عند الضغط على input
+    input.addEventListener('click', function () {
+      dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!dropdown.contains(e.target) && e.target !== input) {
+        dropdown.style.display = 'none';
+      }
+    });
+
+    // تحديث البنوك المختارة وحفظها
+    function updateSelectedBanks() {
+      selectedBanks = Array.from(dropdown.querySelectorAll('input[type=checkbox]:checked'))
+        .map(cb => cb.value);
+      input.value = selectedBanks.join(', ');
+
+      // حفظ البنوك المختارة
+      localStorage.setItem('selectedBanks', JSON.stringify(selectedBanks));
+
+      renderTable();
+    }
+
+    // تغيير العملة وحفظها
+    $("#choose-currency").on("change", function () {
+      localStorage.setItem('selectedCurrency', $(this).val());
+      renderTable();
+    });
+
+    // عرض الجدول حسب البنوك والعملات المختارة
+    function renderTable() {
+      const $tbody = $("#table-body");
+      $tbody.empty();
+      const banks = data1[0].banks;
+      const totals = {
+        count: 0,
+        totalEGP: 0,
+        totalOther: 0,
+        totalBags: 0,
+        totalCartoons: 0,
+        totalBoxes: 0
+      };
+
+      const selectedCurrency = $("#choose-currency").val() || 'كل العملات';
+
+      const $thead = $("#banks_table thead tr.bg-info-subtle");
+      const $tfoot = $("#banks_table tfoot tr");
+
+      $thead.find('td.col-masry, td.col-foreign, th.col-masry, th.col-foreign').show();
+      $tfoot.find('td.col-masry, td.col-foreign').show();
+
+      if (selectedCurrency === "مصرى") {
+        $thead.find('td.col-foreign, th.col-foreign').hide();
+        $tfoot.find('td.col-foreign').hide();
+      } else if (selectedCurrency === "اجنبى") {
+        $thead.find('td.col-masry, th.col-masry').hide();
+        $tfoot.find('td.col-masry').hide();
+      }
+
+      banks.forEach((item, idx) => {
+        if (selectedBanks.length === 0 || selectedBanks.includes(item.bank)) {
+          // تحديث totals على حسب البنوك المختارة
+          totals.count += item.count;
+          totals.totalEGP += item.totalEGP;
+          totals.totalOther += item.totalOther;
+          totals.totalBags += item.totalBags;
+          totals.totalCartoons += item.totalCartoons;
+          totals.totalBoxes += item.totalBoxes;
+
+          const masryCol = selectedCurrency === "اجنبى" ? '' : `<td class="col-masry">${item.totalEGP.toLocaleString()}</td>`;
+          const foreignCol = selectedCurrency === "مصرى" ? '' : `<td class="col-foreign">${item.totalOther.toLocaleString()}</td>`;
+
+          const row = `<tr class="text-center">
+        <td>${idx + 1}</td>
+        <td>${item.bank}</td>
+        <td>${item.count}</td>
+        ${masryCol}
+        ${foreignCol}
+        <td>${item.totalBags}</td>
+        <td>${item.totalCartoons}</td>
+        <td>${item.totalBoxes}</td>
+      </tr>`;
+          $tbody.append(row);
+        }
+      });
+
+      // عرض totals الصحيحة حسب البنوك المختارة
+      $("#total-fortified").text(totals.count);
+      $("#total-egp").text(totals.totalEGP.toLocaleString());
+      $("#total-other").text(totals.totalOther.toLocaleString());
+      $("#total-bags").text(totals.totalBags);
+      $("#total-cartoons").text(totals.totalCartoons);
+      $("#total-boxs").text(totals.totalBoxes);
+    }
+
+    // تشغيل أولي
+    populateDropdown();
+    renderTable();
+  </script>
+  <!-- ======================= جدول العملات ======================= -->
+  <script>
+    const response = JSON.parse('<%- data2 %>');
+    const data2 = response && response.length > 0 ? response[0] : { currencies: [], totalOther: 0 };
+
+    $(document).ready(function () {
+      const tbody = $("#currency-tbody");
+      const grandTotalCell = $("#currency-grand-total");
+      tbody.empty();
+
+      // خريطة تحويل أسماء العملات من الريسبونس للعرض
+      const mapNames = {
+        "USD": "امريكى",
+        "دولار": "امريكى",
+        "EUR": "يورو",
+        "GBP": "جنيه استرلينى",
+        "استرلينى": "جنيه استرلينى",
+        "AED": "اماراتى",
+        "SAR": "سعودى",
+        "QAR": "قطرى",
+        "OMR": "عمانى",
+        "JOD": "اردنى",
+        "KWD": "كويتى",
+        "BHD": "بحرينى",
+        "CHF": "سويسرى",
+        "CAD": "كندى",
+        "AUD": "استرالى",
+        "SEK": "سويدى",
+        "DKK": "دنماركى",
+        "JPY": "ين يابانى",
+        "NOK": "نرويجي"
+      };
+
+      // العملات اللي عايز تظهر بشكل ثابت بالجدول
+      const staticCurrencies = [
+        "امريكى", "يورو", "جنيه استرلينى", "اماراتى", "سعودى",
+        "قطرى", "عمانى", "اردنى", "كويتى", "بحرينى",
+        "سويسرى", "كندى", "استرالى", "سويدى", "دنماركى",
+        "ين يابانى", "نرويجي"
+      ];
+
+      staticCurrencies.forEach(currency => {
+        let value = 0;
+        if (data2.currencies && data2.currencies.length > 0) {
+          data2.currencies.forEach(item => {
+            if ((mapNames[item.currency] || item.currency) === currency) {
+              value = Number(item.total || 0);
+            }
+          });
+        }
+        tbody.append(
+          `<tr class="text-center"><td>${currency}</td><td>${value.toLocaleString()}</td></tr>`
+        );
+      });
+
+      grandTotalCell.text(Number(data2.totalOther || 0).toLocaleString());
+    });
+  </script>
+  <!-- To show the date in tables -->
+  <script>
+    var options = { year: 'numeric', month: 'long', day: 'numeric' };
+    var today = new Date();
+    var todayString = today.toLocaleDateString('ar-EG', options);
+    document.getElementById('currentDate1').textContent = todayString;
+    document.getElementById('currentDate2').textContent = todayString;
+    document.getElementById('currentDate3').textContent = todayString;
+  </script>
+  <!-- To Print Page -->
+  <script>
+    function numberToArabicWords(number) {
+      if (typeof number !== 'number') number = Number(number);
+      if (isNaN(number)) return '';
+      const ones = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'];
+      const tens = ['', 'عشرة', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
+      const teens = ['أحد عشر', 'اثنا عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر', 'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'];
+      const hundreds = ['', 'مائة', 'مائتان', 'ثلاثمائة', 'أربعمائة', 'خمسمائة', 'ستمائة', 'سبعمائة', 'ثمانمائة', 'تسعمائة'];
+      const thousands = ['', 'ألف', 'مليون', 'مليار'];
+
+      if (number === 0) return 'صفر فقط لا غير';
+
+      let words = [];
+
+      function groupToWords(n) {
+        let result = [];
+        const h = Math.floor(n / 100);
+        const t = Math.floor((n % 100) / 10);
+        const u = n % 10;
+
+        if (h > 0) result.push(hundreds[h]);
+        if (t === 1 && u > 0) result.push(teens[u - 1]);
+        else {
+          if (u > 0) result.push(ones[u]);
+          if (t > 0) result.push(tens[t]);
+        }
+        return result.join(' و ');
+      }
+
+      let groupIndex = 0;
+      while (number > 0) {
+        const group = number % 1000;
+        if (group !== 0) {
+          let groupWords = groupToWords(group);
+          if (thousands[groupIndex]) groupWords += ' ' + thousands[groupIndex];
+          words.unshift(groupWords);
+        }
+        number = Math.floor(number / 1000);
+        groupIndex++;
+      }
+
+      return words.join(' و ') + ' فقط لا غير';
+    }
+
+    function generatePrintWindow() {
+      const response = JSON.parse('<%- data2 %>');
+      const data2 = response && response.length > 0 ? response[0] : { currencies: [], totalOther: 0 };
+
+      const rawData = '<%- data1 %>';
+      const onceParsed = JSON.parse(rawData);
+      const data1 = typeof onceParsed === "string" ? JSON.parse(onceParsed) : onceParsed;
+
+      // === تجميع الإحصائيات
+      const totals = {
+        count: 0,
+        totalEGP: 0,
+        totalOther: 0,
+        totalBags: 0,
+        totalCartoons: 0,
+        totalBoxes: 0
+      };
+      const banks = data1[0].banks;
+      banks.forEach(item => {
+        totals.count += item.count;
+        totals.totalEGP += item.totalEGP;
+        totals.totalOther += item.totalOther;
+        totals.totalBags += item.totalBags;
+        totals.totalCartoons += item.totalCartoons;
+        totals.totalBoxes += item.totalBoxes;
+      });
+
+      const mapNames = {
+        "USD": "امريكى", "دولار": "امريكى", "EUR": "يورو", "GBP": "جنيه استرلينى", "استرلينى": "جنيه استرلينى",
+        "AED": "اماراتى", "SAR": "سعودى", "QAR": "قطرى", "OMR": "عمانى", "JOD": "اردنى",
+        "KWD": "كويتى", "BHD": "بحرينى", "CHF": "سويسرى", "CAD": "كندى", "AUD": "استرالى",
+        "SEK": "سويدى", "DKK": "دنماركى", "JPY": "ين يابانى", "NOK": "نرويجي"
+      };
+
+      const staticCurrencies = [
+        "امريكى", "يورو", "جنيه استرلينى", "اماراتى", "سعودى",
+        "قطرى", "عمانى", "اردنى", "كويتى", "بحرينى",
+        "سويسرى", "كندى", "استرالى", "سويدى", "دنماركى",
+        "ين يابانى", "نرويجي"
+      ];
+
+      let currencyRows = "";
+      let wordsRows = "";
+
+      staticCurrencies.forEach(currency => {
+        let value = 0;
+        if (data2.currencies && data2.currencies.length > 0) {
+          data2.currencies.forEach(item => {
+            if ((mapNames[item.currency] || item.currency) === currency) {
+              value = Number(item.total || 0);
+            }
+          });
+        }
+
+        if (value > 0) {
+          currencyRows += `<tr><td>${currency}</td><td class="table-numbers">${value.toLocaleString()}</td></tr>`;
+          wordsRows += `<tr><td>${numberToArabicWords(value)}</td></tr>`;
+        }
+      });
+
+      // ✅ الملاحظة
+      let malhozaValue = document.getElementById("malhoza").value.trim();
+      if (!malhozaValue) malhozaValue = "لا يوجد ملاحظات";
+
+      // ✅ التاريخ والوقت
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('ar-EG');
+      const timeStr = now.toLocaleTimeString('ar-EG');
+
+      // ✅ جداول الإحصائيات (أرقام)
+      let statsRows = `
+    <tr><td>إجمالى عدد الشحنات</td><td class="table-numbers">${totals.count}</td></tr>
+    <tr><td>إجمالى عدد الحقائب</td><td class="table-numbers">${totals.totalBags}</td></tr>
+    <tr><td>إجمالى عدد الكراتين</td><td class="table-numbers">${totals.totalCartoons}</td></tr>
+    <tr><td>إجمالى عدد الصناديق</td><td class="table-numbers">${totals.totalBoxes}</td></tr>
+    <tr><td>إجمالى المصرى</td><td class="table-numbers">${totals.totalEGP.toLocaleString()}</td></tr>
+    <tr><td>إجمالى العملات </td><td class="table-numbers">${totals.totalOther.toLocaleString()}</td></tr>
+  `;
+
+      // ✅ جداول الإحصائيات (كلمات)
+      let statsWordsRows = `
+    <tr><td>${numberToArabicWords(totals.count)}</td></tr>
+    <tr><td>${numberToArabicWords(totals.totalBags)}</td></tr>
+    <tr><td>${numberToArabicWords(totals.totalCartoons)}</td></tr>
+    <tr><td>${numberToArabicWords(totals.totalBoxes)}</td></tr>
+    <tr><td>${numberToArabicWords(totals.totalEGP)}</td></tr>
+    <tr><td>${numberToArabicWords(totals.totalOther)}</td></tr>
+  `;
+
+      const printWindow = window.open('', '', 'width=1200,height=800');
+      printWindow.document.write(`
+    <html lang="ar" dir="rtl">
+    <head>
+      <meta charset="UTF-8">
+      <title>تقرير الشحنة</title>
+      <style>
+        @page { size: 26.7cm 19cm; margin: 5px; }
+        body { font-family: 'Bressay', sans-serif; direction: rtl; margin: 5px;  font-size: 10px; !important; }
+        .header-wrapper { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
+        .header-center { text-align: center; flex: 1; font-weight: bold; font-size: 10px; }
+        .date-time { font-size: 10px; font-weight: bold; margin-left: 15px; }
+        .logo-box img { max-height: 60px; margin-right: 15px }
+        .header-box {
+          border: 2px solid #000;
+          text-align: center;
+          padding: 10px 3px !important;
+          margin: 10px auto 20px auto;
+          width: 600px;
+          font-weight: bold;
+          font-size: 10px; !important;
+        }
+        .acknowledge { margin: 20px 0; font-size: 10px; line-height: 2; text-align: center; }
+        .acknowledge p { margin: -5px 0; }
+        .container { display: flex; justify-content: flex-start; gap: 20px; margin-bottom: 20px; }
+        table { border-collapse: collapse; font-size: 10px; width: 300px; }
+        td { border: 1px solid #000; padding: 2px 2px 2px 30px; text-align: right; white-space: nowrap; }
+        .currency-rows td , .stats-rows td { text-align: center; }
+
+        /* ✅ التلات جداول نفس العرض مرة ونص */
+        .words-table, .note-table, .stats-words-table {
+          width: 450px !important;
+        }
+
+        .note-label {
+          text-align: center; 
+          font-weight: bold;
+          width: 450px; /* نفس العرض */
+        }
+
+        /* ✅ الملاحظة Bold و في النص */
+        .note-value {
+          text-align: center;
+          font-weight: bold;
+          width: 450px;
+        }
+      </style>
+    </head>
+    <body>
+      <!-- ✅ الهيدر -->
+      <div class="header-wrapper">
+        <div class="date-time me-3">التاريخ: ${dateStr}<br>الوقت: ${timeStr}</div>
+        <div class="header-center header-box">إقرار استلام المحصلات و مفاتيح الخزينة</div>
+        <div class="logo-box"> <img src="EgyCash Logo.png" alt="الشعار"></div>
+      </div>
+
+      <div class="acknowledge">
+        <p>أقر أنا الموقع / .......................................................................................................................................... أننى استلمت مفتاح باب الخزينة الرئيسى</p>
+        <br/>
+        <p>ومفتاح بطن الباب و مفتاح الجريل الداخلى من أمين الخزينة / ...........................................................................</p>
+        </div>
+
+      <!-- ✅ جدول العملات -->
+      <div class="container">
+        <table class="currency-rows">${currencyRows}</table>
+        <table class="words-table">${wordsRows}</table>
+      </div>
+
+      <!-- ✅ الملاحظات -->
+      <div class="container">
+        <table>
+          <tr><td class="note-label">ملاحظة</td></tr>
+        </table>
+        <table class="note-table">
+          <tr><td class="note-value">${malhozaValue}</td></tr>
+        </table>
+      </div>
+
+      <!-- ✅ جداول الإحصائيات بعد الملاحظات -->
+      <div class="container">
+        <table class="stats-rows">${statsRows}</table>
+        <table class="stats-words-table">${statsWordsRows}</table>
+        <div>
+          <p class="mb-2">الاسم:................/................</p>
+          <p class="mb-2 mt-2">التوقيع:................/................</p>
+          <p class="mb-2 mt-2">التاريخ:......./.........../...........</p>
+          <p class="mt-2">التوقيت:................................</p>
+        </div>
+      </div>
+    </body>
+    </html>
+  `);
+      printWindow.document.close();
+      printWindow.print();
+    }
+
+    document.getElementById("printBtn").addEventListener("click", generatePrintWindow);
+  </script>
+
+
+
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

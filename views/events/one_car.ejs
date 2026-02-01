@@ -1,0 +1,1099 @@
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بيانات سيارة</title>
+  <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <!--  Flatpickr  -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/themes/dark.css">
+
+
+  <style>
+    .container {
+      display: flex;
+      gap: 20px;
+      justify-content: flex-start;
+
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .container_tables {
+      display: flex;
+      gap: 20px;
+      grid-template-columns: 500px 500px 500px;
+    }
+    
+    .table-container {
+      width: 33%;
+      height: calc(100% - 450px);
+      background: #ffffff;
+      /* border-radius: 10px; */
+      padding-left: 5px;
+      overflow: auto;
+      font-family: mainfonts;
+      margin-top: 10px;
+    }
+
+    .table-container::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .table-container::-webkit-scrollbar-track {
+      -webkit-box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3);
+      border-radius: 5px;
+    }
+
+    .table-container::-webkit-scrollbar-thumb {
+      border-radius: 5px;
+      -webkit-box-shadow: inset 0 0 8px #133e44;
+    }
+
+    /* تثبيت رأس الجدول */
+    .table-container thead th {
+      position: sticky;
+      top: 0;
+      /* background-color: #f5f5f5; */
+      z-index: 1;
+      background-color: #dbdbdb;
+      color: #333;
+      font-weight: bold;
+      text-align: center;
+    }
+
+        .table-container td {
+      text-align: center;
+    }
+
+
+    .counter-data {
+      position: relative;
+      background: linear-gradient(to bottom, #ffffff 0%, transparent 100%);
+      border-radius: 20px;
+      width: 200px;
+      height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      font-family: 'Segoe UI', 'Cairo', sans-serif;
+      color: #2c3e50;
+      transition: transform 0.3s ease;
+    }
+
+    .counter-data:hover {
+      transform: translateY(-4px);
+    }
+
+    .counter-h-data {
+      position: absolute;
+      top: -18px;
+      right: 10px;
+      background-color: #232564e5;
+      color: white;
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 500;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .counter-value {
+      font-size: 30px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .counter-icon {
+      font-size: 5.5em;
+      color: #232564e5;
+      margin-top: auto;
+    }
+
+    /* المجموعة الرأسية */
+    .vertical-group {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* عناصر رأسية مختصرة */
+    .counter-data.small {
+      height: 100px;
+      padding: 20px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    /* صف أفقي داخلي لرقم + أيقونة */
+    .row-value {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      font-size: 28px;
+      font-weight: 600;
+      direction: rtl;
+    }
+
+    .counter-icon.small-icon {
+      font-size: 32px;
+      color: #232564e5;
+      margin: 0;
+      font-size: 1.5em;
+    }
+
+
+
+    .form-contain0 {
+      max-width: 250px;
+      width: 250px;
+      margin: 10px 0px 0px auto;
+      background: #e7e7e7;
+      border-radius: 10px;
+      border-color: #333;
+      border-style: solid;
+      border-width: 1px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      padding: 10px;
+      font-size: 18px;
+      font-family: mainfonts;
+      font-weight: bold;
+    }
+
+
+    .card_master {
+      width: 190px;
+      height: 254px;
+      background: white;
+      border-radius: 10px;
+      transition: border-radius 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .shadow {
+      box-shadow: inset 0 -3em 3em rgba(0, 0, 0, 0.1),
+        0 0 0 2px rgb(190, 190, 190),
+        0.3em 0.3em 1em rgba(0, 0, 0, 0.3);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 150px;
+      gap: 10px;
+    }
+
+    .form-grid3 {
+      display: grid;
+      grid-template-columns: 250px;
+      gap: 0px;
+    }
+
+    .export-btns {
+      direction: ltr;
+    }
+
+    .export-btns button {
+      margin-right: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    th,
+    td {
+      border: 1px solid #d8d8d8;
+      padding: 8px;
+      text-align: right;
+      background-color: transparent;
+    }
+
+    th {
+      background-color: #ffffff;
+    }
+
+    .material050 {
+      overflow: auto;
+      max-height: 500px;
+    }
+
+    .material050 thead th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background-color: #fff;
+    }
+
+    .edit-btn,
+    .edit-btn2,
+    .edit-btn3 {
+      border: none;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+      font-size: 1.3em;
+    }
+
+    .edit-btn {
+      color: black;
+    }
+
+    .edit-btn2 {
+      color: red;
+      padding-right: 10px;
+    }
+
+    .edit-btn3 {
+      color: green;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.7);
+      padding-top: 10%;
+    }
+
+    .modal-content {
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      margin: 5% auto;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 99%;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+    }
+
+    .filter-select {
+      width: 100%;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="navigation">
+    <div class="toggle"></div>
+    <ul>
+
+      <li class="list">
+        <a href="/fleet">
+          <span class="icon"><ion-icon src="/icons/car-outline.svg"></ion-icon></span>
+          <span class="title">السيارات</span>
+        </a>
+      </li>
+
+      <li class="list active">
+        <a href="">
+          <span class="icon"><ion-icon src="/icons/document-text-outline.svg"></ion-icon></span>
+          <span class="title">بيانات سيارة</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/drivers">
+          <span class="icon"><ion-icon src="/icons/man-outline.svg"></ion-icon></span>
+          <span class="title">السائقين</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/fleet_attendance">
+          <span class="icon"><ion-icon src="/icons/finger-print-outline.svg"></ion-icon></span>
+          <span class="title">تمام الإدارة</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/cars_log">
+          <span class="icon"><ion-icon src="/icons/trail-sign-outline.svg"></ion-icon></span>
+          <span class="title">كشف حركة</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/cars_maintenance">
+          <span class="icon"><ion-icon src="/icons/build-outline.svg"></ion-icon></span>
+          <span class="title">الصيانات</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="">
+          <span class="icon"><ion-icon src="/icons/speedometer-outline.svg"></ion-icon></span>
+          <span class="title">التفويل</span>
+        </a>
+      </li>
+
+              <li class="list">
+      <a href="/fleet_accident">
+        <span class="icon"><ion-icon name="train"></ion-icon></span>
+        <span class="title">الحوادث</span>
+      </a>
+    </li>
+
+      <li class="list">
+        <a href="/taeen_drivers">
+          <span class="icon"><ion-icon src="/icons/checkbox-outline.svg"></ion-icon></span>
+          <span class="title">التعيين</span>
+        </a>
+      </li>
+
+      <!-- <li class="list">
+        <a href="/tash_cars">
+          <span class="icon"><ion-icon src="/icons/sync-outline.svg"></ion-icon></span>
+          <span class="title">التشغيل</span>
+        </a>
+      </li> -->
+
+      <li class="list">
+      <a href="/fleet_data_edit">
+        <span class="icon"><ion-icon src="/icons/server.svg"></ion-icon></span>
+        <span class="title">البيانات</span>
+      </a>
+    </li>
+
+      <li class="list">
+        <a href="/fleet_dashboard">
+          <span class="icon"><ion-icon src="/icons/grid.svg"></ion-icon></span>
+          <span class="title">Dashboard</span>
+        </a>
+      </li>
+
+       <li class="list">
+      <a href="/cars_alarm">
+        <span class="icon"><ion-icon name="settings-outline"></ion-icon></span>
+        <span class="title">إنذارات</span>
+      </a>
+    </li>
+
+      <li class="list">
+        <form action="/login" class="action_btnn1" method="get">
+          <a href="/login">
+
+            <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+            <span class="title">خروج</span>
+            <input class="textx160" type="number" value="1" id="logout_val" name="logout_val" />
+
+          </a>
+        </form>
+      </li>
+
+    </ul>
+
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <h1>
+  الحركة - بيانات سيارة كود (
+  <span style="color: <%= oneCar && oneCar[0] && oneCar[0].car_code != null ? 'yellow' : 'red' %>;">
+    <%= oneCar && oneCar[0] && oneCar[0].car_code != null ? oneCar[0].car_code : 'أختر سيارة' %>
+  </span>
+  )
+</h1>
+
+
+      <div class="headerTitle">
+        <h1 class="h1" style="left: 150px;">
+          <%= user_data.user %>
+        </h1>
+      </div>
+
+      <span class="title" style="left: 150px;">
+
+
+
+        <ion-icon src="/icons/person-circle.svg"></ion-icon>
+        <a href="/home" style="text-decoration:none">
+          <ion-icon src="/icons/home.svg"></ion-icon>
+        </a>
+
+      </span>
+      <img style=" position: absolute; height: 30px; top: 20px; left: 20px; " src="\logo2.png"
+        style="text-decoration:none">
+
+    </div>
+
+
+    <div class="form-contain"
+      style="position: absolute; width: 84%; margin-right: 14%; height: 280px; max-width: 100%; margin-top: 10px;">
+
+      <div class="container">
+        <!-- المجموعة الأفقية (أول عنصرين) -->
+
+        <div class="counter-data">
+          <div class="counter-h-data">السائق الحالي</div>
+          <div class="counter-value" style="font-size: 24px;">
+           <%= oneCar && oneCar[0] && oneCar[0].driver ? oneCar[0].driver : 'غير محدد' %>
+
+          </div>
+          <ion-icon name="person" class="counter-icon"></ion-icon>
+        </div>
+
+        <!-- مجموعة رأسية (تحت بعض) -->
+        <div class="vertical-group">
+          <div class="counter-data small">
+            <div class="counter-h-data">تشغيل إدارة</div>
+            <div class="row-value">
+              <span style="font-size: 24px;">
+                <%= oneCar && oneCar[0] && oneCar[0].department ? oneCar[0].department : 'غير محدد' %>
+              </span>
+              <ion-icon name="car" class="counter-icon small-icon"></ion-icon>
+            </div>
+          </div>
+
+          <div class="counter-data small">
+            <div class="counter-h-data">العداد الحالي</div>
+            <div class="row-value">
+            <span style="font-size: 24px;">
+  <%= cars_log && cars_log.length > 0 ? cars_log[cars_log.length - 1].out_num : "—" %>
+</span>
+
+            <ion-icon name="speedometer" class="counter-icon small-icon"></ion-icon>
+            </div>
+          </div>
+
+        </div>
+
+        <% function formatDate(date) { if (!date) return "" ; const d=new Date(date); const
+          day=String(d.getUTCDate()).padStart(2, '0' ); const month=String(d.getUTCMonth() + 1).padStart(2, '0' ); const
+          year=d.getUTCFullYear(); return `${year}-${month}-${day}`; } %>
+
+          <!-- مجموعة رأسية (تحت بعض) -->
+          <div class="vertical-group">
+            <div class="counter-data small">
+              <div class="counter-h-data">تاريخ الالتحاق</div>
+              <div class="row-value">
+                <span style="font-size: 22px;">
+                  <%= oneCar && oneCar[0] && oneCar[0].joining_date ? formatDate(oneCar[0].joining_date) : 'غير محدد' %>
+                </span>
+                <ion-icon name="calendar" class="counter-icon small-icon"></ion-icon>
+
+              </div>
+            </div>
+
+            <div class="counter-data small">
+              <div class="counter-h-data">تاريخ الانتهاء</div>
+              <div class="row-value">
+                <span style="font-size: 22px;">
+                  <%= oneCar && oneCar[0] && oneCar[0].expiry_date ? formatDate(oneCar[0].expiry_date) : 'غير محدد' %>
+                </span>
+                <ion-icon name="calendar" class="counter-icon small-icon"></ion-icon>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- مجموعة رأسية (تحت بعض) -->
+          <div class="vertical-group">
+            <div class="counter-data small">
+              <div class="counter-h-data">الترخيص</div>
+              <div class="row-value">
+                <span>
+                  <%= oneCar && oneCar[0] && oneCar[0].licens ? oneCar[0].licens : 'غير محدد' %>
+                </span>
+                <ion-icon name="document-text" class="counter-icon small-icon"></ion-icon>
+
+              </div>
+            </div>
+
+            <div class="counter-data small">
+              <div class="counter-h-data">الفرع</div>
+              <div class="row-value">
+                <span style="font-size: 24px;">
+                  <%= oneCar && oneCar[0] && oneCar[0].branch ? oneCar[0].branch : 'غير محدد' %>
+                </span>
+                <ion-icon name="business" class="counter-icon small-icon"></ion-icon>
+
+              </div>
+            </div>
+          </div>
+
+
+      </div>
+
+
+
+
+    </div>
+
+    <div class="cardd"></div>
+
+    <% if (oneCar && oneCar[0] && oneCar[0].car_type === "مرسيدس اسبرانتر 515") { %>
+    <div id="515">
+      <img src="515.png" alt="Car Details" style="position: fixed; right: 75%; zoom: .35; top: 220px; ">
+      <img src="Sprinter_Cargo.gif" alt="Sprinter Car" style="position: fixed; right: 72%; zoom: .8; top: 150px; ">
+    </div>
+    <% } else if (oneCar && oneCar[0] && oneCar[0].car_type === "مرسيدس اسبرانتر 516") { %>
+
+    <div id="516">
+      <img src="516.png" alt="Car Details" style="position: fixed; right: 75%; zoom: .35; top: 220px; ">
+      <img src="Sprinter_Cargo.gif" alt="Sprinter Car"
+        style="position: fixed; right: 72%; zoom: .8; top: 150px; ">
+    </div>
+    <% } else if (oneCar && oneCar[0] && oneCar[0].car_type === "مرسيدس اسيليو 915") { %>
+
+    <div id="915">
+      <img src="915.png" alt="Car Details" style="position: fixed; right: 75%; zoom: .35; top: 220px; ">
+      <img src="Sprinter_Cargo2.gif" alt="Sprinter Car"
+        style="position: fixed; right: 72%; zoom: .8; top: 150px; ">
+    </div>
+    <% } else { %>
+      <% }  %>
+
+
+    <form name="main_ops-form" action="/one_car" class="action_btnn105" method="GET">
+      <div class="form-contain0">
+        <div class="form-grid3">
+          <div class="form-group">
+            <label for="car_code_up">كود السيارة</label>
+            <input type="text" list="cars_code00" id="car_code_up" name="car_code_up"
+              value="<%= oneCar && oneCar[0] && oneCar[0].car_code != null ? oneCar[0].car_code : '' %>"
+              style="width: 230px; text-align: center; font-size: 30px;"
+              onfocusout="validateCarCode()" placeholder="كود السيارة" required>
+
+              <datalist id="cars_code00" name="cars_code00" style="direction: rtl; text-align: right;">
+                <% cars.forEach(car => { %>
+                  <option value="<%= car.car_code %>">
+                    <%= car.car_code %>
+                  </option>
+                <% }) %>
+              </datalist>
+
+          </div>
+          <div class="form-group">
+            <label for="car_type_up">نوع السيارة</label>
+            <input type="text" id="car_type_up" name="car_type_up"
+  value="<%= oneCar && oneCar[0] && oneCar[0].car_type != null ? oneCar[0].car_type : '' %>"
+  style="width: 230px; text-align: center; font-size: 20px;"
+  placeholder="نوع السيارة" readonly>
+
+          </div>
+
+          <div class="submit-button" style="width: 230px; margin: 10px 0; padding: 0;">
+            <button type="submit" id="sub_one">بحث</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <script>
+  function validateCarCode() {
+    const input = document.getElementById("car_code_up");
+    const dataList = document.getElementById("cars_code00");
+    const inputValue = input.value.trim();
+    let found = false;
+
+    for (let option of dataList.options) {
+      if (option.value === inputValue) {
+        found = true;
+        break;
+      }
+    }
+
+    if (!found && inputValue !== "") {
+      alert("⚠️ كود السيارة غير موجود!");
+      input.value = ""; // يمكن مسحه أو الإبقاء عليه
+      input.focus();    // إعادة التركيز عليه
+    }
+  }
+</script>
+
+    <div class="container_tables">
+    <div class="table-container" style="margin-top: 200px;">
+      <h1 style="text-align: center; margin-bottom: 10px;">العداد</h1>
+      <table id="transactionTable">
+        <thead>
+          <tr>
+            <th>التاريخ</th>
+            <th>اسم السائق</th>
+            <th>عداد الخروج</th>
+            <th>عداد الدخول</th>
+            <th>ك.م</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% cars_log.forEach((car, i)=> { %>
+            <tr>
+              <td>
+                <% if (car.date) { %>
+                  <%= car.date.getUTCDate() %> - <%= car.date.getUTCMonth() + 1 %> - <%=
+                        car.date.getUTCFullYear() %>
+                        <% } %>
+              </td>
+              <td>
+                <%= car.driver %>
+              </td>
+              <td>
+                <%= car.out_num %>
+              </td>
+              <td>
+                <%= car.in_num %>
+              </td>
+              <td>
+                <%= car.km %>
+              </td>
+              
+            </tr>
+            <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-container" style="margin-top: 200px;">
+      <h1 style="text-align: center; margin-bottom: 10px;">الصيانة</h1>
+      <table id="transactionTable">
+        <thead>
+          <tr>
+            <th>التاريخ</th>
+            <th>اسم السائق</th>
+            <th>الجهة</th>
+            <th>الأعمال</th>
+            <th>قطع الغيار</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% cars_maint.forEach((car, i)=> { %>
+            <tr>
+              <td>
+                <%= car.in_date %>
+                <%= car.out_date %>
+              </td>
+              <td>
+                <%= car.driver %>
+              </td>
+              <td>
+                <%= car.destination %>
+              </td>
+              <td>
+                <%= car.works %>
+              </td>
+              <td>
+                    <% car.spare_parts.forEach(function(part) { %>
+                      <div>
+                        <%= part %>
+                      </div>
+                      <% }); %>
+                  </td>
+              
+            </tr>
+            <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-container" style="margin-top: 200px;">
+      <!-- <h1 style="text-align: center; margin-bottom: 10px;">التفويل</h1> -->
+      <!-- <table id="transactionTable">
+        <thead>
+          <tr>
+            <th>التاريخ</th>
+            <th>اسم السائق</th>
+            <th>عداد الخروج</th>
+            <th>عداد الدخول</th>
+            <th>ك.م</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% cars_log.forEach((car, i)=> { %>
+            <tr>
+              <td>
+                <% if (car.date) { %>
+                  <%= car.date.getUTCDate() %> - <%= car.date.getUTCMonth() + 1 %> - <%=
+                        car.date.getUTCFullYear() %>
+                        <% } %>
+              </td>
+              <td>
+                <%= car.driver %>
+              </td>
+              <td>
+                <%= car.out_num %>
+              </td>
+              <td>
+                <%= car.in_num %>
+              </td>
+              <td>
+                <%= car.km %>
+              </td>
+              
+            </tr>
+            <% }) %>
+        </tbody>
+      </table> -->
+    </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      populateFilters();
+    });
+
+    function populateFilters() {
+      const table = document.getElementById("transactionTable");
+      const headers = table.querySelectorAll("thead th");
+      const rows = table.querySelectorAll("tbody tr");
+
+      headers.forEach((header, columnIndex) => {
+        // Skip "م" (index 0) and "قيمة الشحنه المراد تسليمها" (index 5) columns
+        if (columnIndex !== -1 && columnIndex < headers.length - 1) {
+          const select = header.querySelector("select");
+          if (select) {
+            const uniqueValues = new Set();
+            rows.forEach(row => {
+              const cell = row.querySelectorAll("td")[columnIndex];
+              if (cell) {
+                uniqueValues.add(cell.textContent.trim());
+              }
+            });
+            uniqueValues.forEach(value => {
+              const option = document.createElement("option");
+              option.value = value;
+              option.textContent = value;
+              select.appendChild(option);
+            });
+          }
+        }
+      });
+
+      // WebSocket connection
+      const ws = new WebSocket('ws://pola:6060');
+
+      // When a message is received from the server
+      ws.onmessage = function (event) {
+        const message = JSON.parse(event.data); // Parse the received JSON message
+        // Update the table with the new data
+        // For example:
+        updateTable(message);
+      };
+
+      // Function to update the table with new data
+      function updateTable(data) {
+        // Implement logic to update the table based on the received data
+        // For example:
+        // Find the appropriate row in the table and update its content
+      }
+    }
+
+    function filterTable() {
+      const table = document.getElementById("transactionTable");
+      const rows = table.querySelectorAll("tbody tr");
+      const selects = table.querySelectorAll("thead select");
+
+      rows.forEach(row => {
+        let shouldDisplay = true;
+        selects.forEach((select, index) => {
+          // Skip "م" (index 0) and "قيمة الشحنه المراد تسليمها" (index 5) columns
+          if (index !== 0 && select.value !== "" && index < row.children.length) {
+            const cell = row.children[index];
+            if (cell && cell.textContent.trim() !== select.value) {
+              shouldDisplay = false;
+            }
+          }
+        });
+        row.style.display = shouldDisplay ? "" : "none";
+      });
+    }
+  </script>
+
+  </div>
+
+
+
+  </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+
+  <script>
+    function download(content, filename, contentType) {
+      const blob = new Blob([content], { type: contentType });
+      const link = document.createElement('a');
+      if (link.download !== undefined) {
+        const url = URL.createObjectURL(blob);
+        link.setAttribute('href', url);
+        link.setAttribute('download', filename);
+        link.style.visibility = 'hidden';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+    }
+
+    function exportToCSV() {
+      const table = document.querySelector('table');
+      const rows = Array.from(table.querySelectorAll('tr'));
+      const csv = rows.map(row => Array.from(row.querySelectorAll('th, td')).map(cell => cell.textContent).join(',')).join('\n');
+      download(csv, 'table.csv', 'text/csv;charset=utf-8;');
+      const currentDate = new Date();
+      const dateString = currentDate.getFullYear() + '-' + (currentDate.getMonth() + 1) + '-' + currentDate.getDate();
+      const filename = 'table_' + dateString + '.xlsx';
+    }
+
+    function exportToExcel() {
+      const table = document.querySelector('table');
+      const rows = Array.from(table.querySelectorAll('tr'));
+      const data = rows.map(row => Array.from(row.querySelectorAll('th, td')).map(cell => cell.textContent));
+
+      const worksheet = XLSX.utils.aoa_to_sheet(data);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, 'تشغيلة يوم');
+      const currentDate = new Date();
+      const dateString = currentDate.getFullYear() + '-' + (currentDate.getMonth() + 1) + '-' + currentDate.getDate();
+      const filename = 'table_' + dateString + '.xlsx';
+
+      XLSX.writeFile(workbook, filename);
+    }
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var today = new Date();
+      var dateString = today.toISOString().split('T')[0];
+      document.getElementById('shipmentDate').value = dateString;
+      // document.getElementById('deliveryDate').value = dateString;
+
+      var options = { year: 'numeric', month: 'long', day: 'numeric' };
+      var todayString = today.toLocaleDateString('ar-EG', options);
+      document.getElementById('currentDate').textContent = todayString;
+
+      var formElements = document.querySelectorAll('.form-group select, .form-group input');
+      formElements.forEach(function (element, index) {
+        element.addEventListener('change', function () {
+          if (index < formElements.length - 1) {
+            formElements[index + 1].focus();
+          }
+        });
+      });
+
+    });
+
+    $("#shipmentDate").flatpickr({
+      enableTime: false,
+      // dateFormat: "y-m-d",
+      minDate: "today",
+      "disable": [
+        function (date) {
+          return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+        }
+      ],
+      "locale": {
+        "firstDayOfWeek": 0 // set start day of week to Monday
+      }
+    });
+  </script>
+
+  <script>
+
+
+    $("#mohDate").flatpickr({
+      enableTime: false,
+      // dateFormat: "y-m-d",
+      minDate: "today",
+      "disable": [
+        function (date) {
+          return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+        }
+      ],
+      "locale": {
+        "firstDayOfWeek": 0 // set start day of week to Monday
+      }
+    });
+  </script>
+
+  <script>
+    document.getElementById("shipmentType").onchange = function () {
+      var xt = document.getElementById("shipmentType").value;
+      if (xt == "يومي") {
+        document.getElementById("mosana").style.visibility = "hidden";
+      } else {
+        document.getElementById("mosana").style.visibility = "visible";
+      };
+    };
+  </script>
+
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+    let navigation = document.querySelector('.navigation');
+    let toggle = document.querySelector('.toggle');
+    let mains = document.querySelector('.main');
+    toggle.onclick = function () {
+      navigation.classList.toggle('active');
+      mains.classList.toggle('active');
+    }  
+  </script>
+
+
+
+  <script>
+    let list = document.querySelectorAll('.list');
+    for (let i = 0; i < list.length; i++) {
+      list[i].onclick = function () {
+        let j = 0;
+        while (j < list.length) {
+          list[j++].className = 'list';
+        }
+        list[i].className = 'list active';
+      }
+    }
+  </script>
+
+  <script>
+
+    var elem = document.documentElement;
+    function openFullscreen() {
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.webkitRequestFullscreen) { /* Safari */
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) { /* IE11 */
+        elem.msRequestFullscreen();
+      }
+    }
+
+    function closeFullscreen() {
+      if (document.exitFullscreen) {
+
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) { /* Safari */
+        document.webkitExitFullscreen();
+      } else if (document.msExitFullscreen) { /* IE11 */
+        document.msExitFullscreen();
+      }
+    }
+  </script>
+
+  <script>
+
+    let fullscreen = document.querySelectorAll('.fullscreen');
+    for (let i = 0; i < fullscreen.length; i++) {
+      fullscreen[i].onclick = function () {
+        let j = 0;
+        while (j < fullscreen.length) {
+          fullscreen[j++].className = 'fullscreen';
+        }
+        fullscreen[i].className = 'fullscreen active';
+      }
+    }
+  </script>
+
+  <script>
+
+    function search_click() {
+      var num = 'hello';
+      document.getElementById("demo").innerHTML = num;
+    }
+
+  </script>
+
+  <script>
+    function getVal() {
+      let val1 = document.getElementById('projectId').value;
+      let val2 = document.getElementById('contractId').value;
+      let val3 = document.getElementById('contractorId').value;
+
+      console.log(val1 + val2 + val3);
+    }
+  </script>
+
+
+  <!-- <script>
+
+var inputField = document.getElementById("contractValue");
+// var inputInsurance = document.getElementById("insurance");
+
+inputField.onkeyup = function(){
+  var removeChar = this.value.replace(/[^0-9\.]/g,'');
+  var removeDot = removeChar.replace(/\./g,'');
+  this.value = removeDot;
+
+  var formatedNumber = this.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+  this.value = formatedNumber;
+
+//   inputInsurance.value = parseInt(removeDot*0.05);
+
+//   var formatedNumber2 = inputInsurance.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+//   inputInsurance.value = formatedNumber2;
+
+}
+
+// inputInsurance.onkeyup = function(){
+//   var removeChar = this.value.replace(/[^0-9\.]/g,'');
+//   var removeDot = removeChar.replace(/\./g,'');
+//   this.value = removeDot;
+
+//   var formatedNumber = this.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+//   this.value = formatedNumber;
+// }
+</script> -->
+
+  <!-- <script>
+
+  var inputField = document.getElementById("amm");
+  
+  inputField.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+</script> -->
+
+
+  <script>
+
+    // var x = 50;
+    var x = document.getElementById("logout_val").value;
+    console.log(x);
+
+  </script>
+
+  <!-- <script>
+
+  var inputField = document.getElementById("contractValue_edit");
+  
+  inputField.onkeyup = function(){
+    var removeChar = this.value.replace(/[^0-9\.]/g,'');
+    var removeDot = removeChar.replace(/\./g,'');
+    this.value = removeDot;
+  
+    var formatedNumber = this.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+    this.value = formatedNumber;
+  
+  }
+  
+  </script> -->
+
+  <script>
+    document.getElementById("shipmentType_edit").onchange = function () {
+      var xt = document.getElementById("shipmentType_edit").value;
+      if (xt == "يومي") {
+        document.getElementById("mosana_edit00").style.visibility = "hidden";
+      } else {
+        document.getElementById("mosana_edit00").style.visibility = "visible";
+      };
+    };
+
+  </script>
+
+</body>
+
+</html>

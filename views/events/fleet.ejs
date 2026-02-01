@@ -1,0 +1,1486 @@
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سجل قيد السيارات</title>
+  <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+      <!--  Flatpickr  -->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/themes/dark.css">
+    
+
+  <style>
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 215px 70px 120px 120px 110px 150px 150px 140px 140px 130px 130px 110px 100px;
+    gap: 10px;
+  }
+
+  .filters {
+    margin: 10px 0 10px 0;
+  }
+
+  .export-btns {
+    direction: ltr;
+    position: fixed;
+    left: 10px;
+    margin-top: 40px;
+    z-index: 100;
+  }
+
+  .export-btns button {
+    margin-right: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 18px;
+  }
+
+  thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #f9f9f9;
+  }
+
+  th, td {
+    border: 1px solid #d8d8d8;
+    padding: 12px 8px;
+    text-align: center;       /* ← توسيط أفقي */
+    vertical-align: middle;   /* ← توسيط رأسي */
+    /* background-color: white; */
+    font-size: 16px;
+  }
+
+  th {
+    background-color: #dbdbdb;
+    color: #333;
+    font-weight: bold;
+  }
+
+
+  tbody tr:hover {
+    background-color: #ececec;
+  }
+
+  .filter-select {
+    width: 100%;
+    padding: 4px;
+    font-size: 14px;
+    margin-top: 4px;
+  }
+
+  .edit-btn, .edit-btn2, .edit-btn3 {
+    border: none;
+    cursor: pointer;
+    font-size: 1.3em;
+    vertical-align: middle;
+  }
+
+  .edit-btn {
+    color: black;
+  }
+
+  .edit-btn2 {
+    color: red;
+    padding-right: 10px;
+  }
+
+  .edit-btn3 {
+    color: green;
+  }
+
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.7);
+    /* padding-top: 10%; */
+  }
+
+  .modal-content {
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    margin: 5% auto;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 1600px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+  }
+
+  
+  .multi-select input, 
+  .multi-select select {
+    /* padding: 6px 10px; */
+    font-size: 14px;
+    width: 20px;
+    height: 20px;
+    margin-left: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    /* min-width: 50px; */
+  }
+
+  .multi-select {
+  position: absolute;
+  width: 220px;
+  height: 60px;
+  background: #fff;
+  border: 1px solid #999;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 6px;
+  direction: rtl;
+  z-index: 100;
+  font-size: 20px;
+  text-align: center;
+}
+
+.multi-select-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+.multi-select-options {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #aaa;
+  max-height: 200px;
+  overflow-y: auto;
+  border-radius: 6px;
+  display: none;
+  z-index: 101; 
+  font-size: 18px;
+}
+
+.multi-select-options label {
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  cursor: pointer;
+}
+
+.multi-select-options label:hover {
+  background: #eee;
+}
+
+.month-input::-webkit-datetime-edit {
+  color: transparent;    /* إخفاء اللى جوا */
+}
+
+.month-input:focus::-webkit-datetime-edit,
+.month-input:not(:placeholder-shown)::-webkit-datetime-edit {
+  color: black; /* يظهر لما المستخدم يفتح أو يختار */
+}
+
+  .multi-select2 input, 
+  .multi-select2 select {
+    /* padding: 6px 10px; */
+    font-size: 14px;
+    width: 20px;
+    height: 20px;
+    margin-left: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    /* min-width: 50px; */
+  }
+
+  .multi-select2 {
+  position: fixed;
+  width: 150px;
+  height: 60px;
+  right: 898px;
+  top: 189px;
+  background: #fff;
+  border: 1px solid #999;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 6px;
+  direction: rtl;
+  z-index: 100;
+  font-size: 20px;
+  text-align: center;
+}
+
+  .multi-select3 input, 
+  .multi-select3 select {
+    /* padding: 6px 10px; */
+    font-size: 14px;
+    width: 20px;
+    height: 20px;
+    margin-left: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    /* min-width: 50px; */
+  }
+
+  .multi-select3 {
+  position: fixed;
+  width: 150px;
+  height: 60px;
+  right: 1052px;
+  top: 189px;
+  background: #fff;
+  border: 1px solid #999;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 6px;
+  direction: rtl;
+  z-index: 100;
+  font-size: 20px;
+  text-align: center;
+}
+
+  .multi-select4 input, 
+  .multi-select4 select {
+    /* padding: 6px 10px; */
+    font-size: 14px;
+    width: 20px;
+    height: 20px;
+    margin-left: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    /* min-width: 50px; */
+  }
+
+  .multi-select4 {
+  position: fixed;
+  width: 150px;
+  height: 60px;
+  right: 1206px;
+  top: 189px;
+  background: #fff;
+  border: 1px solid #999;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 6px;
+  direction: rtl;
+  z-index: 100;
+  font-size: 20px;
+  text-align: center;
+}
+
+</style>
+
+
+  
+</head>
+<body>
+
+<div class="navigation">
+  <div class="toggle"></div>
+  <ul>
+    
+    <li class="list active">
+      <a href="/fleet">
+        <span class="icon"><ion-icon src="/icons/car-outline.svg"></ion-icon></span>
+        <span class="title">السيارات</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/one_car">
+        <span class="icon"><ion-icon src="/icons/document-text-outline.svg"></ion-icon></span>
+        <span class="title">بيانات سيارة</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/drivers">
+        <span class="icon"><ion-icon src="/icons/man-outline.svg"></ion-icon></span>
+        <span class="title">السائقين</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/fleet_attendance">
+        <span class="icon"><ion-icon src="/icons/finger-print-outline.svg"></ion-icon></span>
+        <span class="title">تمام الإدارة</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/cars_log">
+        <span class="icon"><ion-icon src="/icons/trail-sign-outline.svg"></ion-icon></span>
+        <span class="title">كشف حركة</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/cars_maintenance">
+        <span class="icon"><ion-icon src="/icons/build-outline.svg"></ion-icon></span>
+        <span class="title">الصيانات</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="">
+        <span class="icon"><ion-icon src="/icons/speedometer-outline.svg"></ion-icon></span>
+        <span class="title">التفويل</span>
+      </a>
+    </li>
+
+            <li class="list">
+      <a href="/fleet_accident">
+        <span class="icon"><ion-icon name="train"></ion-icon></span>
+        <span class="title">الحوادث</span>
+      </a>
+    </li>
+    
+            <li class="list">
+      <a href="/car_violations">
+        <span class="icon"> <ion-icon name="close"></ion-icon></span>
+        <span class="title">المخالفات</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/taeen_drivers">
+        <span class="icon"><ion-icon src="/icons/checkbox-outline.svg"></ion-icon></span>
+        <span class="title">التعيين</span>
+      </a>
+    </li>
+
+   <!-- <li class="list">
+      <a href="/tash_cars">
+        <span class="icon"><ion-icon src="/icons/sync-outline.svg"></ion-icon></span>
+        <span class="title">التشغيل</span>
+      </a>
+    </li> -->
+
+          <li class="list">
+        <a href="/fleet_data_edit">
+          <span class="icon"><ion-icon src="/icons/server.svg"></ion-icon></span>
+          <span class="title">البيانات</span>
+        </a>
+      </li>
+
+    <li class="list">
+      <a href="/fleet_dashboard">
+        <span class="icon"><ion-icon src="/icons/grid.svg"></ion-icon></span>
+        <span class="title">Dashboard</span>
+      </a>
+    </li>
+
+     <li class="list">
+      <a href="/cars_alarm">
+        <span class="icon"><ion-icon name="settings-outline"></ion-icon></span>
+        <span class="title">إنذارات</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <form action="/login" class="action_btnn1" method="get">
+      <a href="/login">
+        
+        <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+        <span class="title">خروج</span>
+        <input class="textx160" type="number" value="1" id="logout_val" name="logout_val"/>
+      
+      </a>
+    </form>
+    </li>
+
+  </ul>
+  
+</div>
+
+<div class="main">
+<div class="header">
+  <h1>سجل قيد السيارات</h1>
+
+  <div class="headerTitle" >
+    <h1 class="h1" style="left: 150px;"><%= user_data.user %></h1>
+  </div>
+
+  <span class="title" style="left: 150px;">
+
+    
+
+    <ion-icon name="person-circle"></ion-icon>
+    <a href="/home" style="text-decoration:none">
+    <ion-icon name="home"></ion-icon>
+  </a>
+  
+  </span>
+  <img style=" position: absolute; height: 30px; top: 20px; left: 20px; " src="\logo2.png" style="text-decoration:none">
+  
+</div>
+
+
+<form name="main_ops-form" action="/fleet" class="action_btnn1" method="POST" >
+  <div class="form-contain" style="margin-top: 10px; max-width: 1850px;">
+
+
+    <input type="text" name="validation_test" id="validation_test" style="display: none;" value="0" />
+    <input type="text" name="user_name" style="display: none;" value="<%= user_data.user %>" />
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="cars_type">الماركة</label>
+        <input type="text" list="cars_type00" name="cars_type_up" style="width: 215px;" id="cars_type_up" onfocusout="mainBankValidation_mainBank()" placeholder="الماركة" required autocomplete="off" />
+        <datalist id="cars_type00" name="cars_type00" style="direction: rtl; text-align: right;">
+          <% car_types.forEach(type => { %>
+            <option value="<%= type %>" style="direction: rtl; text-align: right;">
+              <%= type %>
+            </option>
+          <% }) %>
+        </datalist>
+
+      </div>
+
+      <div class="form-group">
+        <label for="car_code_up">الكود</label>
+        <input type="text" id="car_code_up" name="car_code_up" style="width: 70px; text-align: center;" onfocusout="mainBankValidation_fromBranch()" placeholder="الكود" required autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label for="plate_num_up">رقم اللوحة</label>
+        <input type="text" id="plate_num_up" name="plate_num_up" style="width: 120px; text-align: center;" onfocusout="mainBankValidation_toBranch()" placeholder="رقم اللوحة" required autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label for="chassis_num_up">رقم الشاسية</label>
+        <input type='text' id="chassis_num_up" name="chassis_num_up" placeholder="رقم الشاسية" style="text-align: center; font-size: 20px; width: 120px;" required autocomplete="off"/>
+
+      </div>
+      
+      <div class="form-group">
+        <label for="motor_num">رقم الموتور</label>
+        <input type="text" name="motor_num_up" id="motor_num_up" style="text-align: center; font-size: 20px; width: 110px;" onfocusout="mainBankValidation_teamLeader()" placeholder="رقم الموتور" required autocomplete="off"/>
+
+      </div>
+      <div class="form-group">
+        <label for="joining_date">تاريخ الالتحاق</label>
+        <input type="date" id="joining_date_up" name="joining_date_up" style="width: 150px;" required autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label for="expiry_date">تاريخ الانتهاء</label>
+        <input type="date" id="expiry_date_up" name="expiry_date_up" style="width: 150px;" required autocomplete="off">
+      </div>
+
+      <div class="form-group" id="tarkh" disabled-days="0, 6">
+        <label for="tarkhees">الترخيص</label>
+        <input type="text" list="tarkhees00" name="tarkhees_up" id="tarkhees_up" style=" width: 140px;" onfocusout="mainBankValidation_mainBank()" placeholder="الترخيص" required autocomplete="off"/>
+        <datalist id="tarkhees00" name="tarkhees00">
+          <% licensList.forEach(lic => { %>
+            <option value="<%= lic %>">
+              <%= lic %>
+            </option>
+          <% }) %>
+        </datalist>
+
+      </div>
+
+      <div class="form-group" id="farr3" disabled-days="0, 6">
+        <label for="">الفرع</label>
+        <input type="text" list="company_branches00" name="company_branches" id="company_branches" style=" width: 140px;" onfocusout="mainBankValidation_mainBank()" placeholder="الفرع" required autocomplete="off"/>
+        <datalist id="company_branches00" name="company_branches00">
+          <% branches.forEach(branch => { %>
+            <option value="<%= branch %>">
+              <%= branch %>
+            </option>
+          <% }) %>
+        </datalist>
+      </div>
+
+      <div class="form-group" id="farr3" disabled-days="0, 6">
+        <label for="">التشغيل</label>
+        <input type="text" list="department00" name="department" id="department" style=" width: 130px;" onfocusout="mainBankValidation_mainBank()" placeholder="التشغيل" required autocomplete="off"/>
+        <datalist id="department00" name="department00">
+          <% departments.forEach(department => { %>
+            <option value="<%= department %>">
+              <%= department %>
+            </option>
+          <% }) %>
+        </datalist>
+      </div>
+
+      <div class="form-group">
+        <label for="sn_motorola">SN Motorola</label>
+        <input type="text" name="sn_motorola_up" id="sn_motorola_up" style="text-align: center; font-size: 20px; width: 130px;" onfocusout="mainBankValidation_teamLeader()" placeholder="سيريال موتورولا" autocomplete="off"/>
+
+      </div>
+
+      
+      <div class="form-group">
+        <label for="issi">ISSI</label>
+        <input type="text" name="issi_up" id="issi_up" style="text-align: center; font-size: 20px; width: 110px;" onfocusout="mainBankValidation_teamLeader()" placeholder="ISSI" autocomplete="off"/>
+
+      </div>
+
+      <div class="submit-button">
+        <button type="submit" id="sub_one">إضافة</button>
+      </div>
+      
+    </div>
+    <p id="validationMessage" style="display:none; color:rgb(92, 0, 0);">البنك غير متوفر. يرجى اختيار بنك آخر أو إضافة بنك جديد.</p>
+  </div>
+</form>
+
+<div class="export-btns" title="Export To Excel">
+  <svg onclick="exportToExcel()" style="position: relative; cursor: pointer;"  xmlns="http://www.w3.org/2000/svg" height="40" width="60" viewBox="-343.4625 -532.5 2976.675 3195"><path d="M1437.75 1011.75L532.5 852v1180.393c0 53.907 43.7 97.607 97.607 97.607h1562.036c53.907 0 97.607-43.7 97.607-97.607V1597.5z" fill="#185C37"/><path d="M1437.75 0H630.107C576.2 0 532.5 43.7 532.5 97.607V532.5l905.25 532.5L1917 1224.75 2289.75 1065V532.5z" fill="#21A366"/><path d="M532.5 532.5h905.25V1065H532.5z" fill="#107C41"/><path d="M1180.393 426H532.5v1331.25h647.893c53.834-.175 97.432-43.773 97.607-97.607V523.607c-.175-53.834-43.773-97.432-97.607-97.607z" opacity=".1"/><path d="M1127.143 479.25H532.5V1810.5h594.643c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z" opacity=".2"/><path d="M1127.143 479.25H532.5V1704h594.643c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z" opacity=".2"/><path d="M1073.893 479.25H532.5V1704h541.393c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z" opacity=".2"/><linearGradient gradientTransform="matrix(1 0 0 -1 0 2132)" y2="404.982" x2="967.987" y1="1729.018" x1="203.513" gradientUnits="userSpaceOnUse" id="a"><stop offset="0" stop-color="#18884f"/><stop offset=".5" stop-color="#117e43"/><stop offset="1" stop-color="#0b6631"/></linearGradient><path d="M97.607 479.25h976.285c53.907 0 97.607 43.7 97.607 97.607v976.285c0 53.907-43.7 97.607-97.607 97.607H97.607C43.7 1650.75 0 1607.05 0 1553.143V576.857c0-53.907 43.7-97.607 97.607-97.607z" fill="url(#a)"/><path d="M302.3 1382.264l205.332-318.169L319.5 747.683h151.336l102.666 202.35c9.479 19.223 15.975 33.494 19.49 42.919h1.331a798.667 798.667 0 0121.3-44.677L725.371 747.79H864.3l-192.925 314.548L869.2 1382.263H721.378L602.79 1160.158a186.298 186.298 0 01-14.164-29.66h-1.757a140.458 140.458 0 01-13.739 28.755l-122.102 223.011z" fill="#FFF"/><path d="M2192.143 0H1437.75v532.5h852V97.607C2289.75 43.7 2246.05 0 2192.143 0z" fill="#33C481"/><path d="M1437.75 1065h852v532.5h-852z" fill="#107C41"/></svg>
+</div>
+
+<!-- ================== فلترة وبحث ================== -->
+<div class="filters" style="position: relative;">
+  
+  <!-- Multi-select الماركة -->
+  <div class="multi-select" id="brandMultiSelect">
+    <div class="multi-select-header" onclick="toggleDropdown('brandOptions')">
+      <span id="الماركةSelectedText">اختر الماركة</span>
+      <ion-icon name="chevron-down-outline"></ion-icon>
+    </div>
+    <div class="multi-select-options" id="brandOptions"></div>
+  </div>
+  <input type="text" style="width: 220px;" disabled>
+  <input type="text" id="searchCode" placeholder="الكود" style="width: 65px;">
+  <input type="text" id="searchPlate" placeholder="رقم اللوحة" style="width: 120px;">
+  <input type="text" id="searchChassis" placeholder="رقم الشاسية" style="width: 120px;">
+  <input type="text" id="searchMotor" placeholder="رقم الموتور" style="width: 120px;">
+  
+  <!-- تاريخ الانتهاء -->
+  <input type="month" id="searchExpiry" style="width: 150px;">
+
+  <input type="text" style="width: 150px;" disabled>
+  <input type="text" style="width: 150px;" disabled>
+  <input type="text" style="width: 150px;" disabled>
+
+  <!-- Multi-select الترخيص -->
+  <div class="multi-select2" id="licensMultiSelect">
+    <div class="multi-select-header" onclick="toggleDropdown('licensOptions')">
+      <span id="الترخيصSelectedText">اختر الترخيص</span>
+      <ion-icon name="chevron-down-outline"></ion-icon>
+    </div>
+    <div class="multi-select-options" id="licensOptions"></div>
+  </div>
+
+  <!-- Multi-select الفرع -->
+  <div class="multi-select3" id="branchMultiSelect">
+    <div class="multi-select-header" onclick="toggleDropdown('branchOptions')">
+      <span id="الفرعSelectedText">اختر الفرع</span>
+      <ion-icon name="chevron-down-outline"></ion-icon>
+    </div>
+    <div class="multi-select-options" id="branchOptions"></div>
+  </div>
+
+  <!-- Multi-select التشغيل -->
+  <div class="multi-select4" id="departmentMultiSelect">
+    <div class="multi-select-header" onclick="toggleDropdown('departmentOptions')">
+      <span id="التشغيلSelectedText">اختر التشغيل</span>
+      <ion-icon name="chevron-down-outline"></ion-icon>
+    </div>
+    <div class="multi-select-options" id="departmentOptions"></div>
+  </div>
+
+  <input type="text" id="searchSN" placeholder="SN Motorola" style="width: 150px;">
+  <input type="text" id="searchISSI" placeholder="ISSI" style="width: 120px;">
+
+  <button type="button" class="reset" onclick="resetFilters()"><ion-icon name="refresh-outline"></ion-icon></button>
+
+  <span id="filterCount" style="position: fixed; top:185px; right:1730px; font-size:40px; font-weight:bold;">0</span>
+</div>
+
+
+
+<%
+  function formatDate(date) {
+    if (!date) return "";
+    const d = new Date(date);
+    const day = String(d.getUTCDate()).padStart(2, '0');
+    const month = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const year = d.getUTCFullYear();
+    return `${year}-${month}-${day}`;
+  }
+%>
+
+<!-- ✅ الجدول -->
+<!-- ================== الجدول ================== -->
+<div class="materialdxdd">
+  <table id="transactionTable">
+    <thead>
+      <tr>
+        <th>م</th>
+        <th>الماركة</th>
+        <th>الكود</th>
+        <th>رقم اللوحة</th>
+        <th>رقم الشاسية</th>
+        <th>رقم الموتور</th>
+        <th>تاريخ الالتحاق</th>
+        <th>تاريخ الانتهاء</th>
+        <th>الترخيص</th>
+        <th>الفرع</th>
+        <th>تشغيل</th>
+        <th>SN Motorola</th>
+        <th>ISSI</th>
+        <th>تعديل / حذف</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+      <% let i = 0; cars.forEach(car => { %>
+      <tr>
+        <td><%= ++i %></td>
+        <td><%= car.car_type %></td>
+        <td><%= car.car_code %></td>
+        <td><%= car.plate_num %></td>
+        <td><%= car.chassis_num %></td>
+        <td><%= car.motor_num %></td>
+        <td><%= formatDate(car.joining_date) %></td>
+        <td><%= formatDate(car.expiry_date) %></td>
+        <td><%= car.licens %></td>
+        <td><%= car.branch %></td>
+        <td><%= car.department %></td>
+        <td><%= car.sn_motorola %></td>
+        <td><%= car.issi %></td>
+        <td> <ion-icon src="/icons/create-outline.svg" class="edit-btn" onclick="pass_data('<%=car._id%>', '<%=car.car_type%>', '<%=car.car_code%>', '<%=car.plate_num%>', '<%=car.chassis_num%>', '<%=car.motor_num%>', '<%=car.joining_date ? car.joining_date.toISOString().split('T')[0] : ''%>', '<%=car.expiry_date ? car.expiry_date.toISOString().split('T')[0] : ''%>', '<%=car.licens%>', '<%=car.branch%>', '<%= car.department %>', '<%= car.sn_motorola %>', '<%= car.issi %>')"> </ion-icon> <ion-icon src="/icons/trash-outline.svg" class="edit-btn2" onclick="pass_data2('<%=car._id%>', '<%=car.car_type%>', '<%=car.car_code%>', '<%=car.plate_num%>', '<%=car.chassis_num%>', '<%=car.motor_num%>', '<%=car.joining_date ? car.joining_date.toISOString().split('T')[0] : ''%>', '<%=car.expiry_date ? car.expiry_date.toISOString().split('T')[0] : ''%>', '<%=car.licens%>', '<%=car.branch%>', '<%= car.department %>', '<%= car.sn_motorola %>', '<%= car.issi %>')"> </ion-icon> </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<!-- ================== سكريبت الفلترة ================== -->
+<script>
+const searchInputs = {
+  code: document.getElementById("searchCode"),
+  plate: document.getElementById("searchPlate"),
+  chassis: document.getElementById("searchChassis"),
+  motor: document.getElementById("searchMotor"),
+  sn: document.getElementById("searchSN"),
+  issi: document.getElementById("searchISSI"),
+  expiry: document.getElementById("searchExpiry")
+};
+
+// ================== فلترة الجدول ==================
+function filterRows() {
+  const rows = document.querySelectorAll("#transactionTable tbody tr");
+  let visibleCount = 0;
+
+  const selectedBrands = Array.from(document.querySelectorAll(".الماركة-checkbox:checked")).map(c => c.value);
+  const selectedLicens = Array.from(document.querySelectorAll(".الترخيص-checkbox:checked")).map(c => c.value);
+  const selectedBranch = Array.from(document.querySelectorAll(".الفرع-checkbox:checked")).map(c => c.value);
+  const selectedDepartment = Array.from(document.querySelectorAll(".التشغيل-checkbox:checked")).map(c => c.value);
+
+  const expiryValue = searchInputs.expiry.value;
+
+  rows.forEach(row => {
+    const [_, brand, code, plate, chassis, motor, , expiry, licens, branch, department, sn, issi] = row.children;
+
+    let expiryMatch = true;
+    if (expiryValue) {
+      const rowDate = new Date(expiry.textContent);
+      const [year, month] = expiryValue.split("-");
+      expiryMatch = rowDate.getFullYear() == year && (rowDate.getMonth() + 1) == month;
+    }
+
+    const show =
+      (selectedBrands.length === 0 || selectedBrands.includes(brand.textContent.trim())) &&
+      code.textContent.includes(searchInputs.code.value) &&
+      plate.textContent.includes(searchInputs.plate.value) &&
+      chassis.textContent.includes(searchInputs.chassis.value) &&
+      motor.textContent.includes(searchInputs.motor.value) &&
+      sn.textContent.includes(searchInputs.sn.value) &&
+      issi.textContent.includes(searchInputs.issi.value) &&
+      expiryMatch &&
+      (selectedLicens.length === 0 || selectedLicens.includes(licens.textContent.trim())) &&
+      (selectedBranch.length === 0 || selectedBranch.includes(branch.textContent.trim())) &&
+      (selectedDepartment.length === 0 || selectedDepartment.includes(department.textContent.trim()));
+
+    row.style.display = show ? "" : "none";
+    if (show) visibleCount++;
+  });
+
+  document.getElementById("filterCount").textContent = visibleCount;
+
+  saveFilters();
+}
+
+// ================== حفظ الفلاتر ==================
+function saveFilters() {
+  const filters = {
+    code: searchInputs.code.value,
+    plate: searchInputs.plate.value,
+    chassis: searchInputs.chassis.value,
+    motor: searchInputs.motor.value,
+    sn: searchInputs.sn.value,
+    issi: searchInputs.issi.value,
+    expiry: searchInputs.expiry.value,
+    الماركة: Array.from(document.querySelectorAll(".الماركة-checkbox:checked")).map(c => c.value),
+    الترخيص: Array.from(document.querySelectorAll(".الترخيص-checkbox:checked")).map(c => c.value),
+    الفرع: Array.from(document.querySelectorAll(".الفرع-checkbox:checked")).map(c => c.value),
+    التشغيل: Array.from(document.querySelectorAll(".التشغيل-checkbox:checked")).map(c => c.value)
+  };
+  localStorage.setItem("carFiltersArabic", JSON.stringify(filters));
+}
+
+// ================== استرجاع الفلاتر ==================
+function restoreFilters() {
+  const saved = JSON.parse(localStorage.getItem("carFiltersArabic"));
+  if (!saved) return;
+
+  searchInputs.code.value = saved.code || "";
+  searchInputs.plate.value = saved.plate || "";
+  searchInputs.chassis.value = saved.chassis || "";
+  searchInputs.motor.value = saved.motor || "";
+  searchInputs.sn.value = saved.sn || "";
+  searchInputs.issi.value = saved.issi || "";
+  searchInputs.expiry.value = saved.expiry || "";
+
+  document.querySelectorAll(".الماركة-checkbox").forEach(cb => cb.checked = saved.الماركة?.includes(cb.value));
+  document.querySelectorAll(".الترخيص-checkbox").forEach(cb => cb.checked = saved.الترخيص?.includes(cb.value));
+  document.querySelectorAll(".الفرع-checkbox").forEach(cb => cb.checked = saved.الفرع?.includes(cb.value));
+  document.querySelectorAll(".التشغيل-checkbox").forEach(cb => cb.checked = saved.التشغيل?.includes(cb.value));
+
+  updateMultiSelectText("الماركة");
+  updateMultiSelectText("الترخيص");
+  updateMultiSelectText("الفرع");
+  updateMultiSelectText("التشغيل");
+}
+
+// ================== إعادة تعيين ==================
+function resetFilters() {
+  Object.values(searchInputs).forEach(input => input.value = "");
+  ["الماركة","الترخيص","الفرع","التشغيل"].forEach(name => {
+    document.querySelectorAll(`.${CSS.escape(name)}-checkbox`).forEach(cb => cb.checked = false);
+    document.getElementById(`${name}SelectedText`).textContent = `اختر ${name}`;
+  });
+  localStorage.removeItem("carFiltersArabic");
+  filterRows();
+}
+
+// ================== Multi-select ==================
+function toggleDropdown(optionsId) {
+  const menu = document.getElementById(optionsId);
+  menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+function updateMultiSelectText(selectName) {
+  const selected = Array.from(document.querySelectorAll(`.${CSS.escape(selectName)}-checkbox:checked`)).map(c => c.value);
+  document.getElementById(`${selectName}SelectedText`).textContent =
+    selected.length === 0 ? `اختر ${selectName}` : selected.join(" ، ");
+}
+
+function appendCheckbox(containerId, className, value) {
+  const div = document.createElement("label");
+  div.innerHTML = `<input type="checkbox" class="${className}" value="${value}" onchange="updateMultiSelectText('${className.replace('-checkbox','')}'); filterRows();"> ${value}`;
+  document.getElementById(containerId).appendChild(div);
+}
+
+// ================== تحميل الصفحة ==================
+window.onload = function() {
+  const rows = document.querySelectorAll("#transactionTable tbody tr");
+
+  const brands = new Set();
+  const licens = new Set();
+  const branches = new Set();
+  const departments = new Set();
+
+  rows.forEach(row => {
+    brands.add(row.children[1].textContent.trim());
+    licens.add(row.children[8].textContent.trim());
+    branches.add(row.children[9].textContent.trim());
+    departments.add(row.children[10].textContent.trim());
+  });
+
+  brands.forEach(val => appendCheckbox("brandOptions", "الماركة-checkbox", val));
+  licens.forEach(val => appendCheckbox("licensOptions", "الترخيص-checkbox", val));
+  branches.forEach(val => appendCheckbox("branchOptions", "الفرع-checkbox", val));
+  departments.forEach(val => appendCheckbox("departmentOptions", "التشغيل-checkbox", val));
+
+  // استرجاع الفلاتر وحساب العد
+  setTimeout(() => {
+    restoreFilters();
+    filterRows();
+  }, 50);
+};
+
+// إغلاق القوائم عند الضغط خارجها
+document.addEventListener("click", function(e) {
+  ["brandOptions","licensOptions","branchOptions","departmentOptions"].forEach(id => {
+    const box = document.getElementById(id).parentElement;
+    if(!box.contains(e.target)) document.getElementById(id).style.display="none";
+  });
+});
+
+// إضافة أحداث للـ inputs
+Object.values(searchInputs).forEach(input => {
+  input.addEventListener("input", filterRows);
+  input.addEventListener("change", filterRows);
+});
+</script>
+
+
+
+
+<script>
+  function toggleBrandDropdown() {
+  const menu = document.getElementById("brandOptions");
+  menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+// إغلاق عند الضغط خارج القائمة
+document.addEventListener("click", function (e) {
+  const box = document.getElementById("brandMultiSelect");
+  if (!box.contains(e.target)) {
+    document.getElementById("brandOptions").style.display = "none";
+  }
+});
+
+function updateBrandText() {
+  const selected = Array.from(document.querySelectorAll(".brand-checkbox:checked"))
+    .map(c => c.value);
+
+  document.getElementById("brandSelectedText").textContent =
+    selected.length === 0 ? "اختر الماركة" : selected.join(" ، ");
+}
+
+</script>
+
+
+
+
+  
+<div id="editModal" class="modal" style=" padding-right: 50px; padding-left: 10px;">
+  <div class="modal-content" id="modal-content" style="margin-right:10; width: 1850px;">
+    <span class="close" style="color: #ffffff; visibility: hidden; display: none;">&times;</span>
+    <h2 id="edit_text" style="color: #ffffff; font-weight: lighter;">تعديل بيانات السيارة</h2>
+    <h2 id="delete_text" style="color: #ffffff; font-weight: lighter;">متأكد من حذف السيارة ؟</h2>
+    <form id="editForm" action="/fleet" class="action_btnn1" method="POST">  
+      <input type="text" id="_id_up" name="_id_up" style="display: none;" />
+        <div class="form-contain" style="max-width: 1860px;">
+
+
+          <input type="text" name="validation_test" id="validation_test" style="display: none;" value="0" />
+          <input type="text" name="user_name" style="display: none;" value="<%= user_data.user %>" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="cars_type">الماركة</label>
+              <input type="text" list="cars_type00" name="cars_type_edit" style="width: 215px;" id="cars_type_edit" onfocusout="mainBankValidation_mainBank()" placeholder="الماركة" required autocomplete="off" />
+              <datalist id="cars_type00" name="cars_type00" style="direction: rtl; text-align: right;">
+                    <% car_types.forEach(type => { %>
+            <option value="<%= type %>" style="direction: rtl; text-align: right;">
+              <%= type %>
+            </option>
+          <% }) %>
+
+              </datalist>
+            </div>
+      
+            <div class="form-group">
+              <label for="car_code_up">الكود</label>
+              <input type="text" id="car_code_edit" name="car_code_edit" style="width: 70px; text-align: center;" onfocusout="mainBankValidation_fromBranch()" placeholder="الكود" required autocomplete="off">
+            </div>
+      
+            <div class="form-group">
+              <label for="plate_num_up">رقم اللوحة</label>
+              <input type="text" id="plate_num_edit" name="plate_num_edit" style="width: 120px; text-align: center;" onfocusout="mainBankValidation_toBranch()" placeholder="رقم اللوحة" required autocomplete="off">
+            </div>
+      
+            <div class="form-group">
+              <label for="chassis_num_up">رقم الشاسية</label>
+              <input type='text' id="chassis_num_edit" name="chassis_num_edit" placeholder="رقم الشاسية" style="text-align: center; font-size: 20px; width: 120px;" />
+      
+            </div>
+            
+            <div class="form-group">
+              <label for="motor_num">رقم الموتور</label>
+              <input type="text" name="motor_num_edit" id="motor_num_edit" style="text-align: center; font-size: 20px; width: 110px;" onfocusout="mainBankValidation_teamLeader()" placeholder="رقم الموتور" required autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label for="joining_date">تاريخ الالتحاق</label>
+              <input type="date" id="joining_date_edit" name="joining_date_edit" style="width: 150px;">
+            </div>
+      
+            <div class="form-group">
+              <label for="expiry_date">تاريخ الانتهاء</label>
+              <input type="date" id="expiry_date_edit" name="expiry_date_edit" style="width: 150px;">
+            </div>
+      
+            <div class="form-group" id="tarkh" disabled-days="0, 6">
+              <label for="tarkhees">الترخيص</label>
+              <input type="text" list="tarkhees00" name="tarkhees_edit" id="tarkhees_edit" style=" width: 140px;" onfocusout="mainBankValidation_mainBank()" placeholder="الترخيص" required autocomplete="off" />
+              <datalist id="tarkhees00" name="tarkhees00">
+
+                    <% licensList.forEach(lic => { %>
+            <option value="<%= lic %>">
+              <%= lic %>
+            </option>
+          <% }) %>
+           
+              </datalist>
+            </div>
+      
+            <div class="form-group" id="farr3" disabled-days="0, 6">
+              <label for="">الفرع</label>
+              <input type="text" list="company_branches00" name="company_branches_edit" id="company_branches_edit" style=" width: 140px;" onfocusout="mainBankValidation_mainBank()" placeholder="الفرع" required autocomplete="off" />
+              <datalist id="company_branches00" name="company_branches00">
+
+                    <% branches.forEach(branch => { %>
+            <option value="<%= branch %>">
+              <%= branch %>
+            </option>
+          <% }) %>
+
+              </datalist>
+            </div>
+
+            <div class="form-group" id="farr3" disabled-days="0, 6">
+        <label for="">التشغيل</label>
+        <input type="text" list="department_edit00" name="department_edit" id="department_edit" style=" width: 130px;" onfocusout="mainBankValidation_mainBank()" placeholder="التشغيل" required autocomplete="off"/>
+        <datalist id="department_edit00" name="department_edit00">
+          <% departments.forEach(department => { %>
+            <option value="<%= department %>">
+              <%= department %>
+            </option>
+          <% }) %>
+        </datalist>
+      </div>
+
+      
+      <div class="form-group">
+        <label for="sn_motorola_edit">SN Motorola</label>
+        <input type="text" name="sn_motorola_edit" id="sn_motorola_edit" style="text-align: center; font-size: 20px; width: 130px;" onfocusout="mainBankValidation_teamLeader()" placeholder="سيريال موتورولا" autocomplete="off"/>
+
+      </div>
+
+      
+      <div class="form-group">
+        <label for="issi_edit">ISSI</label>
+        <input type="text" name="issi_edit" id="issi_edit" style="text-align: center; font-size: 20px; width: 110px;" onfocusout="mainBankValidation_teamLeader()" placeholder="ISSI" autocomplete="off"/>
+
+      </div>
+
+            <input type="number" id="deleted_dock" name="deleted_dock" style="display: none;">
+
+            <div class="submit-button">
+              <button type="submit" id="save_data" class="save_data">حفظ </button>
+                <button type="submit" id="delete_data" class="delete_data">حذف </button>
+            </div>
+            
+          </div>
+          <p id="validationMessage" style="display:none; color:rgb(92, 0, 0);">البنك غير متوفر. يرجى اختيار بنك آخر أو إضافة بنك جديد.</p>
+        
+      </div>
+      
+      <!-- <button type="submit">حفظ التغييرات</button> -->
+    </form>
+  </div>
+</div>
+</div>
+
+
+
+</div>
+</div>
+
+
+
+<script>
+
+  function pass_data (id,car_type,car_code,plate_num,chassis_num,motor_num,joining_date,expiry_date,licens,branch, department, sn_moto , issi){
+    // console.log(id,main_bank,from,to,currency,value,leader,trans_date,type,moh_date);
+    // console.log(new Date(trans_date).toLocaleDateString('sv-SE'));
+    console.log("pass_data");
+    
+    document.getElementById("edit_text").style.display = "block";
+      document.getElementById("delete_text").style.display = "none";
+      document.getElementById("modal-content").style.backgroundColor = "rgba(255, 255, 255, 0.1)";
+
+    var objSelect1  = document.getElementById("_id_up");
+    objSelect1.value = id;
+
+    var objSelect1  = document.getElementById("cars_type_edit");
+    objSelect1.value = car_type;
+    objSelect1.disabled = false;
+
+    var objSelect2  = document.getElementById("car_code_edit");
+    objSelect2.value = car_code;
+    objSelect2.disabled = false;
+
+    var objSelect3  = document.getElementById("plate_num_edit");
+    objSelect3.value = plate_num;
+    objSelect3.disabled = false;
+
+    var objSelect4  = document.getElementById("chassis_num_edit");
+    objSelect4.value = chassis_num;
+    objSelect4.disabled = false;
+
+    var objSelect5  = document.getElementById("motor_num_edit");
+    objSelect5.value = motor_num;
+    objSelect5.disabled = false;
+
+    var objSelect6  = document.getElementById("joining_date_edit");
+    objSelect6.value = new Date(joining_date).toLocaleDateString('sv-SE');
+    objSelect6.disabled = false;
+
+    var objSelect7  = document.getElementById("expiry_date_edit");
+    objSelect7.value = new Date(expiry_date).toLocaleDateString('sv-SE');
+    objSelect7.disabled = false;
+
+    var objSelect9  = document.getElementById("tarkhees_edit");
+    objSelect9.value = licens;
+    objSelect9.disabled = false;
+
+    var objSelect10  = document.getElementById("company_branches_edit");
+    objSelect10.value = branch;
+    objSelect10.disabled = false;
+
+    var objSelect11  = document.getElementById("department_edit");
+    objSelect11.value = department;
+    objSelect11.disabled = false;
+
+        var objSelect13  = document.getElementById("sn_motorola_edit");
+    objSelect13.value = sn_moto;
+    objSelect13.disabled = false;
+
+    var objSelect14  = document.getElementById("issi_edit");
+    objSelect14.value = issi;
+    objSelect14.disabled = false;
+
+    var objSelect12 = document.getElementById("deleted_dock");
+      objSelect12.value = 0;
+
+      document.getElementById("save_data").style.display = "block";
+      document.getElementById("delete_data").style.display = "none";
+
+  }
+
+
+  var modal = document.getElementById("editModal");
+  var editButtons = document.querySelectorAll("table .edit-btn");
+  editButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+      modal.style.display = "block";
+    });
+  });
+  var span = document.querySelector(".modal-content .close");
+  span.onclick = function() {
+    modal.style.display = "none";
+  }
+  window.onclick = function(event) {
+    if (event.target == modal) {
+      modal.style.display = "none";
+    }
+  }
+  document.getElementById("editForm").addEventListener("submit", function(event) {
+    // event.preventDefault();
+    modal.style.display = "none";
+  });
+</script>
+
+
+<script>
+
+  
+function pass_data2 (id,car_type,car_code,plate_num,chassis_num,motor_num,joining_date,expiry_date,licens,branch , department, sn_moto , issi){
+    // console.log(id,main_bank,from,to,currency,value,leader,trans_date,type,moh_date);
+    // console.log(new Date(trans_date).toLocaleDateString('sv-SE'));
+    console.log("pass_data2");
+    document.getElementById("edit_text").style.display = "none";
+      document.getElementById("delete_text").style.display = "block";
+      document.getElementById("modal-content").style.backgroundColor = "#642323";
+
+    var objSelect1  = document.getElementById("_id_up");
+    objSelect1.value = id;
+
+    var objSelect1  = document.getElementById("cars_type_edit");
+    objSelect1.value = car_type;
+    objSelect1.disabled = true;
+
+    var objSelect2  = document.getElementById("car_code_edit");
+    objSelect2.value = car_code;
+    objSelect2.disabled = true;
+
+    var objSelect3  = document.getElementById("plate_num_edit");
+    objSelect3.value = plate_num;
+    objSelect3.disabled = true;
+
+    var objSelect4  = document.getElementById("chassis_num_edit");
+    objSelect4.value = chassis_num;
+    objSelect4.disabled = true;
+
+    var objSelect5  = document.getElementById("motor_num_edit");
+    objSelect5.value = motor_num;
+    objSelect5.disabled = true;
+
+    var objSelect6  = document.getElementById("joining_date_edit");
+    objSelect6.value = new Date(joining_date).toLocaleDateString('sv-SE');
+    objSelect6.disabled = true;
+
+    var objSelect7  = document.getElementById("expiry_date_edit");
+    objSelect7.value = new Date(expiry_date).toLocaleDateString('sv-SE');
+    objSelect7.disabled = true;
+
+    var objSelect9  = document.getElementById("tarkhees_edit");
+    objSelect9.value = licens;
+    objSelect9.disabled = true;
+
+    var objSelect10  = document.getElementById("company_branches_edit");
+    objSelect10.value = branch;
+    objSelect10.disabled = true;
+
+    var objSelect13  = document.getElementById("sn_motorola_edit");
+    objSelect13.value = sn_moto;
+    objSelect13.disabled = true;
+
+    var objSelect14  = document.getElementById("issi_edit");
+    objSelect14.value = issi;
+    objSelect14.disabled = true;
+
+    var objSelect11 = document.getElementById("deleted_dock");
+      objSelect11.value = 1;
+
+      document.getElementById("delete_data").style.display = "block";
+      document.getElementById("save_data").style.display = "none";
+
+  }
+
+
+  var modal = document.getElementById("editModal");
+    var editButtons = document.querySelectorAll("table .edit-btn2");
+    editButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        modal.style.display = "block";
+      });
+    });
+    var span = document.querySelector(".modal-content .close");
+    span.onclick = function () {
+      modal.style.display = "none";
+    }
+    window.onclick = function (event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+    document.getElementById("editForm").addEventListener("submit", function (event) {
+      // event.preventDefault();
+      modal.style.display = "none";
+    });
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+<script>
+  function exportToExcel() {
+    const table = document.getElementById("transactionTable");
+
+    /* ===== الهيدر (بدون م و تعديل/حذف) ===== */
+    const headers = Array.from(table.querySelectorAll("thead th"))
+      .slice(1, -1)
+      .map(th => th.textContent.trim());
+
+    /* ===== الصفوف الظاهرة فقط ===== */
+    const rows = Array.from(table.querySelectorAll("tbody tr"))
+      .filter(row => row.style.display !== "none");
+
+    if (rows.length === 0) {
+      alert("لا توجد بيانات مطابقة للفلاتر");
+      return;
+    }
+
+    const data = [
+      headers,
+      ...rows.map(row =>
+        Array.from(row.querySelectorAll("td"))
+          .slice(1, -1)
+          .map(td => td.textContent.trim())
+      )
+    ];
+
+    /* ===== إنشاء الشيت ===== */
+    const worksheet = XLSX.utils.aoa_to_sheet(data);
+
+    const lastCol = XLSX.utils.encode_col(headers.length - 1);
+    const lastRow = rows.length + 1;
+
+    /* ✅ 1️⃣ فلتر على أول صف */
+    worksheet["!autofilter"] = {
+      ref: `A1:${lastCol}${lastRow}`
+    };
+
+    /* ✅ 2️⃣ عرض أعمدة مناسب */
+    worksheet["!cols"] = headers.map(() => ({ wch: 20 }));
+
+    /* ❗ ملاحظة مهمة ❗
+       xlsx الرسمي لا يطبق alignment فعليًا
+       لكن بنكتبها لمحاولة الدعم
+    */
+    Object.keys(worksheet).forEach(cell => {
+      if (cell[0] === "!") return;
+      worksheet[cell].s = {
+        alignment: {
+          horizontal: "center",
+          vertical: "center",
+          wrapText: true
+        }
+      };
+    });
+
+    /* ===== إنشاء الملف ===== */
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "تشغيلة يوم");
+
+    /* ✅ 3️⃣ اتجاه الصفحة من اليمين للشمال */
+    workbook.Workbook = {
+      Views: [{ RTL: true }]
+    };
+
+    const d = new Date();
+    const dateString =
+      d.getFullYear() + "-" +
+      String(d.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getDate()).padStart(2, "0");
+
+    XLSX.writeFile(workbook, `السيارات_المفلترة_${dateString}.xlsx`);
+  }
+</script>
+
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      var today = new Date();
+      var dateString = today.toISOString().split('T')[0];
+      document.getElementById('shipmentDate').value = dateString;
+      // document.getElementById('deliveryDate').value = dateString;
+
+      var options = { year: 'numeric', month: 'long', day: 'numeric' };
+      var todayString = today.toLocaleDateString('ar-EG', options);
+      document.getElementById('currentDate').textContent = todayString;
+
+      var formElements = document.querySelectorAll('.form-group select, .form-group input');
+      formElements.forEach(function(element, index) {
+          element.addEventListener('change', function() {
+              if (index < formElements.length - 1) {
+                  formElements[index + 1].focus();
+              }
+          });
+      });
+
+  });
+
+  $("#shipmentDate").flatpickr({
+  enableTime: false,
+  // dateFormat: "y-m-d",
+  minDate: "today",
+  "disable": [
+      function(date) {
+         return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+      }
+  ],
+  "locale": {
+      "firstDayOfWeek": 0 // set start day of week to Monday
+  }
+});
+</script>
+
+<script>
+
+
+  $("#mohDate").flatpickr({
+  enableTime: false,
+  // dateFormat: "y-m-d",
+  minDate: "today",
+  "disable": [
+      function(date) {
+         return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+      }
+  ],
+  "locale": {
+      "firstDayOfWeek": 0 // set start day of week to Monday
+  }
+});
+</script>
+
+<script>
+  document.getElementById("shipmentType").onchange = function(){ 
+  var xt = document.getElementById("shipmentType").value;
+  if (xt == "يومي") {
+    document.getElementById("mosana").style.visibility = "hidden";
+  } else {
+    document.getElementById("mosana").style.visibility = "visible";
+  };
+};
+</script>
+
+
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<script>
+  let navigation = document.querySelector('.navigation');
+  let toggle = document.querySelector('.toggle');
+  let mains = document.querySelector('.main');
+  toggle.onclick = function (){
+    navigation.classList.toggle('active');
+    mains.classList.toggle('active');
+  }  
+</script>
+
+
+
+<script>
+  let list = document.querySelectorAll('.list');
+  for (let i=0; i<list.length; i++){
+    list[i].onclick = function(){
+      let j = 0;
+      while(j < list.length){
+        list[j++].className = 'list';
+      }
+      list[i].className = 'list active';
+    }
+  }
+</script>
+
+<script>
+
+  var elem = document.documentElement;
+  function openFullscreen() {
+    if (elem.requestFullscreen) {
+      elem.requestFullscreen();
+    } else if (elem.webkitRequestFullscreen) { /* Safari */
+      elem.webkitRequestFullscreen();
+    } else if (elem.msRequestFullscreen) { /* IE11 */
+      elem.msRequestFullscreen();
+    }
+  }
+  
+  function closeFullscreen() {
+    if (document.exitFullscreen) {
+    
+      document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) { /* Safari */
+      document.webkitExitFullscreen();
+    } else if (document.msExitFullscreen) { /* IE11 */
+      document.msExitFullscreen();
+    }
+  }
+  </script>
+
+<script>
+  
+  let fullscreen = document.querySelectorAll('.fullscreen');
+  for (let i=0; i<fullscreen.length; i++){
+    fullscreen[i].onclick = function(){
+      let j = 0;
+      while(j < fullscreen.length){
+        fullscreen[j++].className = 'fullscreen';
+      }
+      fullscreen[i].className = 'fullscreen active';
+    }
+  }
+</script>
+
+<script>
+
+  function search_click(){
+    var num = 'hello';
+  document.getElementById("demo").innerHTML = num;
+  }
+
+</script>
+
+<script>
+  function getVal() {
+  let val1 = document.getElementById('projectId').value;
+  let val2 = document.getElementById('contractId').value;
+  let val3 = document.getElementById('contractorId').value;
+  
+  console.log(val1 + val2 + val3);
+}
+</script>
+
+
+<!-- <script>
+
+var inputField = document.getElementById("contractValue");
+// var inputInsurance = document.getElementById("insurance");
+
+inputField.onkeyup = function(){
+  var removeChar = this.value.replace(/[^0-9\.]/g,'');
+  var removeDot = removeChar.replace(/\./g,'');
+  this.value = removeDot;
+
+  var formatedNumber = this.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+  this.value = formatedNumber;
+
+//   inputInsurance.value = parseInt(removeDot*0.05);
+
+//   var formatedNumber2 = inputInsurance.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+//   inputInsurance.value = formatedNumber2;
+
+}
+
+// inputInsurance.onkeyup = function(){
+//   var removeChar = this.value.replace(/[^0-9\.]/g,'');
+//   var removeDot = removeChar.replace(/\./g,'');
+//   this.value = removeDot;
+
+//   var formatedNumber = this.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+//   this.value = formatedNumber;
+// }
+</script> -->
+
+<!-- <script>
+
+  var inputField = document.getElementById("amm");
+  
+  inputField.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+</script> -->
+
+
+<script>
+
+// var x = 50;
+var x = document.getElementById("logout_val").value;
+console.log(x);
+
+</script>
+
+<!-- <script>
+
+  var inputField = document.getElementById("contractValue_edit");
+  
+  inputField.onkeyup = function(){
+    var removeChar = this.value.replace(/[^0-9\.]/g,'');
+    var removeDot = removeChar.replace(/\./g,'');
+    this.value = removeDot;
+  
+    var formatedNumber = this.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+    this.value = formatedNumber;
+  
+  }
+  
+  </script> -->
+
+<script>
+  document.getElementById("shipmentType_edit").onchange = function(){ 
+  var xt = document.getElementById("shipmentType_edit").value;
+  if (xt == "يومي") {
+    document.getElementById("mosana_edit00").style.visibility = "hidden";
+  } else {
+    document.getElementById("mosana_edit00").style.visibility = "visible";
+  };
+};
+
+</script>
+
+</body>
+</html>

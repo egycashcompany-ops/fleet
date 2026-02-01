@@ -1,0 +1,1521 @@
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حركة السيارات</title>
+  <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+      <!--  Flatpickr  -->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/themes/dark.css">
+    
+
+  <style>
+
+
+.dropdown-content input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #007bff; /* لون اختياري */
+    cursor: pointer;
+  }
+
+      .multi-dropdown {
+      position: relative;
+      display: inline-block;
+      margin: 5px;
+    }
+
+    .dropdown-btn {
+      padding: 10px;
+      width: 200px;
+      font-size: 18px;
+      height: 60px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-family: mainfonts;
+      background-color: white;
+      text-align: right;
+      cursor: pointer;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #fff;
+      min-width: 200px;
+      max-height: 200px;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      z-index: 1000;
+      padding: 10px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .dropdown-content label {
+      display: block;
+      padding: 5px;
+      cursor: pointer;
+    }
+
+    .dropdown-content input[type="checkbox"] {
+      margin-left: 5px;
+    }
+
+    .dropdown-content.show {
+      display: block;
+    }
+
+
+  .error-message {
+    color: red;
+    font-size: 14px;
+    margin-top: 5px;
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 49.5%;
+  }
+
+
+
+.filters {
+    margin-top: 140px;
+  }
+
+  .export-btns {
+    direction: ltr;
+    position: fixed;
+    left: 10px;
+    margin-top: 170px;
+  }
+
+  .export-btns button {
+    margin-right: 10px;
+  }
+  
+  .table-container {
+  width: 100%;
+  height: calc(100% - 260px);
+  background: #ffffff;
+  /* border-radius: 10px; */
+  padding-left: 5px;
+  overflow: auto;
+  font-family: mainfonts;
+  margin-top: 10px;
+}
+
+.table-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  -webkit-box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3);
+  border-radius: 5px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  -webkit-box-shadow: inset 0 0 8px #133e44;
+}
+
+/* تثبيت رأس الجدول */
+.table-container thead th {
+  position: sticky;
+  top: 0;
+  /* background-color: #f5f5f5; */
+  z-index: 1;
+  background-color: #dbdbdb;
+    color: #333;
+    font-weight: bold;
+}
+  /* ✅ توزيع عناصر النموذج */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 170px 130px 200px 200px 150px 150px 130px 250px 150px;
+    gap: 12px;
+    /* margin-bottom: 15px; */
+    align-items: center;
+  }
+
+  .form-grid2 {
+    display: grid;
+    grid-template-columns: 170px 130px 200px 200px 150px 130px 250px 150px;
+    gap: 12px;
+    /* margin-bottom: 15px; */
+    align-items: center;
+  }
+
+  .form-grid3 {
+    display: grid;
+    grid-template-columns: 130px 200px;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+
+
+  /* ✅ الجدول */
+  table {
+    /* margin-top: 10px; */
+    width: 100%;
+    border-collapse: collapse;
+    /* margin-bottom: 20px; */
+    font-size: 16px;
+  }
+
+  th, td {
+    border: 1px solid #dcdcdc;
+    padding: 10px 12px;
+    text-align: right;
+    background-color: transparent;
+    text-align: center;
+    font-size: 16px;
+  }
+
+  th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+  }
+
+  tbody tr:hover {
+    background-color: #ececec;
+  }
+
+  /* ✅ أيقونات التحكم */
+  .edit-btn,
+  .edit-btn2,
+  .edit-btn3 {
+    font-size: 1.3em;
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+
+
+  .edit-btn   { color: #333; }   /* قلم */
+  .edit-btn2  { color: #e74c3c; } /* حذف */
+  .edit-btn3  { color: #2ecc71; } /* حفظ */
+
+  /* ✅ المودال */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    background-color: rgba(0, 0, 0, 0.6);
+    padding-top: 60px;
+  }
+
+  .modal-content {
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    margin: auto;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    width: 1690px;
+    /* max-width: 900px; */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    color: #333;
+  }
+
+  /* ✅ قوائم الاختيار */
+  .filter-select {
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+</style>
+
+  
+</head>
+<body>
+
+<div class="navigation">
+  <div class="toggle"></div>
+  <ul>
+    
+    <li class="list">
+      <a href="/fleet">
+        <span class="icon"><ion-icon src="/icons/car-outline.svg"></ion-icon></span>
+        <span class="title">السيارات</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/one_car">
+        <span class="icon"><ion-icon src="/icons/document-text-outline.svg"></ion-icon></span>
+        <span class="title">بيانات سيارة</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/drivers">
+        <span class="icon"><ion-icon src="/icons/man-outline.svg"></ion-icon></span>
+        <span class="title">السائقين</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/fleet_attendance">
+        <span class="icon"><ion-icon src="/icons/finger-print-outline.svg"></ion-icon></span>
+        <span class="title">تمام الإدارة</span>
+      </a>
+    </li>
+
+    <li class="list active">
+      <a href="">
+        <span class="icon"><ion-icon src="/icons/trail-sign-outline.svg"></ion-icon></span>
+        <span class="title">كشف حركة</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/cars_maintenance">
+        <span class="icon"><ion-icon src="/icons/build-outline.svg"></ion-icon></span>
+        <span class="title">الصيانات</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="">
+        <span class="icon"><ion-icon src="/icons/speedometer-outline.svg"></ion-icon></span>
+        <span class="title">التفويل</span>
+      </a>
+    </li>
+
+            <li class="list">
+      <a href="/fleet_accident">
+        <span class="icon"><ion-icon name="train"></ion-icon></span>
+        <span class="title">الحوادث</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/taeen_drivers">
+        <span class="icon"><ion-icon src="/icons/checkbox-outline.svg"></ion-icon></span>
+        <span class="title">التعيين</span>
+      </a>
+    </li>
+
+   <!-- <li class="list">
+      <a href="/tash_cars">
+        <span class="icon"><ion-icon src="/icons/sync-outline.svg"></ion-icon></span>
+        <span class="title">التشغيل</span>
+      </a>
+    </li> -->
+
+          <li class="list">
+        <a href="/fleet_data_edit">
+          <span class="icon"><ion-icon src="/icons/server.svg"></ion-icon></span>
+          <span class="title">البيانات</span>
+        </a>
+      </li>
+
+    <li class="list">
+      <a href="/fleet_dashboard">
+        <span class="icon"><ion-icon src="/icons/grid.svg"></ion-icon></span>
+        <span class="title">Dashboard</span>
+      </a>
+    </li>
+
+        <li class="list">
+      <a href="/cars_alarm">
+        <span class="icon"><ion-icon name="settings-outline"></ion-icon></span>
+        <span class="title">إنذارات</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <form action="/login" class="action_btnn1" method="get">
+      <a href="/login">
+        
+        <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+        <span class="title">خروج</span>
+        <input class="textx160" type="number" value="1" id="logout_val" name="logout_val"/>
+      
+      </a>
+    </form>
+    </li>
+
+  </ul>
+  
+</div>
+
+<div class="main">
+<div class="header">
+  <h1>كشف حركة السيارات</h1>
+
+  <div class="headerTitle" >
+    <h1 class="h1" style="left: 150px;"><%= user_data.user %></h1>
+  </div>
+
+  <span class="title" style="left: 150px;">
+
+    
+
+    <ion-icon src="/icons/person-circle.svg"></ion-icon>
+    <a href="/home" style="text-decoration:none">
+    <ion-icon src="/icons/home.svg"></ion-icon>
+  </a>
+  
+  </span>
+  <img style=" position: absolute; height: 30px; top: 20px; left: 20px; " src="\logo2.png" style="text-decoration:none">
+  
+</div>
+
+
+<form name="main_ops-form" action="/cars_log" class="action_btnn155" method="POST">
+  <div class="form-contain">
+
+
+    <input type="text" name="validation_test" id="validation_test" style="display: none;" value="0" />
+    <input type="text" name="user_name" style="display: none;" value="<%= user_data.user %>" />
+    <div class="form-grid2">
+
+      
+            <div class="form-group">
+        <label for="cars_type">التاريخ</label>
+          <input type='date' id="date_up" name="date_up" placeholder="التاريخ"
+          style="text-align: center; font-size: 20px; width: 170px;" required autocomplete="off" />
+      </div>
+
+          <!-- حقل كود السيارة -->
+          <div class="form-group">
+            <label for="car_code_up">كود السيارة</label>
+            <input type="text" list="cars_code00" id="car_code_up" name="car_code_up"
+                  style="width: 130px; text-align: center;"
+                  oninput="setOutNumFromLogs()"
+                  placeholder="الكود" required autocomplete="off">
+
+            <datalist id="cars_code00" name="cars_code00" style="direction: rtl; text-align: right;">
+              <% cars.forEach(car => { %>
+                <option value="<%= car.car_code %>"><%= car.car_code %></option>
+              <% }) %>
+            </datalist>
+          </div>
+
+      <div class="form-group">
+        <label for="car_code_up">اسم السائق الاول (صباحي)</label>
+        <input type="text" list="driverName" name="driver_name" id="driver_name" onfocusout="mainBankValidation_teamLeader()" placeholder="اسم السائق" required autocomplete="off"/>
+            <datalist id="driverName">
+              <% driver_name.forEach(driver => { %>
+              <option value="<%= driver %>">
+                <%= driver %>
+              </option>
+              <% }) %>
+              </datalist>
+      </div>
+
+            <div class="form-group">
+        <label for="car_code_up">اسم السائق الثاني (مسائي)</label>
+        <input type="text" list="driverName2" name="driver_name2" id="driver_name2" onfocusout="mainBankValidation_teamLeader()" placeholder="اسم السائق" autocomplete="off"/>
+            <datalist id="driverName2">
+              <% driver_name.forEach(driver => { %>
+              <option value="<%= driver %>">
+                <%= driver %>
+              </option>
+              <% }) %>
+              </datalist>
+      </div>
+
+
+
+      <!-- حقل عداد الخروج -->
+      <div class="form-group" style="display: none;">
+        <label for="out_num">عداد الخروج</label>
+        <input type="number" id="out_num" name="out_num"
+              style="width: 150px; text-align: center;"
+              placeholder="عداد الخروج" autocomplete="off">
+      </div>
+
+
+<!-- تمرير car_logs -->
+<script>
+  const carLogs = <%- JSON.stringify(car_logs || []) %>;
+
+  const LIMIT_TO_TODAY = false;
+
+  function setOutNumFromLogs() {
+    const carCode = String(document.getElementById('car_code_up')?.value ?? '').trim();
+    const inEl = document.getElementById('out_num');
+    if (!carCode || !inEl) return;
+
+    // === Helpers ===
+    const toLocalYMD = (d) => {
+      const dt = new Date(d);
+      if (isNaN(dt)) return null;
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const day = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    };
+
+    const toNumberHuman = (v) => {
+      if (v == null) return NaN;
+      let s = String(v).trim();
+      s = s.replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+           .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0));
+      s = s.replace(/[^0-9.]/g, '');
+      return s ? Number(s) : NaN;
+    };
+
+    const todayYMD = toLocalYMD(new Date());
+
+    // فلترة السجلات
+    const filtered = (Array.isArray(carLogs) ? carLogs : []).filter(log => {
+      const sameCar = String(log?.car_code ?? '').trim() === carCode;
+      const notDeleted = Number(log?.deleted ?? 0) === 0;
+      const ymd = toLocalYMD(log?.date);
+      if (!ymd || !sameCar || !notDeleted) return false;
+      return !LIMIT_TO_TODAY || ymd <= todayYMD;
+    });
+
+    if (!filtered.length) { inEl.value = ''; return; }
+
+    // آخر يوم موجود
+    let maxYMD = toLocalYMD(filtered[0].date);
+    for (const log of filtered) {
+      const ymd = toLocalYMD(log.date);
+      if (ymd > maxYMD) maxYMD = ymd;
+    }
+
+    // كل السجلات في آخر يوم
+    const sameDay = filtered.filter(l => toLocalYMD(l.date) === maxYMD);
+
+    // أكبر رقم دخول (in_num) في اليوم الأخير
+    const nums = sameDay.map(l => toNumberHuman(l.out_num)).filter(n => Number.isFinite(n));
+    const maxInNum = nums.length ? Math.max(...nums) : '';
+
+    // اليوم اللي بعده
+    let nextDay = '';
+    if (maxYMD) {
+      const dt = new Date(maxYMD);
+      dt.setDate(dt.getDate() + 1);
+      nextDay = toLocalYMD(dt);
+    }
+
+    // خلي عداد الدخول = أكبر دخول لليوم السابق
+    inEl.value = maxInNum;
+
+    // Debug اختياري
+    // console.log({ todayYMD, maxYMD, nextDay, maxInNum });
+  }
+</script>
+
+
+
+
+<div class="form-group">
+  <label for="in_num">عداد الخروج</label>
+  <input type="number" id="in_num" name="in_num" placeholder="عداد الخروج" style="text-align: center; font-size: 20px; width: 150px;" oninput="calculateKelo()" autocomplete="off"/>
+  <div class="error-message" id="error-msg">⚠️ يجب أن يكون عداد الخروج أكبر من أو يساوي عداد الدخول</div>
+</div>
+
+<div class="form-group">
+  <label for="kelo">ك.م</label>
+  <input type="text" name="kelo" id="kelo" style="text-align: center; font-size: 20px; width: 130px;" placeholder="الكيلومتر" readonly autocomplete="off"/>
+</div>
+
+      
+<script>
+function calculateKelo() {
+  const outInput = document.getElementById('out_num');
+  const inInput = document.getElementById('in_num');
+  const keloInput = document.getElementById('kelo');
+  const errorMsg = document.getElementById('error-msg');
+
+  console.log(outInput.value +"-"+ inInput.value);
+
+  const outNum = parseFloat(outInput.value);
+  const inNum = parseFloat(inInput.value);
+
+  // لو فيه رقمين صالحين
+  if (!isNaN(outNum) && !isNaN(inNum)) {
+    if (inNum >= outNum) {
+      const kelo = inNum - outNum;
+      keloInput.value = kelo;
+      errorMsg.style.display = 'none';
+      inInput.setCustomValidity(""); // إزالة الخطأ
+    } else {
+      keloInput.value = '';
+      errorMsg.style.display = 'block';
+      inInput.setCustomValidity("عداد الدخول أقل من الدخول");
+    }
+  } else {
+    keloInput.value = '';
+    errorMsg.style.display = 'none';
+    inInput.setCustomValidity("");
+  }
+}
+</script>
+
+      <div class="form-group" id="tarkh" disabled-days="0, 6">
+        <label for="notes_up">ملاحظات</label>
+        <input type="text" name="notes_up" id="notes_up" style=" width: 250px;" onfocusout="mainBankValidation_mainBank()" placeholder="ملاحظات" autocomplete="off"/>
+
+      </div>
+
+      <div class="submit-button">
+        <button type="submit" id="sub_one">إضافة</button>
+      </div>
+      
+    </div>
+  </div>
+</form>
+
+<div class="export-btns" title="Export To Excel" >
+  <svg onclick="exportToExcel()" style="position: relative; cursor: pointer;"  xmlns="http://www.w3.org/2000/svg" height="40" width="60" viewBox="-343.4625 -532.5 2976.675 3195"><path d="M1437.75 1011.75L532.5 852v1180.393c0 53.907 43.7 97.607 97.607 97.607h1562.036c53.907 0 97.607-43.7 97.607-97.607V1597.5z" fill="#185C37"/><path d="M1437.75 0H630.107C576.2 0 532.5 43.7 532.5 97.607V532.5l905.25 532.5L1917 1224.75 2289.75 1065V532.5z" fill="#21A366"/><path d="M532.5 532.5h905.25V1065H532.5z" fill="#107C41"/><path d="M1180.393 426H532.5v1331.25h647.893c53.834-.175 97.432-43.773 97.607-97.607V523.607c-.175-53.834-43.773-97.432-97.607-97.607z" opacity=".1"/><path d="M1127.143 479.25H532.5V1810.5h594.643c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z" opacity=".2"/><path d="M1127.143 479.25H532.5V1704h594.643c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z" opacity=".2"/><path d="M1073.893 479.25H532.5V1704h541.393c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z" opacity=".2"/><linearGradient gradientTransform="matrix(1 0 0 -1 0 2132)" y2="404.982" x2="967.987" y1="1729.018" x1="203.513" gradientUnits="userSpaceOnUse" id="a"><stop offset="0" stop-color="#18884f"/><stop offset=".5" stop-color="#117e43"/><stop offset="1" stop-color="#0b6631"/></linearGradient><path d="M97.607 479.25h976.285c53.907 0 97.607 43.7 97.607 97.607v976.285c0 53.907-43.7 97.607-97.607 97.607H97.607C43.7 1650.75 0 1607.05 0 1553.143V576.857c0-53.907 43.7-97.607 97.607-97.607z" fill="url(#a)"/><path d="M302.3 1382.264l205.332-318.169L319.5 747.683h151.336l102.666 202.35c9.479 19.223 15.975 33.494 19.49 42.919h1.331a798.667 798.667 0 0121.3-44.677L725.371 747.79H864.3l-192.925 314.548L869.2 1382.263H721.378L602.79 1160.158a186.298 186.298 0 01-14.164-29.66h-1.757a140.458 140.458 0 01-13.739 28.755l-122.102 223.011z" fill="#FFF"/><path d="M2192.143 0H1437.75v532.5h852V97.607C2289.75 43.7 2246.05 0 2192.143 0z" fill="#33C481"/><path d="M1437.75 1065h852v532.5h-852z" fill="#107C41"/></svg>
+</div>
+
+<!-- ✅ الفلاتر -->
+<div class="filters">
+  <!-- سنوات -->
+  <div class="multi-dropdown">
+    <button type="button" class="dropdown-btn" onclick="toggleDropdown(event, 'yearDropdown')">اختر السنة</button>
+    <div class="dropdown-content" id="yearDropdown"></div>
+  </div>
+
+  <!-- شهور -->
+  <div class="multi-dropdown">
+    <button type="button" class="dropdown-btn" onclick="toggleDropdown(event, 'monthDropdown')">اختر الشهر</button>
+    <div class="dropdown-content" id="monthDropdown"></div>
+  </div>
+
+  <!-- أيام -->
+  <div class="multi-dropdown">
+    <button type="button" class="dropdown-btn" onclick="toggleDropdown(event, 'dayDropdown')">اختر اليوم</button>
+    <div class="dropdown-content" id="dayDropdown"></div>
+  </div>
+
+  <input type="text" id="filterDate" placeholder="ابحث بكود السيارة">
+  <input type="text" id="filterDriver" placeholder="ابحث باسم السائق">
+
+  <!-- Multi-Select للتنبيه -->
+<div class="multi-dropdown">
+  <button type="button" class="dropdown-btn" onclick="toggleDropdown(event, 'alertDropdown')">اختر التنبيه</button>
+  <div class="dropdown-content" id="alertDropdown">
+    <label><input type="checkbox" value="none" onchange="filterFuelTable()"> بدون إنذار</label>
+    <label><input type="checkbox" value="yellow" onchange="filterFuelTable()"> إنذار أصفر</label>
+    <label><input type="checkbox" value="red" onchange="filterFuelTable()"> إنذار أحمر</label>
+    <label><input type="checkbox" value="yellow-red" onchange="filterFuelTable()"> الأصفر + الأحمر</label>
+  </div>
+</div>
+
+  <button type="button" class="reset" onclick="resetFuelFilters()">
+    <ion-icon name="refresh-outline"></ion-icon>
+  </button>
+</div>
+
+
+<%
+  function formatDate(date) {
+    if (!date) return "";
+    const d = new Date(date);
+    const day = String(d.getUTCDate()).padStart(2, '0');
+    const month = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const year = d.getUTCFullYear();
+    return `${year}-${month}-${day}`;
+  }
+%>
+
+<!-- ✅ الجدول -->
+ <div class="table-container">
+<table id="fuelTable" >
+  <thead>
+    <tr>
+      <th>التاريخ</th>
+      <th>كود السيارة</th>
+      <th>اسم السائق الاول (صباحي)</th>
+      <th>اسم السائق الثاني (مسائي)</th>
+      <th>عداد الخروج</th>
+      <th>عداد الدخول</th>
+      <th>ك.م</th>
+      <th>ملاحظات</th>
+      <th>فارق عداد الصيانة</th>
+      <th>تعديل / حذف</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% car_logs.forEach(car_logs => { %>
+    <tr>
+      <td><%= formatDate(car_logs.date) %></td>
+      <td><%= car_logs.car_code %></td>
+      <td><%= car_logs.driver %></td>
+      <td><%= car_logs.driver2 %></td>
+      <td><%= car_logs.out_num %></td>
+      <td><%= car_logs.in_num %></td>
+      <td>
+  <%= car_logs.in_num && car_logs.out_num ? (car_logs.in_num - car_logs.out_num) : "" %>
+</td>
+      <td><%= car_logs.notes %></td>
+
+<%
+  const logDate = new Date(car_logs.date);
+  const lastMaintDate = new Date(car_logs.last_maintenance_date);
+
+  const diff1 = (parseInt(car_logs.out_num) || 0) - (parseInt(car_logs.last_maintenance_counter) || 0);
+  const diffFinal = (parseInt(car_logs.fm_car_maint) - diff1 || 0);
+
+  let style = "";
+  let displayValue = "";
+
+  // نفذ التنبيه فقط لو ده آخر Log للسيارة
+  if (car_logs.last_Log === 1) {
+
+    // الشرط الأساسي (لو التاريخ أكبر من آخر صيانة)
+    if (logDate > lastMaintDate) {
+
+      displayValue = diff1; // يعرض الرقم
+
+      if (diffFinal <= car_logs.red_alarm) {
+        style = "background-color: #ff6b6b; color: white;";
+      } else if (diffFinal <= car_logs.yellow_alarm) {
+        style = "background-color: #ffd93d;";
+      }
+    }
+  }
+%>
+
+
+<td style="<%= style %>"><%= displayValue %></td>
+
+      <td>
+  <ion-icon src="/icons/create-outline.svg" class="edit-btn" 
+    onclick="pass_data(
+      '<%= car_logs._id %>', 
+      '<%= car_logs.date %>', 
+      '<%= car_logs.car_code %>', 
+      '<%= car_logs.driver %>', 
+      '<%= car_logs.out_num %>', 
+      '<%= car_logs.in_num %>', 
+      '<%= car_logs.notes %>',
+      '<%= car_logs.driver2 %>',
+    )">
+  </ion-icon>
+
+  <ion-icon src="/icons/trash-outline.svg" class="edit-btn2" 
+    onclick="pass_data2(
+      '<%= car_logs._id %>', 
+      '<%= car_logs.date %>', 
+      '<%= car_logs.car_code %>', 
+      '<%= car_logs.driver %>', 
+      '<%= car_logs.out_num %>', 
+      '<%= car_logs.in_num %>', 
+      '<%= car_logs.notes %>',
+      '<%= car_logs.driver2 %>'
+    )">
+  </ion-icon>
+</td>
+
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+</div>
+
+<!-- ✅ سكريبت الفلتر -->
+<script>
+  // -------------------------------
+  // تعريف الفلاتر
+  // -------------------------------
+  const filters = {
+    year: document.getElementById("yearDropdown"),
+    month: document.getElementById("monthDropdown"),
+    day: document.getElementById("dayDropdown"),
+    date: document.getElementById("filterDate"),
+    driver: document.getElementById("filterDriver"),
+    alert: document.getElementById("alertDropdown")
+  };
+
+  // -------------------------------
+  // فتح / غلق Dropdown
+  // -------------------------------
+  function toggleDropdown(event, id) {
+    event.stopPropagation();
+    document.getElementById(id).classList.toggle("show");
+  }
+
+  document.addEventListener("click", () => {
+    document.querySelectorAll(".dropdown-content").forEach(dd => dd.classList.remove("show"));
+  });
+
+  // -------------------------------
+  // الحصول على القيم المختارة
+  // -------------------------------
+  function getSelectedOptions(dropdownId) {
+    return Array.from(document.querySelectorAll(`#${dropdownId} input[type='checkbox']:checked`))
+      .map(cb => cb.value);
+  }
+
+  // -------------------------------
+  // حفظ الفلاتر في LocalStorage
+  // -------------------------------
+  function saveFilters() {
+    const data = {
+      year: getSelectedOptions("yearDropdown"),
+      month: getSelectedOptions("monthDropdown"),
+      day: getSelectedOptions("dayDropdown"),
+      date: filters.date.value,
+      driver: filters.driver.value,
+      alert: getSelectedOptions("alertDropdown")
+    };
+    localStorage.setItem("fuelFilters", JSON.stringify(data));
+  }
+
+  // -------------------------------
+  // استرجاع الفلاتر
+  // -------------------------------
+  function loadFilters() {
+    const saved = JSON.parse(localStorage.getItem("fuelFilters") || "{}");
+
+    ["yearDropdown", "monthDropdown", "dayDropdown", "alertDropdown"].forEach(id => {
+      document.querySelectorAll(`#${id} input[type='checkbox']`).forEach(cb => {
+        cb.checked = saved[id.replace("Dropdown","")]?.includes(cb.value) || false;
+      });
+    });
+
+    filters.date.value = saved.date || "";
+    filters.driver.value = saved.driver || "";
+  }
+
+  // -------------------------------
+  // تحميل السنوات / الشهور / الأيام من الجدول
+  // -------------------------------
+  function loadDayFilters() {
+    const rows = document.querySelectorAll("#fuelTable tbody tr");
+    const years = new Set();
+    const months = new Set();
+    const days = new Set();
+
+    rows.forEach(row => {
+      const date = new Date(row.children[0].textContent.trim());
+      years.add(date.getFullYear());
+      months.add(date.getMonth() + 1);
+      days.add(date.getDate());
+    });
+
+    function fillDropdown(set, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      Array.from(set).sort((a,b)=>a-b).forEach(val => {
+        const label = document.createElement("label");
+        label.innerHTML = `<input type="checkbox" value="${val}" onchange="filterFuelTable()"> ${val}`;
+        container.appendChild(label);
+      });
+    }
+
+    fillDropdown(years, "yearDropdown");
+    fillDropdown(months, "monthDropdown");
+    fillDropdown(days, "dayDropdown");
+  }
+
+  // -------------------------------
+  // فلترة الجدول
+  // -------------------------------
+  function filterFuelTable() {
+    saveFilters(); // حفظ تلقائي
+
+    const rows = document.querySelectorAll("#fuelTable tbody tr");
+
+    const selectedYears = getSelectedOptions("yearDropdown");
+    const selectedMonths = getSelectedOptions("monthDropdown");
+    const selectedDays = getSelectedOptions("dayDropdown");
+    const selectedAlerts = getSelectedOptions("alertDropdown");
+
+    rows.forEach(row => {
+      const date = new Date(row.children[0].textContent.trim());
+      const year = date.getFullYear();
+      const month = date.getMonth() + 1;
+      const day = date.getDate();
+
+      // حالة التنبيه
+      const alertCell = row.children[8];
+      const bg = getComputedStyle(alertCell).backgroundColor;
+      let alertState = "none";
+      if (bg === "rgb(255, 107, 107)") alertState = "red";
+      else if (bg === "rgb(255, 217, 61)") alertState = "yellow";
+
+      const alertMatch = selectedAlerts.length === 0 ||
+                         selectedAlerts.includes(alertState) ||
+                         (selectedAlerts.includes("yellow-red") && (alertState === "yellow" || alertState === "red"));
+
+      const matches =
+        (selectedYears.length === 0 || selectedYears.includes(String(year))) &&
+        (selectedMonths.length === 0 || selectedMonths.includes(String(month))) &&
+        (selectedDays.length === 0 || selectedDays.includes(String(day))) &&
+        row.children[1].textContent.includes(filters.date.value) &&
+        row.children[2].textContent.includes(filters.driver.value) &&
+        alertMatch;
+
+      row.style.display = matches ? "" : "none";
+    });
+  }
+
+  // -------------------------------
+  // Reset الفلاتر
+  // -------------------------------
+  function resetFuelFilters() {
+    ["yearDropdown","monthDropdown","dayDropdown","alertDropdown"].forEach(id => {
+      document.querySelectorAll(`#${id} input[type='checkbox']`).forEach(cb => cb.checked = false);
+    });
+    filters.date.value = "";
+    filters.driver.value = "";
+    localStorage.removeItem("fuelFilters");
+    filterFuelTable();
+  }
+
+  // -------------------------------
+  // عند تحميل الصفحة
+  // -------------------------------
+  window.onload = () => {
+    loadDayFilters();  // إنشاء Multi-Select
+    loadFilters();     // استرجاع القيم من LocalStorage
+    filterFuelTable(); // تطبيق الفلاتر
+
+    // تحديث تلقائي عند الكتابة أو التغيير
+    ["date","driver"].forEach(id => {
+      filters[id].addEventListener("input", filterFuelTable);
+      filters[id].addEventListener("change", filterFuelTable);
+    });
+  };
+</script>
+
+
+
+
+
+  
+<div id="editModal" class="modal" style="padding-right: 80px; padding-left: 10px; margin-top: 30px;">
+  <div class="modal-content" id="modal-content">
+    <span class="close" style="color: #ffffff; visibility: hidden; display: none;">×</span>
+    
+    <h2 id="edit_text" style="color: #ffffff; font-weight: lighter;">تعديل بيانات حركة سيارة</h2>
+    <h2 id="delete_text" style="color: #ffffff; font-weight: lighter;">متأكد من حذف هذه الحركة ؟</h2>
+
+    <form id="editForm" action="/cars_log_edit" class="action_btnn1" method="POST">
+      <input type="text" id="_id_up" name="_id_up" style="display: none;" />
+      <input type="text" name="validation_test" style="display: none;" value="0" />
+      <input type="text" name="user_name_up" style="display: none;" value="<%= user_data.user %>" />
+
+      <div class="form-contain" style="width: 1650px; max-width: 1650px;">
+        <div class="form-grid">
+
+      
+            <div class="form-group">
+        <label for="cars_type_edit">التاريخ</label>
+        <input type="date" id="date_up_edit" name="date_up_edit" style="width: 170px;" required>
+      </div>
+
+          <div class="form-group">
+      <label for="car_code_up_edit">كود السيارة</label>
+      <input type="text" list="cars_code00" id="car_code_up_edit" name="car_code_up_edit" style="width: 130px; text-align: center;" onfocusout="mainBankValidation_fromBranch()" placeholder="الكود" required>
+      <datalist id="cars_code00" name="cars_code00" style="direction: rtl; text-align: right;">
+        <%cars.forEach(car=> {%>
+          
+            <option value="<%= car.car_code %>" style="direction: rtl; text-align: right;">
+              <%= car.car_code %>
+            </option>
+            
+              <%})%>
+      </datalist>
+    </div>
+
+      <div class="form-group">
+        <label for="car_code_up_edit">اسم السائق الاول (صباحي)</label>
+        <input type="text" list="driverNamex" name="driver_name_edit" id="driver_name_edit" onfocusout="mainBankValidation_teamLeader()" placeholder="اسم السائق" required />
+            
+            <datalist id="driverNamex">
+              <% driver_name.forEach(driver => { %>
+              <option value="<%= driver %>">
+                <%= driver %>
+              </option>
+              <% }) %>
+              </datalist>
+      </div>
+
+            <div class="form-group">
+        <label for="car_code_up_edit">اسم السائق الثاني (مسائي)</label>
+        <input type="text" list="driverNamex2" name="driver_name2_edit" id="driver_name2_edit" onfocusout="mainBankValidation_teamLeader()" placeholder="اسم السائق" />
+            
+            <datalist id="driverNamex2">
+              <% driver_name.forEach(driver => { %>
+              <option value="<%= driver %>">
+                <%= driver %>
+              </option>
+              <% }) %>
+              </datalist>
+      </div>
+
+
+
+      <div class="form-group">
+  <label for="out_num">عداد الخروج</label>
+  <input type="number" id="out_num_edit" name="out_num_edit" style="width: 150px; text-align: center;" placeholder="عداد الخروج" required oninput="calculateKelox()">
+</div>
+
+<div class="form-group">
+  <label for="in_num_edit">عداد الدخول</label>
+  <input type="number" id="in_num_edit" name="in_num_edit" placeholder="عداد الدخول" style="text-align: center; font-size: 20px; width: 150px;" oninput="calculateKelox()" />
+  <div class="error-message" id="error-msg_edit">⚠️ يجب أن يكون عداد الدخول أكبر من أو يساوي عداد الخروج</div>
+</div>
+
+<div class="form-group">
+  <label for="kelo_edit">ك.م</label>
+  <input type="text" name="kelo_edit" id="kelo_edit" style="text-align: center; font-size: 20px; width: 130px;" placeholder="الكيلومتر" readonly />
+</div>
+
+      
+<script>
+function calculateKelox() {
+  const outInputx = document.getElementById('out_num_edit');
+  const inInputx = document.getElementById('in_num_edit');
+  const keloInputx = document.getElementById('kelo_edit');
+  const errorMsgx = document.getElementById('error-msg_edit');
+
+  const outNumx = parseFloat(outInputx.value);
+  const inNumx = parseFloat(inInputx.value);
+
+  // لو فيه رقمين صالحين
+  if (!isNaN(outNumx) && !isNaN(inNumx)) {
+    if (inNumx >= outNumx) {
+      const kelox = inNumx - outNumx;
+      keloInputx.value = kelox;
+      errorMsgx.style.display = 'none';
+      inInputx.setCustomValidity(""); // إزالة الخطأ
+    } else {
+      keloInputx.value = '';
+      errorMsgx.style.display = 'block';
+      inInputx.setCustomValidity("عداد الدخول أقل من الدخول");
+    }
+  } else {
+    keloInputx.value = '';
+    errorMsgx.style.display = 'none';
+    inInputx.setCustomValidity("");
+  }
+}
+</script>
+
+      <div class="form-group" id="tarkh" disabled-days="0, 6">
+        <label for="notes_up_edit">ملاحظات</label>
+        <input type="text" name="notes_up_edit" id="notes_up_edit" style=" width: 250px;" onfocusout="mainBankValidation_mainBank()" placeholder="ملاحظات" />
+
+      </div>
+
+      <input type="number" id="deleted_dock" name="deleted_dock" style="display: none;">
+
+      <div class="submit-button">
+              <button type="submit" id="save_data" class="save_data">حفظ </button>
+                <button type="submit" id="delete_data" class="delete_data">حذف </button>
+            </div>
+      
+    </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+</div>
+
+
+
+</div>
+</div>
+
+<script>
+function calculateKelo_edit() {
+  const outInput = document.getElementById('out_num_edit');
+  const inInput = document.getElementById('in_num_edit');
+  const keloInput = document.getElementById('kelo_edit');
+  const errorMsg = document.getElementById('error-msg_edit');
+
+  const outNum = parseFloat(outInput.value);
+  const inNum = parseFloat(inInput.value);
+
+  if (!isNaN(outNum) && !isNaN(inNum)) {
+    if (inNum >= outNum) {
+      const kelo = inNum - outNum;
+      keloInput.value = kelo;
+      errorMsg.style.display = 'none';
+      inInput.setCustomValidity("");
+    } else {
+      keloInput.value = '';
+      errorMsg.style.display = 'block';
+      inInput.setCustomValidity("عداد الدخول أقل من الدخول");
+    }
+  } else {
+    keloInput.value = '';
+    errorMsg.style.display = 'none';
+    inInput.setCustomValidity("");
+  }
+}
+
+// ربط دالة الحساب بحقل "عداد الدخول" في نموذج التعديل
+document.getElementById('in_num_edit').addEventListener('input', calculateKelo_edit);
+</script>
+
+
+<script>
+// تمرير بيانات السجل للمودال التعديل
+function pass_data(id, date, car_code, driver_name, out_num, in_num, notes, driver_name2) {
+
+    function formatDateForInput(dateStr) {
+    const dateObj = new Date(dateStr);
+    if (isNaN(dateObj)) return '';
+    const year = dateObj.getFullYear();
+    let month = (dateObj.getMonth() + 1).toString().padStart(2, '0');
+    let day = dateObj.getDate().toString().padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  document.getElementById('_id_up').value = id;
+   document.getElementById('date_up_edit').value = formatDateForInput(date);
+  document.getElementById('car_code_up_edit').value = car_code;
+  document.getElementById('driver_name_edit').value = driver_name;
+  document.getElementById('driver_name2_edit').value = driver_name2;
+  document.getElementById('out_num_edit').value = out_num;
+  document.getElementById('in_num_edit').value = in_num;
+  document.getElementById('notes_up_edit').value = notes;
+  document.getElementById('deleted_dock').value = 0;
+
+  // تحديث حساب الكيلومتر عند فتح المودال
+  calculateKelo_edit();
+
+  // إظهار مودال التعديل وإخفاء مودال الحذف
+  document.getElementById('edit_text').style.display = 'block';
+  document.getElementById('delete_text').style.display = 'none';
+  document.getElementById('editForm').style.display = 'block';
+  document.getElementById("modal-content").style.backgroundColor = "rgba(255, 255, 255, 0.1)";
+
+  document.getElementById("save_data").style.display = "block";
+      document.getElementById("delete_data").style.display = "none";
+
+      document.getElementById('date_up_edit').disabled = false;
+  document.getElementById('car_code_up_edit').disabled = false;
+  document.getElementById('driver_name_edit').disabled = false;
+  document.getElementById('driver_name2_edit').disabled = false;
+  document.getElementById('out_num_edit').disabled = false;
+  document.getElementById('in_num_edit').disabled = false;
+  document.getElementById('notes_up_edit').disabled = false;
+  document.getElementById('kelo_edit').disabled = false;
+
+  // هنا يمكن فتح المودال عبر class أو style حسب نظامك
+  document.getElementById('editModal').style.display = 'block';
+
+}
+
+// تمرير بيانات السجل للمودال حذف (لو لديك مودال حذف منفصل)
+function pass_data2(id, date, car_code, driver_name, out_num, in_num, notes, driver_name2) {
+
+  function formatDateForInput(dateStr) {
+    const dateObj = new Date(dateStr);
+    if (isNaN(dateObj)) return '';
+    const year = dateObj.getFullYear();
+    let month = (dateObj.getMonth() + 1).toString().padStart(2, '0');
+    let day = dateObj.getDate().toString().padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  document.getElementById('_id_up').value = id;
+  document.getElementById('date_up_edit').value = formatDateForInput(date);
+  document.getElementById('car_code_up_edit').value = car_code;
+  document.getElementById('driver_name_edit').value = driver_name;
+  document.getElementById('driver_name2_edit').value = driver_name2;
+  document.getElementById('out_num_edit').value = out_num;
+  document.getElementById('in_num_edit').value = in_num;
+  document.getElementById('notes_up_edit').value = notes;
+  document.getElementById('deleted_dock').value = 1;
+
+  document.getElementById('date_up_edit').disabled = true;
+  document.getElementById('car_code_up_edit').disabled = true;
+  document.getElementById('driver_name2_edit').disabled = true;
+  document.getElementById('out_num_edit').disabled = true;
+  document.getElementById('in_num_edit').disabled = true;
+  document.getElementById('notes_up_edit').disabled = true;
+  document.getElementById('kelo_edit').disabled = true;
+  
+
+  // تحديث حساب الكيلومتر عند فتح المودال
+  calculateKelo_edit();
+
+  // إعداد المودال للحذف: إظهار رسالة حذف
+  document.getElementById('edit_text').style.display = 'none';
+  document.getElementById('delete_text').style.display = 'block';
+  document.getElementById('editForm').style.display = 'block';
+  document.getElementById("modal-content").style.backgroundColor = "#642323";
+
+  document.getElementById("save_data").style.display = "none";
+      document.getElementById("delete_data").style.display = "block";
+
+  // حفظ الـ id للحذف مثلا في عنصر مخفي أو غيره
+  // أو يمكنك تنفيذ الحذف مباشرة عبر AJAX أو نموذج منفصل
+
+  document.getElementById('editModal').style.display = 'block';
+
+}
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var modal = document.getElementById("editModal");
+  var editButtons = document.querySelectorAll("table .edit-btn2");
+  editButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      modal.style.display = "block";
+    });
+  });
+  var span = document.querySelector(".modal-content .close");
+  span.onclick = function () {
+    modal.style.display = "none";
+  };
+  window.onclick = function (event) {
+    if (event.target == modal) {
+      modal.style.display = "none";
+    }
+  };
+  document.getElementById("editForm").addEventListener("submit", function (event) {
+    modal.style.display = "none";
+  });
+});
+</script>
+
+
+
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+
+<script>
+function exportToExcel() {
+  const table = document.querySelector("#fuelTable");
+
+  // ===== الهيدر بدون عمود تعديل / حذف =====
+  const headers = Array.from(table.querySelectorAll("thead th"))
+    .slice(0, -1) // حذف آخر عمود
+    .map(th => th.textContent.trim());
+
+  // ===== الصفوف الظاهرة فقط =====
+  const bodyRows = Array.from(table.querySelectorAll("tbody tr"))
+    .filter(row => row.style.display !== "none");
+
+  const data = [
+    headers,
+    ...bodyRows.map(row =>
+      Array.from(row.querySelectorAll("td"))
+        .slice(0, -1) // حذف آخر عمود
+        .map(td => td.textContent.trim())
+    )
+  ];
+
+  // ===== إنشاء الشيت =====
+  const worksheet = XLSX.utils.aoa_to_sheet(data);
+
+  // ===== تفعيل الفلتر على أول صف =====
+  const lastCol = XLSX.utils.encode_col(headers.length - 1);
+  const lastRow = bodyRows.length + 1;
+  worksheet["!autofilter"] = { ref: `A1:${lastCol}${lastRow}` };
+
+  // ===== محاذاة كل الخلايا للوسط =====
+  Object.keys(worksheet).forEach(cell => {
+    if (cell[0] === "!") return;
+    worksheet[cell].s = {
+      alignment: { horizontal: "center", vertical: "center", wrapText: true }
+    };
+  });
+
+  // ===== تحسين عرض الأعمدة تلقائي =====
+  worksheet["!cols"] = headers.map(h => ({ wch: Math.max(h.length + 2, 15) }));
+
+  // ===== إنشاء الملف =====
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, worksheet, "تشغيلة يوم");
+
+  // ===== جعل الشيت من اليمين لليسار =====
+  workbook.Workbook = { Views: [{ RTL: true }] };
+
+  // ===== اسم الملف =====
+  const currentDate = new Date();
+  const dateString =
+    currentDate.getFullYear() + "-" +
+    String(currentDate.getMonth() + 1).padStart(2, "0") + "-" +
+    String(currentDate.getDate()).padStart(2, "0");
+
+  XLSX.writeFile(workbook, `تشغيلة_يوم_${dateString}.xlsx`, { cellStyles: true });
+}
+
+</script>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      var today = new Date();
+      var dateString = today.toISOString().split('T')[0];
+      document.getElementById('shipmentDate').value = dateString;
+      // document.getElementById('deliveryDate').value = dateString;
+
+      var options = { year: 'numeric', month: 'long', day: 'numeric' };
+      var todayString = today.toLocaleDateString('ar-EG', options);
+      document.getElementById('currentDate').textContent = todayString;
+
+      var formElements = document.querySelectorAll('.form-group select, .form-group input');
+      formElements.forEach(function(element, index) {
+          element.addEventListener('change', function() {
+              if (index < formElements.length - 1) {
+                  formElements[index + 1].focus();
+              }
+          });
+      });
+
+  });
+
+  $("#shipmentDate").flatpickr({
+  enableTime: false,
+  // dateFormat: "y-m-d",
+  minDate: "today",
+  "disable": [
+      function(date) {
+         return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+      }
+  ],
+  "locale": {
+      "firstDayOfWeek": 0 // set start day of week to Monday
+  }
+});
+</script>
+
+<script>
+
+
+  $("#mohDate").flatpickr({
+  enableTime: false,
+  // dateFormat: "y-m-d",
+  minDate: "today",
+  "disable": [
+      function(date) {
+         return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+      }
+  ],
+  "locale": {
+      "firstDayOfWeek": 0 // set start day of week to Monday
+  }
+});
+</script>
+
+<script>
+  document.getElementById("shipmentType").onchange = function(){ 
+  var xt = document.getElementById("shipmentType").value;
+  if (xt == "يومي") {
+    document.getElementById("mosana").style.visibility = "hidden";
+  } else {
+    document.getElementById("mosana").style.visibility = "visible";
+  };
+};
+</script>
+
+
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<script>
+  let navigation = document.querySelector('.navigation');
+  let toggle = document.querySelector('.toggle');
+  let mains = document.querySelector('.main');
+  toggle.onclick = function (){
+    navigation.classList.toggle('active');
+    mains.classList.toggle('active');
+  }  
+</script>
+
+
+
+<script>
+  let list = document.querySelectorAll('.list');
+  for (let i=0; i<list.length; i++){
+    list[i].onclick = function(){
+      let j = 0;
+      while(j < list.length){
+        list[j++].className = 'list';
+      }
+      list[i].className = 'list active';
+    }
+  }
+</script>
+
+<script>
+
+  var elem = document.documentElement;
+  function openFullscreen() {
+    if (elem.requestFullscreen) {
+      elem.requestFullscreen();
+    } else if (elem.webkitRequestFullscreen) { /* Safari */
+      elem.webkitRequestFullscreen();
+    } else if (elem.msRequestFullscreen) { /* IE11 */
+      elem.msRequestFullscreen();
+    }
+  }
+  
+  function closeFullscreen() {
+    if (document.exitFullscreen) {
+    
+      document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) { /* Safari */
+      document.webkitExitFullscreen();
+    } else if (document.msExitFullscreen) { /* IE11 */
+      document.msExitFullscreen();
+    }
+  }
+  </script>
+
+<script>
+  
+  let fullscreen = document.querySelectorAll('.fullscreen');
+  for (let i=0; i<fullscreen.length; i++){
+    fullscreen[i].onclick = function(){
+      let j = 0;
+      while(j < fullscreen.length){
+        fullscreen[j++].className = 'fullscreen';
+      }
+      fullscreen[i].className = 'fullscreen active';
+    }
+  }
+</script>
+
+<script>
+
+  function search_click(){
+    var num = 'hello';
+  document.getElementById("demo").innerHTML = num;
+  }
+
+</script>
+
+<script>
+  function getVal() {
+  let val1 = document.getElementById('projectId').value;
+  let val2 = document.getElementById('contractId').value;
+  let val3 = document.getElementById('contractorId').value;
+  
+  console.log(val1 + val2 + val3);
+}
+</script>
+
+
+<!-- <script>
+
+var inputField = document.getElementById("contractValue");
+// var inputInsurance = document.getElementById("insurance");
+
+inputField.onkeyup = function(){
+  var removeChar = this.value.replace(/[^0-9\.]/g,'');
+  var removeDot = removeChar.replace(/\./g,'');
+  this.value = removeDot;
+
+  var formatedNumber = this.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+  this.value = formatedNumber;
+
+//   inputInsurance.value = parseInt(removeDot*0.05);
+
+//   var formatedNumber2 = inputInsurance.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+//   inputInsurance.value = formatedNumber2;
+
+}
+
+// inputInsurance.onkeyup = function(){
+//   var removeChar = this.value.replace(/[^0-9\.]/g,'');
+//   var removeDot = removeChar.replace(/\./g,'');
+//   this.value = removeDot;
+
+//   var formatedNumber = this.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+//   this.value = formatedNumber;
+// }
+</script> -->
+
+<!-- <script>
+
+  var inputField = document.getElementById("amm");
+  
+  inputField.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+</script> -->
+
+
+<script>
+
+// var x = 50;
+var x = document.getElementById("logout_val").value;
+console.log(x);
+
+</script>
+
+<!-- <script>
+
+  var inputField = document.getElementById("contractValue_edit");
+  
+  inputField.onkeyup = function(){
+    var removeChar = this.value.replace(/[^0-9\.]/g,'');
+    var removeDot = removeChar.replace(/\./g,'');
+    this.value = removeDot;
+  
+    var formatedNumber = this.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+    this.value = formatedNumber;
+  
+  }
+  
+  </script> -->
+
+<script>
+  document.getElementById("shipmentType_edit").onchange = function(){ 
+  var xt = document.getElementById("shipmentType_edit").value;
+  if (xt == "يومي") {
+    document.getElementById("mosana_edit00").style.visibility = "hidden";
+  } else {
+    document.getElementById("mosana_edit00").style.visibility = "visible";
+  };
+};
+
+</script>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var today = new Date();
+    today.setDate(today.getDate()); // 👈 نطرح يوم = إمبارح
+
+    var dateString = today.toISOString().split('T')[0];
+    document.getElementById('date_up').value = dateString;
+
+    var options = { year: 'numeric', month: 'long', day: 'numeric' };
+    var todayString = today.toLocaleDateString('ar-EG', options);
+    document.getElementById('currentDate').textContent = todayString;
+
+    var formElements = document.querySelectorAll('.form-group select, .form-group input');
+    formElements.forEach(function (element, index) {
+      element.addEventListener('change', function () {
+        if (index < formElements.length - 1) {
+          formElements[index + 1].focus();
+        }
+      });
+    });
+  });
+
+  $("#date_up").flatpickr({
+    enableTime: false,
+    defaultDate: new Date().fp_incr(-1), // 👈 يخلي التاريخ الافتراضي إمبارح
+    "locale": {
+      "firstDayOfWeek": 0 // يبدأ من السبت
+    }
+  });
+</script>
+
+
+</body>
+</html>

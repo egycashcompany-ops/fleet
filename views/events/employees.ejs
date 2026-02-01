@@ -1,0 +1,962 @@
+  <html lang="ar" dir="rtl">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل العاملين</title>
+    <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <!--  Flatpickr  -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/themes/dark.css">
+
+
+    <style>
+  .dropdown-content input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #007bff; /* لون اختياري */
+    cursor: pointer;
+  }
+
+      .multi-dropdown {
+      position: relative;
+      display: inline-block;
+      margin: 5px;
+    }
+
+    .dropdown-btn {
+      padding: 10px;
+      width: 200px;
+      font-size: 18px;
+      height: 60px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-family: mainfonts;
+      background-color: white;
+      text-align: right;
+      cursor: pointer;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #fff;
+      min-width: 200px;
+      max-height: 200px;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      z-index: 1000;
+      padding: 10px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .dropdown-content label {
+      display: block;
+      padding: 5px;
+      cursor: pointer;
+    }
+
+    .dropdown-content input[type="checkbox"] {
+      margin-left: 5px;
+    }
+
+    .dropdown-content.show {
+      display: block;
+    }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 300px 130px 110px 150px 300px 140px 140px 150px 150px 140px 120px;
+        gap: 5px;
+      }
+
+      .filters {
+        margin: 10px 0 10px 0;
+      }
+
+      .export-btns {
+        direction: ltr;
+        position: fixed;
+        left: 10px;
+        margin-top: 40px;
+      }
+
+      .export-btns button {
+        margin-right: 10px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+        font-size: 18px;
+      }
+
+      th ion-icon {
+        cursor: pointer;
+        font-size: 1.2em;
+      }
+
+      thead {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background-color: #f9f9f9;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border: 1px solid #d8d8d8;
+        padding: 12px 8px;
+        text-align: center;
+        /* ← توسيط أفقي */
+        vertical-align: middle;
+        /* ← توسيط رأسي */
+        /* background-color: white; */
+        font-size: 16px;
+      }
+
+      th {
+        background-color: #dbdbdb;
+        color: #333;
+        font-weight: bold;
+      }
+
+
+      tbody tr:hover {
+        background-color: #ececec;
+      }
+
+      .filter-select {
+        width: 100%;
+        padding: 4px;
+        font-size: 14px;
+        margin-top: 4px;
+      }
+
+      .edit-btn,
+      .edit-btn2,
+      .edit-btn3 {
+        border: none;
+        cursor: pointer;
+        font-size: 1.3em;
+        vertical-align: middle;
+      }
+
+      .edit-btn {
+        color: black;
+      }
+
+      .edit-btn2 {
+        color: red;
+        padding-right: 10px;
+      }
+
+      .edit-btn3 {
+        color: green;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 20;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.7);
+        /* padding-top: 10%; */
+      }
+
+      .modal-content {
+        background-color: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        margin: 5% auto;
+        padding: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        width: 1600px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+      }
+
+      /* البحث والفلترة أعلى الجدول */
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 15px;
+        margin-top: 10px;
+        justify-content: flex-end;
+      }
+
+      .filter-bar input[type="text"],
+      .filter-bar select {
+        padding: 6px 10px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        min-width: 160px;
+      }
+    </style>
+
+
+
+  </head>
+
+  <body>
+
+  <div class="navigation">
+    <div class="toggle"></div>
+    <ul>
+
+      <li class="list">
+        <a href="/add_emp">
+          <span class="icon"><ion-icon name="person-add-outline"></ion-icon></span>
+          <span class="title">إضافة عامل</span>
+        </a>
+      </li>
+
+      <li class="list active">
+        <a href="">
+          <span class="icon"><ion-icon name="people-outline"></ion-icon></span>
+          <span class="title">العاملين</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/remove_emp">
+          <span class="icon"><ion-icon name="person-remove-outline"></ion-icon></span>
+          <span class="title">استبعاد عامل</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/hr_data_edit">
+          <span class="icon"><ion-icon src="/icons/grid.svg"></ion-icon></span>
+          <span class="title">بيانات</span>
+        </a>
+      </li>
+
+
+      <li class="list">
+        <form action="/login" class="action_btnn1" method="get">
+          <a href="/login">
+
+            <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+            <span class="title">خروج</span>
+            <input class="textx160" type="number" value="1" id="logout_val" name="logout_val" />
+
+          </a>
+        </form>
+      </li>
+
+    </ul>
+
+  </div>
+
+    <div class="main">
+      <div class="header">
+        <h1>سجل العاملين</h1>
+
+        <div class="headerTitle">
+          <h1 class="h1" style="left: 150px;">
+            <%= user_data.user %>
+          </h1>
+        </div>
+
+        <span class="title" style="left: 150px;">
+
+
+
+          <ion-icon name="person-circle"></ion-icon>
+          <a href="/home" style="text-decoration:none">
+            <ion-icon name="home"></ion-icon>
+          </a>
+
+        </span>
+        <img style=" position: absolute; height: 30px; top: 20px; left: 20px; " src="\logo2.png"
+          style="text-decoration:none">
+
+      </div>
+
+
+      <div class="export-btns" title="Export To Excel">
+        <svg onclick="exportToExcel()" style="position: relative; cursor: pointer;" xmlns="http://www.w3.org/2000/svg"
+          height="40" width="60" viewBox="-343.4625 -532.5 2976.675 3195">
+          <path
+            d="M1437.75 1011.75L532.5 852v1180.393c0 53.907 43.7 97.607 97.607 97.607h1562.036c53.907 0 97.607-43.7 97.607-97.607V1597.5z"
+            fill="#185C37" />
+          <path d="M1437.75 0H630.107C576.2 0 532.5 43.7 532.5 97.607V532.5l905.25 532.5L1917 1224.75 2289.75 1065V532.5z"
+            fill="#21A366" />
+          <path d="M532.5 532.5h905.25V1065H532.5z" fill="#107C41" />
+          <path
+            d="M1180.393 426H532.5v1331.25h647.893c53.834-.175 97.432-43.773 97.607-97.607V523.607c-.175-53.834-43.773-97.432-97.607-97.607z"
+            opacity=".1" />
+          <path
+            d="M1127.143 479.25H532.5V1810.5h594.643c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z"
+            opacity=".2" />
+          <path
+            d="M1127.143 479.25H532.5V1704h594.643c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z"
+            opacity=".2" />
+          <path
+            d="M1073.893 479.25H532.5V1704h541.393c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z"
+            opacity=".2" />
+          <linearGradient gradientTransform="matrix(1 0 0 -1 0 2132)" y2="404.982" x2="967.987" y1="1729.018" x1="203.513"
+            gradientUnits="userSpaceOnUse" id="a">
+            <stop offset="0" stop-color="#18884f" />
+            <stop offset=".5" stop-color="#117e43" />
+            <stop offset="1" stop-color="#0b6631" />
+          </linearGradient>
+          <path
+            d="M97.607 479.25h976.285c53.907 0 97.607 43.7 97.607 97.607v976.285c0 53.907-43.7 97.607-97.607 97.607H97.607C43.7 1650.75 0 1607.05 0 1553.143V576.857c0-53.907 43.7-97.607 97.607-97.607z"
+            fill="url(#a)" />
+          <path
+            d="M302.3 1382.264l205.332-318.169L319.5 747.683h151.336l102.666 202.35c9.479 19.223 15.975 33.494 19.49 42.919h1.331a798.667 798.667 0 0121.3-44.677L725.371 747.79H864.3l-192.925 314.548L869.2 1382.263H721.378L602.79 1160.158a186.298 186.298 0 01-14.164-29.66h-1.757a140.458 140.458 0 01-13.739 28.755l-122.102 223.011z"
+            fill="#FFF" />
+          <path d="M2192.143 0H1437.75v532.5h852V97.607C2289.75 43.7 2246.05 0 2192.143 0z" fill="#33C481" />
+          <path d="M1437.75 1065h852v532.5h-852z" fill="#107C41" />
+        </svg>
+      </div>
+
+  <!-- ✅ فلترة وبحث -->
+  <div class="filters">
+    <input type="text" id="searchCode" placeholder="ابحث بالكود" style="width: 100px;">
+    <input type="text" id="searchName" placeholder="ابحث بالاسم" style="width: 180px;">
+    
+    <input type="text" id="searchID" placeholder="ابحث بالرقم القومي" style="width: 180px;">
+    <input type="text" id="searchPhone" placeholder="ابحث برقم الموبايل" style="width: 160px;">
+
+    
+    <!-- الفرع -->
+    <div class="multi-dropdown">
+      <button type="button" class="dropdown-btn" onclick="toggleDropdown(event, 'branchDropdown')">اختر الفرع</button>
+      <div class="dropdown-content" id="branchDropdown"></div>
+    </div>
+
+    <!-- الإدارة -->
+    <div class="multi-dropdown">
+      <button type="button" class="dropdown-btn" onclick="toggleDropdown(event, 'departmentDropdown')">اختر الإدارة</button>
+      <div class="dropdown-content" id="departmentDropdown"></div>
+    </div>
+
+    <!-- القسم -->
+    <div class="multi-dropdown">
+      <button type="button" class="dropdown-btn" onclick="toggleDropdown(event, 'sub_departmentDropdown')">اختر القسم</button>
+      <div class="dropdown-content" id="sub_departmentDropdown"></div>
+    </div>
+
+    <!-- الوظيفة -->
+    <div class="multi-dropdown" >
+      <button type="button" style="width: 300px;" class="dropdown-btn" onclick="toggleDropdown(event, 'titleDropdown')">اختر الوظيفة</button>
+      <div class="dropdown-content" id="titleDropdown"></div>
+    </div>
+
+    <!-- زر إعادة التعيين -->
+    <button type="button" class="reset" onclick="resetFilters()">
+      <ion-icon name="refresh-outline"></ion-icon>
+    </button>
+    <span id="filterCount" 
+        style="position: absolute; margin-right:90px; font-size: 40px; font-weight:bold; font-family: mainfonts;">
+    0
+  </span>
+  </div>
+
+  <% function formatDate(date) {
+      if (!date) return "";
+      const d = new Date(date);
+      const day = String(d.getUTCDate()).padStart(2, '0');
+      const month = String(d.getUTCMonth() + 1).padStart(2, '0');
+      const year = d.getUTCFullYear();
+      return `${year}-${month}-${day}`;
+  } %>
+
+  <!-- ✅ الجدول -->
+  <div class="materialdx">
+    <table id="transactionTable">
+      <thead>
+        <tr>
+          <th><ion-icon name="funnel-outline" onclick="sortTable(0)"></ion-icon> كود العامل</th>
+          <th><ion-icon name="funnel-outline" onclick="sortTable(1)"></ion-icon> الاسم</th>
+          <th><ion-icon name="funnel-outline" onclick="sortTable(2)"></ion-icon> الفرع</th>
+          <th><ion-icon name="funnel-outline" onclick="sortTable(3)"></ion-icon> الإدارة</th>
+          <th><ion-icon name="funnel-outline" onclick="sortTable(4)"></ion-icon> القسم</th>
+          <th><ion-icon name="funnel-outline" onclick="sortTable(5)"></ion-icon> الوظيفة</th>
+          <th>تاريخ الميلاد</th>
+          <th>الرقم القومي</th>
+          <th>رقم الهاتف</th>
+          <th>تاريخ التعيين</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <% employees.forEach(employee => { %>
+          <tr>
+            <td><%= employee.employee_id %></td>
+            <td><%= employee.employee_name %></td>
+            <td><%= employee.comp_branch %></td>
+            <td><%= employee.department %></td>
+            <td><%= employee.sub_department %></td>
+            <td><%= employee.employee_title %></td>
+            <td><%= formatDate(employee.birth_date) %></td>
+            <td><%= employee.na_id %></td>
+            <td><%= employee.phone %></td>
+            <td><%= formatDate(employee.hiring_date) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ✅ الترتيب -->
+  <script>
+    let sortDirections = {};
+
+    function sortTable(colIndex) {
+      const table = document.getElementById("transactionTable");
+      const rows = Array.from(table.tBodies[0].rows);
+
+      // Toggle sort direction
+      const direction = sortDirections[colIndex] = !sortDirections[colIndex];
+
+      rows.sort((a, b) => {
+        let aText = a.cells[colIndex].textContent.trim();
+        let bText = b.cells[colIndex].textContent.trim();
+
+        if (colIndex === 0) {
+          // فرز كود العامل بناءً على الرقم بعد تجاهل أول حرفين
+          const aVal = parseInt(aText.substring(2)) || 0;
+          const bVal = parseInt(bText.substring(2)) || 0;
+          return direction ? aVal - bVal : bVal - aVal;
+        } else {
+          // فرز نصي عادي لباقي الأعمدة
+          return direction
+            ? aText.localeCompare(bText, 'ar', { numeric: true })
+            : bText.localeCompare(aText, 'ar', { numeric: true });
+        }
+      });
+
+      rows.forEach(row => table.tBodies[0].appendChild(row));
+    }
+  </script>
+
+
+  <!-- ✅ سكريبت الفلترة والفرز -->
+  <script>
+    const searchInputs = {
+      name: document.getElementById("searchName"),
+      code: document.getElementById("searchCode"),
+      phone: document.getElementById("searchPhone"),
+      id: document.getElementById("searchID"),
+    };
+
+    function toggleDropdown(event, id) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      // إغلاق الكل
+      document.querySelectorAll(".dropdown-content").forEach(el => {
+        if (el.id !== id) el.classList.remove("show");
+      });
+
+      // فتح المطلوب
+      const dropdown = document.getElementById(id);
+      dropdown.classList.toggle("show");
+    }
+
+    function getCheckedValues(containerId) {
+      return Array.from(document.querySelectorAll(`#${containerId} input[type="checkbox"]:checked`))
+        .map(cb => cb.value);
+    }
+
+    function filterRows() {
+      const rows = document.querySelectorAll("#transactionTable tbody tr");
+      let visibleCount = 0;
+      const selectedBranches = getCheckedValues("branchDropdown");
+      const selectedDepartments = getCheckedValues("departmentDropdown");
+      const selectedSubDepartments = getCheckedValues("sub_departmentDropdown");
+      const selectedTitles = getCheckedValues("titleDropdown");
+
+      rows.forEach(row => {
+    const cells = row.children;
+    const code = cells[0].textContent.toLowerCase();
+    const name = cells[1].textContent.toLowerCase();
+    const branch = cells[2].textContent.trim();
+    const department = cells[3].textContent.trim();
+    const sub_department = cells[4].textContent.trim(); // ✅ القسم الصحيح
+    const title = cells[5].textContent.trim();          // ✅ الوظيفة الصحيحة
+    const id = cells[7].textContent.toLowerCase();
+    const phone = cells[8].textContent.toLowerCase();
+
+    const show =
+      code.includes(searchInputs.code.value.toLowerCase()) &&
+      name.includes(searchInputs.name.value.toLowerCase()) &&
+      id.includes(searchInputs.id.value.toLowerCase()) &&
+      phone.includes(searchInputs.phone.value.toLowerCase()) &&
+      (selectedBranches.length === 0 || selectedBranches.includes(branch)) &&
+      (selectedDepartments.length === 0 || selectedDepartments.includes(department)) &&
+      (selectedSubDepartments.length === 0 || selectedSubDepartments.includes(sub_department)) &&
+      (selectedTitles.length === 0 || selectedTitles.includes(title));
+
+    row.style.display = show ? "" : "none";
+    if (show) visibleCount++;
+  });
+
+  document.getElementById("filterCount").textContent = visibleCount;
+    }
+
+    Object.values(searchInputs).forEach(input => {
+      input.addEventListener("input", filterRows);
+      input.addEventListener("change", filterRows);
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!e.target.classList.contains('dropdown-btn')) {
+        document.querySelectorAll(".dropdown-content").forEach(dd => dd.classList.remove("show"));
+      }
+    });
+
+    function resetFilters() {
+      Object.values(searchInputs).forEach(input => input.value = "");
+      document.querySelectorAll(".dropdown-content input[type='checkbox']").forEach(cb => cb.checked = false);
+      filterRows();
+    }
+
+    window.onload = function () {
+    const rows = document.querySelectorAll("#transactionTable tbody tr");
+    const branchSet = new Set();
+    const departmentSet = new Set();
+    const subDepartmentSet = new Set(); // ✅ جديد: لتعبئة القسم
+    const titleSet = new Set();         // ✅ الوظيفة
+
+    rows.forEach(row => {
+      branchSet.add(row.children[2].textContent.trim());        // الفرع
+      departmentSet.add(row.children[3].textContent.trim());    // الإدارة
+      subDepartmentSet.add(row.children[4].textContent.trim()); // ✅ القسم
+      titleSet.add(row.children[5].textContent.trim());         // ✅ الوظيفة
+    });
+
+    function fillDropdown(set, containerId) {
+      const container = document.getElementById(containerId);
+      set.forEach(val => {
+        const label = document.createElement("label");
+        label.innerHTML = `<input type="checkbox" value="${val}" onchange="filterRows()"> ${val}`;
+        container.appendChild(label);
+      });
+    }
+
+    fillDropdown(branchSet, "branchDropdown");
+    fillDropdown(departmentSet, "departmentDropdown");
+    fillDropdown(subDepartmentSet, "sub_departmentDropdown"); // ✅ القسم
+    fillDropdown(titleSet, "titleDropdown");                  // ✅ الوظيفة
+
+    // تعيين القيمة الافتراضية للعداد بعد تحميل الصفحة
+    document.getElementById("filterCount").textContent = rows.length;
+  };
+
+  </script>
+
+
+
+
+    </div>
+
+
+
+    </div>
+    </div>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+    <script>
+      function download(content, filename, contentType) {
+        const blob = new Blob([content], { type: contentType });
+        const link = document.createElement("a");
+        if (link.download !== undefined) {
+          const url = URL.createObjectURL(blob);
+          link.setAttribute("href", url);
+          link.setAttribute("download", filename);
+          link.style.visibility = "hidden";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }
+      }
+
+      function exportToExcel() {
+        const headers = [
+          "م",
+          "الماركة",
+          "الكود",
+          "رقم اللوحة",
+          "رقم الشاسية",
+          "رقم الموتور",
+          "تاريخ الالتحاق",
+          "تاريخ الانتهاء",
+          "الترخيص",
+          "الفرع"
+          // "تعديل / إستلام / حذف"
+        ];
+
+        const table = document.querySelector("table");
+        const rows = Array.from(table.querySelectorAll("tr"));
+        const dataRows = rows.slice(1); // Adjust the filter condition as needed
+        const data = [
+          headers, // Include headers as the first row
+          ...dataRows.map((row) =>
+            Array.from(row.querySelectorAll("th, td")).map((cell) =>
+              cell.textContent.trim()
+            )
+          ),
+        ];
+
+        const worksheet = XLSX.utils.aoa_to_sheet(data);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, "تشغيلة يوم");
+        const currentDate = new Date();
+        const dateString =
+          currentDate.getFullYear() +
+          "-" +
+          (currentDate.getMonth() + 1) +
+          "-" +
+          currentDate.getDate();
+        const filename = "table_" + dateString + ".xlsx";
+
+        XLSX.writeFile(workbook, filename);
+      }
+    </script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var today = new Date();
+        var dateString = today.toISOString().split('T')[0];
+        document.getElementById('shipmentDate').value = dateString;
+        // document.getElementById('deliveryDate').value = dateString;
+
+        var options = { year: 'numeric', month: 'long', day: 'numeric' };
+        var todayString = today.toLocaleDateString('ar-EG', options);
+        document.getElementById('currentDate').textContent = todayString;
+
+        var formElements = document.querySelectorAll('.form-group select, .form-group input');
+        formElements.forEach(function (element, index) {
+          element.addEventListener('change', function () {
+            if (index < formElements.length - 1) {
+              formElements[index + 1].focus();
+            }
+          });
+        });
+
+      });
+
+      $("#shipmentDate").flatpickr({
+        enableTime: false,
+        // dateFormat: "y-m-d",
+        minDate: "today",
+        "disable": [
+          function (date) {
+            return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+          }
+        ],
+        "locale": {
+          "firstDayOfWeek": 0 // set start day of week to Monday
+        }
+      });
+    </script>
+
+    <script>
+
+
+      $("#mohDate").flatpickr({
+        enableTime: false,
+        // dateFormat: "y-m-d",
+        minDate: "today",
+        "disable": [
+          function (date) {
+            return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+          }
+        ],
+        "locale": {
+          "firstDayOfWeek": 0 // set start day of week to Monday
+        }
+      });
+    </script>
+
+    <script>
+      document.getElementById("shipmentType").onchange = function () {
+        var xt = document.getElementById("shipmentType").value;
+        if (xt == "يومي") {
+          document.getElementById("mosana").style.visibility = "hidden";
+        } else {
+          document.getElementById("mosana").style.visibility = "visible";
+        };
+      };
+    </script>
+
+
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    
+    <script>
+      let navigation = document.querySelector('.navigation');
+      let toggle = document.querySelector('.toggle');
+      let mains = document.querySelector('.main');
+      toggle.onclick = function () {
+        navigation.classList.toggle('active');
+        mains.classList.toggle('active');
+      }  
+    </script>
+
+    <script>
+      let list = document.querySelectorAll('.list');
+      for (let i = 0; i < list.length; i++) {
+        list[i].onclick = function () {
+          let j = 0;
+          while (j < list.length) {
+            list[j++].className = 'list';
+          }
+          list[i].className = 'list active';
+        }
+      }
+    </script>
+
+    <script>
+
+      var elem = document.documentElement;
+      function openFullscreen() {
+        if (elem.requestFullscreen) {
+          elem.requestFullscreen();
+        } else if (elem.webkitRequestFullscreen) { /* Safari */
+          elem.webkitRequestFullscreen();
+        } else if (elem.msRequestFullscreen) { /* IE11 */
+          elem.msRequestFullscreen();
+        }
+      }
+
+      function closeFullscreen() {
+        if (document.exitFullscreen) {
+
+          document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) { /* Safari */
+          document.webkitExitFullscreen();
+        } else if (document.msExitFullscreen) { /* IE11 */
+          document.msExitFullscreen();
+        }
+      }
+    </script>
+
+    <script>
+
+      let fullscreen = document.querySelectorAll('.fullscreen');
+      for (let i = 0; i < fullscreen.length; i++) {
+        fullscreen[i].onclick = function () {
+          let j = 0;
+          while (j < fullscreen.length) {
+            fullscreen[j++].className = 'fullscreen';
+          }
+          fullscreen[i].className = 'fullscreen active';
+        }
+      }
+    </script>
+
+    <script>
+      document.getElementById("shipmentType_edit").onchange = function () {
+        var xt = document.getElementById("shipmentType_edit").value;
+        if (xt == "يومي") {
+          document.getElementById("mosana_edit00").style.visibility = "hidden";
+        } else {
+          document.getElementById("mosana_edit00").style.visibility = "visible";
+        };
+      };
+
+    </script>
+  <script>
+    /* -----------------------------------------
+      🔵 1) تعريف عناصر البحث
+    ----------------------------------------- */
+    const searchInputs = {
+        name: document.getElementById("searchName"),
+        code: document.getElementById("searchCode"),
+        phone: document.getElementById("searchPhone"),
+        id: document.getElementById("searchID"),
+    };
+    
+    /* -----------------------------------------
+      🔵 2) حفظ قيم حقول البحث في LocalStorage
+    ----------------------------------------- */
+    Object.entries(searchInputs).forEach(([key, input]) => {
+        const savedValue = localStorage.getItem("filter_" + key);
+        if (savedValue) input.value = savedValue;
+    
+        input.addEventListener("input", () => {
+            localStorage.setItem("filter_" + key, input.value);
+            filterRows();
+        });
+    });
+    
+    /* -----------------------------------------
+      🔵 3) دوال القوائم متعددة الاختيار
+    ----------------------------------------- */
+    function toggleDropdown(event, id) {
+        event.preventDefault();
+        event.stopPropagation();
+    
+        document.querySelectorAll(".dropdown-content").forEach(el => {
+            if (el.id !== id) el.classList.remove("show");
+        });
+    
+        const dropdown = document.getElementById(id);
+        dropdown.classList.toggle("show");
+    }
+    
+    function getCheckedValues(containerId) {
+        return Array.from(
+            document.querySelectorAll(`#${containerId} input[type="checkbox"]:checked`)
+        ).map(cb => cb.value);
+    }
+    
+    /* -----------------------------------------
+      🔵 4) حفظ اختيارات Checkboxes
+    ----------------------------------------- */
+    function saveCheckedValues(containerId) {
+        const selected = getCheckedValues(containerId);
+        localStorage.setItem("filter_" + containerId, JSON.stringify(selected));
+    }
+    
+    /* -----------------------------------------
+      🔵 5) استرجاع اختيارات Checkboxes
+    ----------------------------------------- */
+    function restoreCheckboxes(containerId) {
+        const saved = JSON.parse(localStorage.getItem("filter_" + containerId) || "[]");
+    
+        saved.forEach(v => {
+            const checkbox = document.querySelector(`#${containerId} input[value="${v}"]`);
+            if (checkbox) checkbox.checked = true;
+        });
+    }
+    
+    /* -----------------------------------------
+      🔵 6) فلترة الجدول
+    ----------------------------------------- */
+    function filterRows() {
+        const rows = document.querySelectorAll("#transactionTable tbody tr");
+        let visibleCount = 0;
+    
+        const selectedBranches = getCheckedValues("branchDropdown");
+        const selectedDepartments = getCheckedValues("departmentDropdown");
+        const selectedSubDepartments = getCheckedValues("sub_departmentDropdown");
+        const selectedTitles = getCheckedValues("titleDropdown");
+    
+        rows.forEach(row => {
+            const cells = row.children;
+    
+            const code = cells[0].textContent.toLowerCase();
+            const name = cells[1].textContent.toLowerCase();
+            const branch = cells[2].textContent.trim();
+            const department = cells[3].textContent.trim();
+            const sub_department = cells[4].textContent.trim();
+            const title = cells[5].textContent.trim();
+            const id = cells[7].textContent.toLowerCase();
+            const phone = cells[8].textContent.toLowerCase();
+    
+            const show =
+                code.includes(searchInputs.code.value.toLowerCase()) &&
+                name.includes(searchInputs.name.value.toLowerCase()) &&
+                id.includes(searchInputs.id.value.toLowerCase()) &&
+                phone.includes(searchInputs.phone.value.toLowerCase()) &&
+                (selectedBranches.length === 0 || selectedBranches.includes(branch)) &&
+                (selectedDepartments.length === 0 || selectedDepartments.includes(department)) &&
+                (selectedSubDepartments.length === 0 || selectedSubDepartments.includes(sub_department)) &&
+                (selectedTitles.length === 0 || selectedTitles.includes(title));
+    
+            row.style.display = show ? "" : "none";
+            if (show) visibleCount++;
+        });
+    
+        document.getElementById("filterCount").textContent = visibleCount;
+    }
+    
+    /* -----------------------------------------
+      🔵 7) استرجاع Dropdowns بعد بنائها
+    ----------------------------------------- */
+    function fillDropdown(set, containerId) {
+        const container = document.getElementById(containerId);
+    
+        set.forEach(val => {
+            const label = document.createElement("label");
+            label.innerHTML =
+                `<input type="checkbox" value="${val}"
+                    onchange="filterRows(); saveCheckedValues('${containerId}')"> ${val}`;
+            container.appendChild(label);
+        });
+    }
+    
+    /* -----------------------------------------
+      🔵 8) إعادة ضبط الفلاتر + مسح LocalStorage
+    ----------------------------------------- */
+    function resetFilters() {
+        // مسح القيم المخزنة
+        Object.keys(searchInputs).forEach(key =>
+            localStorage.removeItem("filter_" + key)
+        );
+    
+        ["branchDropdown", "departmentDropdown", "sub_departmentDropdown", "titleDropdown"]
+            .forEach(id => localStorage.removeItem("filter_" + id));
+    
+        // إفراغ الحقول
+        Object.values(searchInputs).forEach(input => input.value = "");
+    
+        // إلغاء اختيار الشيك بوكسات
+        document.querySelectorAll(".dropdown-content input[type='checkbox']").forEach(cb => cb.checked = false);
+    
+        filterRows();
+    }
+    
+    /* -----------------------------------------
+      🔵 9) إنشاء القوائم تلقائيًا عند تحميل الصفحة
+    ----------------------------------------- */
+    window.onload = function () {
+        const rows = document.querySelectorAll("#transactionTable tbody tr");
+    
+        const branchSet = new Set();
+        const departmentSet = new Set();
+        const subDepartmentSet = new Set();
+        const titleSet = new Set();
+    
+        rows.forEach(row => {
+            branchSet.add(row.children[2].textContent.trim());
+            departmentSet.add(row.children[3].textContent.trim());
+            subDepartmentSet.add(row.children[4].textContent.trim());
+            titleSet.add(row.children[5].textContent.trim());
+        });
+    
+        fillDropdown(branchSet, "branchDropdown");
+        fillDropdown(departmentSet, "departmentDropdown");
+        fillDropdown(subDepartmentSet, "sub_departmentDropdown");
+        fillDropdown(titleSet, "titleDropdown");
+    
+        // استرجاع اختيارات المستخدم
+        restoreCheckboxes("branchDropdown");
+        restoreCheckboxes("departmentDropdown");
+        restoreCheckboxes("sub_departmentDropdown");
+        restoreCheckboxes("titleDropdown");
+    
+        // الفلترة بعد الاسترجاع
+        filterRows();
+    };
+    
+    /* إغلاق القوائم عند الضغط خارجها */
+    document.addEventListener("click", function (e) {
+        if (!e.target.classList.contains("dropdown-btn")) {
+            document.querySelectorAll(".dropdown-content").forEach(dd => dd.classList.remove("show"));
+        }
+    });
+    </script>
+    
+  </body>
+
+  </html>

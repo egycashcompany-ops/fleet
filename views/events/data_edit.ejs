@@ -1,0 +1,1581 @@
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عمليات نقل الأموال</title>
+  <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <!--  Flatpickr  -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/themes/dark.css">
+
+
+  <style>
+        .form-grid1{
+      display: grid;
+      grid-template-columns: 200px 200px ;
+      gap: 10px;
+    }
+    .form-grid2 {
+      display: grid;
+      grid-template-columns: 200px 200px 200px 200px 200px 200px;
+      gap: 10px;
+    }
+
+    .form-grid3 {
+      display: grid;
+      grid-template-columns: 200px 200px 200px 200px 200px 200px 200px 200px;
+      gap: 10px;
+    }
+
+    
+    .form-grid4 {
+      display: grid;
+      grid-template-columns: 270px 200px ;
+      gap: 10px;
+    }
+    .form-grid5 {
+      display: grid;
+      grid-template-columns: 250px 270px 200px ;
+      gap: 10px;
+    }
+    
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgb(0, 0, 0);
+      background-color: rgba(0, 0, 0, 0.7);
+      padding-top: 10%;
+    }
+
+    .modal-content {
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      margin: 5% auto;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 99%;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;}
+
+
+
+    
+
+  </style>
+
+</head>
+
+<body>
+
+   <div class="navigation">
+    <div class="toggle"></div>
+    <div class="fullscreen">
+      <i class="sicon" onclick="openFullscreen();"><ion-icon name="resize-outline"></ion-icon></i>
+    </div>
+    <div class="fullscreen">
+      <i class="sicon" onclick="closeFullscreen();"><ion-icon name="close-circle-outline"></ion-icon></i>
+    </div>
+    <ul>
+      <li class="list">
+        <a href="/main_ops">
+          <span class="icon"><ion-icon name="swap-horizontal-outline"></ion-icon></span>
+          <span class="title">يومي</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/mohsana">
+          <span class="icon"><ion-icon name="archive-outline"></ion-icon></span>
+          <span class="title">المحصنات</span>
+        </a>
+      </li>
+
+
+      <li class="list">
+        <a href="">
+          <span class="icon"><ion-icon name="git-compare-outline"></ion-icon></span>
+          <span class="title">التشغيلة </span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/tash4ela_mohasana">
+          <span class="icon"><ion-icon name="expand-outline"></ion-icon></span>
+          <span class="title">توزيع محصنات </span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/requirement">
+          <span class="icon"><ion-icon name="person-circle-outline"></ion-icon></span>
+          <span class="title">مهمات</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/ops_report">
+          <span class="icon"><ion-icon name="podium-outline"></ion-icon></span>
+          <span class="title">تقرير البنوك</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/ops_bank_report">
+          <span class="icon"><ion-icon name="podium-outline"></ion-icon></span>
+          <span class="title">تقرير القادة</span>
+        </a>
+      </li>
+
+
+      <li class="list active">
+        <a href="">
+          <span class="icon"><ion-icon name="server-outline"></ion-icon></span>
+          <span class="title">البيانات</span>
+        </a>
+      </li>
+      <!-- 
+    <li class="list">
+      <a href="/settings">
+        <span class="icon"><ion-icon name="settings-outline"></ion-icon></span>
+        <span class="title">الإعدادات</span>
+      </a>
+    </li> -->
+
+      <li class="list">
+        <form action="/login" class="action_btnn1" method="get">
+          <a href="/login">
+
+            <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+            <span class="title">خروج</span>
+            <input class="textx160" type="number" value="1" id="logout_val" name="logout_val" />
+
+          </a>
+        </form>
+      </li>
+
+    </ul>
+
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <h1>إضافة وتعديل البيانات</h1>
+
+      <div class="headerTitle">
+        <h1 class="h1" style="left: 150px;">
+          <%= user_data.user %>
+        </h1>
+      </div>
+
+      <span class="title" style="left: 150px;">
+
+
+
+        <ion-icon name="person-circle"></ion-icon>
+        <a href="/home" style="text-decoration:none">
+          <ion-icon name="home"></ion-icon>
+        </a>
+
+      </span>
+      <img style=" position: absolute; height: 30px; top: 20px; left: 20px; " src="\logo2.png"
+        style="text-decoration:none">
+
+    </div>
+
+
+    <div class="material002">
+
+      <div class="action_btnn20" id="action_btnn20">
+        <div class="form-container-edit">
+          <button class="but_one1" id="but_one1" onclick="but_one1()">اضافة بنك رئيسي</button>
+          <button class="but_one2" id="but_one2" onclick="but_one2()">اضافة فرع</button>
+          <button class="but_one3" id="but_one3" onclick="but_one3()">اضافة عملة</button>
+          <button class="but_one4" id="but_one4" onclick="but_one4()">اضافة منطقة</button>
+
+        </div>
+      </div>
+
+      <div class="action_btnn20" id="action_btnn20" style="margin-top: 430px;">
+        <div class="form-container-edit">
+          <button class="but_one7" id="but_one5" onclick="but_one5()">حذف بنك رئيسي</button>
+          <button class="but_one7" id="but_one7" onclick="but_one7()">حذف فرع</button>
+          <button class="but_one7" id="but_one8" onclick="but_one8()">حذف منطقة</button>
+        </div>
+      </div>
+      
+<div class="action_btnn22" id="action_btnn22" style="display: none;">
+  <form id="addBankForm" action="/data_edit_add_bank" method="POST">
+    <input type="text" name="user_name" style="display: none;" value="<%= user_data.user %>" />
+
+    <div class="form-container-edit" style="width: 1180px;">
+      <label style="display:block; font-size: 27px; font-weight: lighter; margin-bottom: 25px; text-align:center;">
+        إضافة بنك رئيسي جديد
+      </label>
+
+      <div class="form-grid2" >
+
+        <!-- Bank Name (English) -->
+        <div class="form-group2" style="display:flex; flex-direction:column;">
+          <label for="bank_name" style="font-weight:600; margin-bottom:5px;">اسم البنك (بالإنجليزية)</label>
+          <input type="text" name="bank_name" id="bank_name"
+                 placeholder="اكتب اسم البنك بالإنجليزية"
+                 required class="english-input"
+                 style="width: 200px; font-size: medium;" />
+        </div>
+
+        <!-- Bank Name (Arabic) -->
+        <div class="form-group2" style="display:flex; flex-direction:column;">
+          <label for="bank_name_arabic" style="font-weight:600; margin-bottom:5px;">اسم البنك (بالعربية)</label>
+          <input type="text" name="bank_name_arabic" id="bank_name_arabic"
+                 placeholder="اكتب اسم البنك بالعربية"
+                 required class="arabic-input"
+                 style="width: 200px; font-size: medium;" />
+        </div>
+
+        <!-- Bank Slogan (English) -->
+        <div class="form-group2" style="display:flex; flex-direction:column;">
+          <label for="bank_slogan" style="font-weight:600; margin-bottom:5px;">شعار البنك (بالإنجليزية)</label>
+          <input type="text" name="bank_slogan" id="bank_slogan"
+                 placeholder="اكتب شعار البنك بالإنجليزية"
+                 class="english-input"
+                 style="width: 200px; font-size: medium;" />
+        </div>
+
+        <!-- Bank Slogan (Arabic) -->
+        <div class="form-group2" style="display:flex; flex-direction:column;">
+          <label for="bank_slogan_arabic" style="font-weight:600; margin-bottom:5px;">شعار البنك (بالعربية)</label>
+          <input type="text" name="bank_slogan_arabic" id="bank_slogan_arabic"
+                 placeholder="اكتب شعار البنك بالعربية"
+                 class="arabic-input"
+                 style="width: 200px; font-size: medium;" />
+        </div>
+
+        <!-- OPS Name (English + Arabic allowed) -->
+        <div class="form-group2" style="display:flex; flex-direction:column;">
+          <label for="bank_name_ops" style="font-weight:600; margin-bottom:5px;">اسم البنك (OPS) </label>
+          <input type="text" name="bank_name_ops" id="bank_name_ops"
+                 placeholder="اكتب اسم البنك OPS"
+                 class="english-arabic-input"
+                 style="width: 200px; font-size: medium;" />
+        </div>
+
+        <!-- Submit -->
+        <div class="submit-button" style="align-self: flex-end; margin-top: 20px; width: 102px;">
+          <button type="submit" class="submit_form_1" id="sub_one1" style="width: 100px;">إضافة</button>
+        </div>
+
+        <p id="formError" style="color:red; margin-top:10px; width:100%;"></p>
+      </div>
+    </div>
+  </form>
+</div>
+
+
+<script>
+  document.querySelectorAll('.english-arabic-input').forEach(input => {
+  input.addEventListener('input', function () {
+    // This regex keeps only English letters (A-Z), Arabic letters (\u0600-\u06FF), and spaces
+    this.value = this.value.replace(/[^A-Za-z\u0600-\u06FF\s]/g, '');
+  });
+});
+// ✅ Allow only English input (letters, numbers, spaces)
+document.querySelectorAll('.english-input').forEach(input => {
+  input.addEventListener('input', function () {
+    this.value = this.value.replace(/[^A-Za-z0-9\s.,'-]/g, '');
+  });
+});
+
+// ✅ Allow only Arabic input (Arabic letters, numbers, spaces, punctuation)
+document.querySelectorAll('.arabic-input').forEach(input => {
+  input.addEventListener('input', function () {
+    this.value = this.value.replace(/[^\u0600-\u06FF\s.,'’"-]/g, '');
+  });
+});
+
+// ✅ Full validation before submit
+document.getElementById('addBankForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const errorEl = document.getElementById('formError');
+  errorEl.textContent = '';
+
+  const bank_name = document.getElementById('bank_name').value.trim();
+  const bank_name_arabic = document.getElementById('bank_name_arabic').value.trim();
+
+  if (!bank_name || !bank_name_arabic) {
+    errorEl.textContent = "Please fill in both English and Arabic bank names.";
+    return;
+  }
+
+  // ✅ Check with backend if bank already exists
+  const response = await fetch('/check_bank_exists', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ bank_name, bank_name_arabic })
+  });
+
+  const data = await response.json();
+  if (data.exists) {
+    errorEl.textContent = "⚠️هذا البنك موجود بالفعل.";
+    return;
+  }
+
+  // ✅ If all checks pass, submit
+  e.target.submit();
+});
+</script>
+
+
+
+<!-- حذف بنك رئيسي -->
+<div class="action_btnn77" id="action_btnn78" style="display: none;">
+  <form id="deleteBankForm" action="/data_edit_delete_bank" method="POST">
+    <div class="form-container-edit">
+      <input type="number" name="checkment5" id="checkment5" style="display: none;" value="0" />
+      <input type="text" name="user_name" style="display: none;" value="<%= user_data.user %>" />
+
+      <div class="form-grid4">
+        <label for="delete_Bran"
+          style="position: absolute; font-size: 27px; font-weight: lighter; padding-right: 22%;">
+          حذف بنك رئيسي
+        </label>
+
+        <!-- ✅ اختيار البنك -->
+        <div class="form-group2" style="padding-top: 52px;">
+          <select name="delete_Bran" id="delete_Bran" required
+            style="width: 270px; padding: 10px; border-radius: 10px; border: 1px solid #ccc; text-align: center; direction: rtl; font-size: medium;">
+            <option value="">-- اختر البنك المراد حذفه --</option>
+            <% if (banks && banks.length > 0) { %>
+              <% banks.forEach(function(bank) { %>
+                <option value="<%= bank.bank_name_arabic || bank.bank_name_ar %>">
+                  <%= bank.bank_name_arabic || bank.bank_name_ar %>
+                </option>
+              <% }) %>
+            <% } else { %>
+              <option disabled>لا توجد بنوك متاحة</option>
+            <% } %>
+          </select>
+        </div>
+
+        <div class="submit-button7" style="padding-top: 26px;">
+          <button type="button" class="submit_form_5" id="openConfirmPopup">حذف</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+<!-- ✅ Popup Modal -->
+<div id="confirmPopup" class="popup-overlay">
+  <div class="popup-box">
+    <h3 style="margin-bottom: 15px;">تأكيد الحذف</h3>
+    <p id="confirmMessage" style="margin-bottom: 15px;">من فضلك اكتب اسم البنك للتأكيد:</p>
+    <input type="text" id="confirmBankInput" placeholder="اكتب الاسم هنا"
+      style="width: 70%; padding: 8px; text-align:center; border:1px solid #ccc; border-radius: 8px;"
+      autocomplete="off" onpaste="return false;" oncopy="return false;" oncut="return false;" />
+    <div style="margin-top: 20px;">
+      <button id="confirmDeleteBtn"
+        style="background-color:#b30000; color:white; padding:8px 20px; border:none; border-radius:8px; cursor:pointer;">
+        تأكيد الحذف
+      </button>
+      <button id="cancelPopupBtn"
+        style="background-color:#ccc; color:black; padding:8px 20px; border:none; border-radius:8px; cursor:pointer; margin-left:10px;">
+        إلغاء
+      </button>
+    </div>
+  </div>
+</div>
+<!-- ✅ Styles -->
+<style>
+.submit_form_5 {
+  background-color: #b30000;
+  color: white;
+  border: none;
+  padding: 12px 35px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.submit_form_5:hover {
+  background-color: #cc0000;
+  transform: scale(1.05);
+}
+
+/* ✅ Popup Styles */
+.popup-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 999;
+  justify-content: center;
+  align-items: center;
+}
+.popup-box {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  width: 350px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.9);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+/* Disable text selection in popup */
+#confirmBankInput {
+  user-select: none;
+}
+</style>
+<!-- ✅ Script -->
+<script>
+const popup = document.getElementById('confirmPopup');
+const openBtn = document.getElementById('openConfirmPopup');
+const cancelBtn = document.getElementById('cancelPopupBtn');
+const confirmBtn = document.getElementById('confirmDeleteBtn');
+const confirmInput = document.getElementById('confirmBankInput');
+const bankSelect = document.getElementById('delete_Bran');
+const form = document.getElementById('deleteBankForm');
+const message = document.getElementById('confirmMessage');
+
+// 🟢 Open popup
+openBtn.addEventListener('click', () => {
+  const bankName = bankSelect.value.trim();
+  if (!bankName) {
+    alert('⚠️ يرجى اختيار البنك أولاً.');
+    return;
+  }
+
+  message.textContent = `من فضلك اكتب اسم البنك "${bankName}" للتأكيد:`;
+  popup.style.display = 'flex';
+  confirmInput.value = '';
+  confirmInput.focus();
+});
+
+// 🔴 Cancel popup
+cancelBtn.addEventListener('click', () => {
+  popup.style.display = 'none';
+});
+
+// ✅ Confirm deletion
+confirmBtn.addEventListener('click', () => {
+  const bankName = bankSelect.value.trim();
+  const confirmText = confirmInput.value.trim();
+
+  if (confirmText === bankName) {
+    popup.style.display = 'none';
+    form.submit();
+  } else {
+    alert('❌ الاسم غير مطابق. يرجى كتابة الاسم الصحيح.');
+  }
+});
+</script>
+
+
+
+<!-- حذف فرع -->
+<div class="action_btnn77" id="action_btnn77" style="display: none;">
+  <form id="deleteBranchForm" action="/data_edit_delete_branch" method="POST">
+    <div class="form-container-edit" style="width: 800px;">
+      <input type="hidden" name="checkment7" value="0" />
+      <input type="hidden" name="user_name" value="<%= user_data.user %>" />
+
+      <div class="form-grid5">
+        <label style="position: absolute; font-size: 27px; font-weight: lighter; padding-right: 22%;">
+          حذف فرع رئيسي
+        </label>
+
+       <!-- قائمة البنوك -->
+<div class="form-group2" style="padding-top: 52px;">
+  <select id="bank_select" required
+    style="width: 250px; padding: 10px; border-radius: 10px; border: 1px solid #ccc; text-align: center; font-size: medium;">
+    <option value="" selected disabled>-- اختر البنك --</option>
+    <% banks.forEach(bank => { %>
+      <option value="<%= bank.bank_name %>"><%= bank.bank_name_arabic %> </option>
+    <% }) %>
+  </select>
+</div>
+
+
+        <!-- 🔹 اختيار الفرع -->
+        <div class="form-group2" style="padding-top: 52px;">
+          <select id="delete_branch_select" name="delete_Bran" required
+            style="width: 270px; padding: 10px; border-radius: 10px; border: 1px solid #ccc; text-align: center; font-size: medium;">
+            <option value="" selected disabled>-- اختر الفرع المراد حذفه --</option>
+          </select>
+        </div>
+
+        <div class="submit-button7" style="padding-top: 26px;">
+          <button type="button" class="submit_form_7" id="openConfirmPopupBranch">حذف</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+<!-- ✅ Popup -->
+<div id="confirmPopupBranch" class="popup-overlay">
+  <div class="popup-box">
+    <h3 style="margin-bottom: 15px;">تأكيد الحذف</h3>
+    <p id="selectedBranchName"
+      style="font-weight: bold; font-size: 18px; color: #b30000; margin-bottom: 10px;"></p>
+    <p id="confirmMessageBranch" style="margin-bottom: 15px;">من فضلك اكتب الاسم للتأكيد:</p>
+    <input type="text" id="confirmBranchInput" placeholder="اكتب الاسم هنا"
+      style="width: 80%; padding: 8px; text-align:center; border:1px solid #ccc; border-radius: 8px; user-select: none;"
+      onpaste="return false" oncopy="return false" oncut="return false" autocomplete="off" />
+
+    <div style="margin-top: 20px;">
+      <button id="confirmDeleteBtnBranch"
+        style="background-color:#b30000; color:white; padding:8px 20px; border:none; border-radius:8px; cursor:pointer;">
+        تأكيد الحذف
+      </button>
+      <button id="cancelPopupBtnBranch"
+        style="background-color:#ccc; color:black; padding:8px 20px; border:none; border-radius:8px; cursor:pointer; margin-left:10px;">
+        إلغاء
+      </button>
+    </div>
+  </div>
+</div>
+<style>
+.submit_form_7 {
+  background-color: #b30000;
+  color: white;
+  border: none;
+  padding: 12px 35px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.submit_form_7:hover {
+  background-color: #cc0000;
+  transform: scale(1.05);
+}
+.popup-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 999;
+  justify-content: center;
+  align-items: center;
+}
+.popup-box {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  width: 350px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  animation: fadeIn 0.3s ease-in-out;
+}
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.9);}
+  to {opacity: 1; transform: scale(1);}
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const branches = <%- JSON.stringify(branches || []) %>;
+  const banks = <%- JSON.stringify(banks || []) %>;
+  const bankSelect = document.getElementById('bank_select');
+  const branchSelect = document.getElementById('delete_branch_select');
+
+  console.log("✅ Banks loaded:", banks.length);
+  console.log("✅ Branches loaded:", branches.length);
+
+  function normalize(str) {
+    return (str || '').toString().trim().toLowerCase();
+  }
+
+  // When the bank selection changes
+  bankSelect.addEventListener('change', () => {
+    const selectedBankName = bankSelect.value;
+    branchSelect.innerHTML = '<option value="" selected disabled>-- اختر الفرع المراد حذفه --</option>';
+
+    if (!selectedBankName) return;
+
+    // Find the selected bank object
+    const selectedBank = banks.find(b => 
+      b.bank_name === selectedBankName ||
+      b.bank_name_arabic === selectedBankName
+    );
+
+    const bankArabic = selectedBank?.bank_name_arabic || "";
+    const bankOps = selectedBank?.bank_name_ops || "";
+
+    // Filter branches by matching Arabic bank names
+    const filteredBranches = branches.filter(br => {
+      return normalize(br.bank) === normalize(bankArabic) ||
+             normalize(br.bank_ops) === normalize(bankOps);
+    });
+
+    console.log("📍 Selected Bank:", selectedBankName);
+    console.log("🟢 Filtered Branches:", filteredBranches);
+
+    if (filteredBranches.length === 0) {
+      const opt = document.createElement('option');
+      opt.disabled = true;
+      opt.textContent = '❌ لا توجد فروع لهذا البنك';
+      branchSelect.appendChild(opt);
+      return;
+    }
+
+    // Populate the filtered branches
+    filteredBranches.forEach(br => {
+      const opt = document.createElement('option');
+      opt.value = br.branche_name;
+      opt.textContent = `${br.branche_name} `;
+      branchSelect.appendChild(opt);
+    });
+  });
+
+  // === Popup logic ===
+  const popup = document.getElementById('confirmPopupBranch');
+  const openBtn = document.getElementById('openConfirmPopupBranch');
+  const cancelBtn = document.getElementById('cancelPopupBtnBranch');
+  const confirmBtn = document.getElementById('confirmDeleteBtnBranch');
+  const confirmInput = document.getElementById('confirmBranchInput');
+  const form = document.getElementById('deleteBranchForm');
+  const selectedBranchName = document.getElementById('selectedBranchName');
+  const messageBranch = document.getElementById('confirmMessageBranch');
+
+  openBtn.addEventListener('click', () => {
+    const selected = branchSelect.options[branchSelect.selectedIndex];
+    const branchName = selected && selected.value ? selected.value.trim() : '';
+    if (!branchName) return alert('⚠️ يرجى اختيار الفرع أولاً.');
+
+    selectedBranchName.textContent = `🔸 الفرع المختار: "${branchName}"`;
+    messageBranch.textContent = `من فضلك اكتب الاسم "${branchName}" للتأكيد:`;
+    popup.style.display = 'flex';
+    confirmInput.value = '';
+    confirmInput.focus();
+  });
+
+  cancelBtn.addEventListener('click', () => popup.style.display = 'none');
+
+  confirmBtn.addEventListener('click', () => {
+    const branchName = branchSelect.value.trim();
+    const confirmText = confirmInput.value.trim();
+    if (confirmText === branchName) {
+      popup.style.display = 'none';
+      form.submit();
+    } else {
+      alert('❌ الاسم غير مطابق. يرجى كتابة الاسم الصحيح.');
+    }
+  });
+});
+</script>
+
+
+
+
+<!-- حذف مدينة -->
+<div class="action_btnn77" id="action_btnn88" style="display: none;">
+  <form id="deleteCityForm" action="/data_edit_delete_city" method="POST">
+    <div class="form-container-edit" style="width: 800px;">
+      <input type="hidden" name="checkment8" value="0" />
+      <input type="hidden" name="user_name" value="<%= user_data.user %>" />
+
+      <div class="form-grid5">
+        <label for="delete_city_select"
+          style="position: absolute; font-size: 27px; font-weight: lighter; padding-right: 22%;">
+          حذف مدينة
+        </label>
+
+        <!-- 🏛️ Governorate Dropdown -->
+        <div class="form-group2" style="padding-top: 52px;">
+          <select id="governorate_select" name="governorate"
+            style="width: 250px; padding: 10px; border-radius: 10px; border: 1px solid #ccc; text-align: center; font-size: medium;">
+            <option value="" selected disabled>-- اختر المحافظة --</option>
+            <% governorates.forEach(gov => { %>
+              <option value="<%= gov.id %>"><%= gov.governorate_name_ar %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <!-- 🏙️ City Dropdown -->
+        <div class="form-group2" style="padding-top: 52px;">
+          <select id="delete_city_select" name="delete_city" required disabled
+            style="width: 270px; padding: 10px; border-radius: 10px; border: 1px solid #ccc; text-align: center; font-size: medium;">
+            <option value="" selected disabled>-- اختر المدينة المراد حذفها --</option>
+            <% cities.forEach(city => { %>
+              <option value="<%= city.city_name_ar %>" data-gov="<%= city.governorate_id %>">
+                <%= city.city_name_ar %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <!-- 🟥 Delete Button -->
+        <div class="submit-button7" style="padding-top: 26px;">
+          <button type="button" class="submit_form_8" id="openConfirmPopupCity">حذف</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+<!--  Popup -->
+<div id="confirmPopupCity" class="popup-overlay">
+  <div class="popup-box">
+    <h3 style="margin-bottom: 15px;">تأكيد الحذف</h3>
+    <p id="selectedCityName"
+      style="font-weight: bold; font-size: 18px; color: #b30000; margin-bottom: 10px;"></p>
+    <p id="confirmMessageCity" style="margin-bottom: 15px;">من فضلك اكتب الاسم للتأكيد:</p>
+    <input type="text" id="confirmCityInput" placeholder="اكتب الاسم هنا"
+      style="width: 80%; padding: 8px; text-align:center; border:1px solid #ccc; border-radius: 8px; user-select: none;"
+      onpaste="return false" oncopy="return false" oncut="return false" autocomplete="off" />
+
+    <div style="margin-top: 20px;">
+      <button id="confirmDeleteBtnCity"
+        style="background-color:#b30000; color:white; padding:8px 20px; border:none; border-radius:8px; cursor:pointer;">
+        تأكيد الحذف
+      </button>
+      <button id="cancelPopupBtnCity"
+        style="background-color:#ccc; color:black; padding:8px 20px; border:none; border-radius:8px; cursor:pointer; margin-left:10px;">
+        إلغاء
+      </button>
+    </div>
+  </div>
+</div>
+<!--  Styling -->
+<style>
+.submit_form_8 {
+  background-color: #b30000;
+  color: white;
+  border: none;
+  padding: 12px 35px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.submit_form_8:hover {
+  background-color: #cc0000;
+  transform: scale(1.05);
+}
+.popup-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 999;
+  justify-content: center;
+  align-items: center;
+}
+.popup-box {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  width: 350px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  animation: fadeIn 0.3s ease-in-out;
+}
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.9);}
+  to {opacity: 1; transform: scale(1);}
+}
+</style>
+<!--  Script -->
+<script>
+const popupCity = document.getElementById('confirmPopupCity');
+const openBtnCity = document.getElementById('openConfirmPopupCity');
+const cancelBtnCity = document.getElementById('cancelPopupBtnCity');
+const confirmBtnCity = document.getElementById('confirmDeleteBtnCity');
+const confirmInputCity = document.getElementById('confirmCityInput');
+const citySelect = document.getElementById('delete_city_select');
+const govSelect = document.getElementById('governorate_select');
+const formCity = document.getElementById('deleteCityForm');
+const selectedCityName = document.getElementById('selectedCityName');
+const messageCity = document.getElementById('confirmMessageCity');
+
+// 🟢 Filter cities based on selected governorate
+govSelect.addEventListener('change', () => {
+  const selectedGov = govSelect.value;
+  const cityOptions = citySelect.querySelectorAll('option');
+
+  citySelect.value = ""; // reset selection
+  citySelect.disabled = !selectedGov; // disable if no gov selected
+
+  cityOptions.forEach(opt => {
+    if (!opt.dataset.gov) return; // skip placeholder
+    if (opt.dataset.gov === selectedGov) {
+      opt.style.display = "block";
+    } else {
+      opt.style.display = "none";
+    }
+  });
+});
+
+// 🟢 Open popup
+openBtnCity.addEventListener('click', () => {
+  const selectedOption = citySelect.options[citySelect.selectedIndex];
+  const cityName = selectedOption && selectedOption.value ? selectedOption.value.trim() : '';
+
+  if (!cityName || citySelect.selectedIndex === 0) {
+    alert('⚠️ يرجى اختيار المدينة أولاً.');
+    return;
+  }
+
+  selectedCityName.textContent = `🏙️ المدينة المختارة: "${cityName}"`;
+  messageCity.textContent = `من فضلك اكتب الاسم "${cityName}" للتأكيد:`;
+  popupCity.style.display = 'flex';
+  confirmInputCity.value = '';
+  confirmInputCity.focus();
+});
+
+// 🔴 Cancel popup
+cancelBtnCity.addEventListener('click', () => {
+  popupCity.style.display = 'none';
+});
+
+// ✅ Confirm deletion
+confirmBtnCity.addEventListener('click', () => {
+  const cityName = citySelect.value.trim();
+  const confirmText = confirmInputCity.value.trim();
+
+  if (confirmText === cityName) {
+    popupCity.style.display = 'none';
+    formCity.submit();
+  } else {
+    alert('❌ الاسم غير مطابق. يرجى كتابة الاسم الصحيح.');
+  }
+});
+</script>
+
+
+
+
+<!--  Add New Branch Form -->
+<div class="action_btnn23" id="action_btnn23" style="display: none;">
+  <form id="addBranchForm" name="data_edit-form" action="/data_edit_add_branche" method="POST">
+
+      <input type="hidden" name="user_name" value="<%= user_data.user %>" />
+
+      <div class="form-container-edit" style="width: 1398px;">
+      <label style="display:block; font-size: 27px; font-weight: lighter; margin-bottom: 25px; text-align:center;">
+        إضافة فرع جديد
+      </label>
+
+      <div class="form-grid3" >
+        <!-- اختر البنك (Arabic name only) -->
+        <div class="form-group2" style="display:flex; flex-direction:column;">
+          <label for="bank" style="font-weight:600; margin-bottom:5px;">اختر البنك</label>
+          <select name="bank" id="bank" required style="width: 200px; font-size: medium;">
+            <option value="" disabled selected>-- اختر البنك --</option>
+            <% banks.forEach(b => { %>
+              <option value="<%= b.bank_name_arabic %>" data-ops="<%= b.bank_name_ops || '' %>">
+                <%= b.bank_name_arabic %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <!-- Bank OPS name (auto filled) -->
+        <div class="form-group2" style="display:flex; flex-direction:column;">
+          <label for="bank_ops" style="font-weight:600; margin-bottom:5px;">اسم البنك OPS</label>
+          <input type="text" name="bank_ops" id="bank_ops" placeholder="سيتم تعبئته تلقائيًا" readonly
+            style="width: 200px; font-size: medium;" />
+        </div>
+
+        <!-- Branch Name -->
+        <div class="form-group2" style="display:flex; flex-direction:column;">
+          <label for="branche_name" style="font-weight:600; margin-bottom:5px;">اسم الفرع</label>
+          <input type="text" name="branche_name" id="branche_name" placeholder="اكتب اسم الفرع الجديد" required
+            style="width: 200px; font-size: medium;" />
+        </div>
+
+        <!-- Branch Code -->
+        <div class="form-group2" style="display:flex; flex-direction:column;">
+          <label for="branche_code" style="font-weight:600; margin-bottom:5px;">كود الفرع</label>
+          <input type="text" name="branche_code" id="branche_code" placeholder="اكتب كود الفرع"
+            style="width: 200px; font-size: medium;" />
+        </div>
+
+       <!-- Area (with datalist) -->
+<div class="form-group2" style="display:flex; flex-direction:column;">
+  <label for="area" style="font-weight:600; margin-bottom:5px;">المنطقة</label>
+  <input list="areaList" name="area" id="area" placeholder="اختر المنطقة" required
+         style="width: 200px; font-size: medium;" />
+  <datalist id="areaList">
+    <% cities.forEach(city => { %>
+      <option value="<%= city.city_name_ar %>"></option>
+    <% }) %>
+  </datalist>
+</div>
+
+
+        <!-- Area 2 (auto copy of Area) -->
+        <div class="form-group2" style="display:flex; flex-direction:column;">
+          <label for="area2" style="font-weight:600; margin-bottom:5px;">المنطقة (نسخة)</label>
+          <input type="text" name="area2" id="area2" readonly placeholder="سيتم تعبئتها تلقائيًا"
+            style="width: 200px; font-size: medium;" />
+        </div>
+
+        <div class="submit-button" style="width: 100px;">
+          <button type="submit" class="submit_form_1" id="sub_one">إضافة</button>
+        </div>
+
+      </div>
+
+      <p id="formErrorBranch" style="color:red; margin-top:10px;"></p>
+    </div>
+  </form>
+</div>
+
+<script>
+  // ✅ Ensure area value matches one from datalist
+document.getElementById('addBranchForm').addEventListener('submit', function (e) {
+  const areaInput = document.getElementById('area');
+  const areaValue = areaInput.value.trim();
+  const options = Array.from(document.getElementById('areaList').options).map(o => o.value);
+
+  if (!options.includes(areaValue)) {
+    e.preventDefault();
+    document.getElementById('formErrorBranch').textContent = "⚠️ يرجى اختيار منطقة صحيحة من القائمة.";
+    areaInput.focus();
+  }
+});
+
+// ✅ Auto fill bank_ops when selecting a bank
+document.getElementById('bank').addEventListener('change', function () {
+  const selected = this.options[this.selectedIndex];
+  document.getElementById('bank_ops').value = selected.getAttribute('data-ops') || '';
+});
+
+// ✅ Auto fill area2 when typing area
+document.getElementById('area').addEventListener('input', function () {
+  document.getElementById('area2').value = this.value;
+});
+
+// ✅ Form validation & duplicate check
+document.getElementById('addBranchForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  const errorEl = document.getElementById('formErrorBranch');
+  errorEl.textContent = '';
+
+  const bank = (document.getElementById('bank').value || '').trim();
+  const branche_name = (document.getElementById('branche_name').value || '').trim();
+  const branche_code = (document.getElementById('branche_code').value || '').trim();
+
+  if (!bank || !branche_name) {
+    errorEl.textContent = "يرجى اختيار البنك وكتابة اسم الفرع.";
+    return;
+  }
+
+  try {
+    const resp = await fetch('/check_branch_exists', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ bank, branche_name, branche_code })
+    });
+    const data = await resp.json();
+
+    if (data.exists) {
+      errorEl.textContent = "⚠️ هذا الفرع أو كود الفرع موجود بالفعل لهذا البنك.";
+      return;
+    }
+
+    e.target.submit();
+  } catch (err) {
+    console.error('Error checking branch existence:', err);
+    errorEl.textContent = "حدث خطأ أثناء التحقق. حاول مرة أخرى.";
+  }
+});
+</script>
+
+
+
+
+<div class="action_btnn24" id="action_btnn24" style="display: none;">
+  <form id="addCurrencyForm" name="data_edit-form" action="/data_edit_add_currency" method="POST">
+    <input type="hidden" name="user_name" value="<%= user_data.user %>" />
+
+    <div class="form-container-edit" style="width: 507px;">
+      <label style="display:block; font-size: 27px; font-weight: lighter; margin-bottom: 20px; text-align:center;">
+        إضافة عملة جديدة
+      </label>
+
+      <div class="form-grid1" style="padding-top: 30px;">
+        <div class="form-group2" style="display:flex; flex-direction:column;">
+          <label for="currency_new" style="font-weight:600; margin-bottom:5px;">اسم العملة</label>
+          <input type="text" name="currency_new" id="currency_new" placeholder="اكتب اسم العملة الجديدة" required
+            style="width: 200px; font-size: medium;" />
+        </div>
+
+        <div class="submit-button" style="width: 100px;">
+          <button type="submit" class="submit_form_1" id="sub_one1">إضافة</button>
+        </div>
+      </div>
+
+      <p id="formErrorCurrency" style="color:red; margin-top:10px;"></p>
+    </div>
+  </form>
+</div>
+
+<script>
+document.getElementById('addCurrencyForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const errorEl = document.getElementById('formErrorCurrency');
+  errorEl.textContent = '';
+
+  const currency_new = (document.getElementById('currency_new').value || '').trim();
+  if (!currency_new) {
+    errorEl.textContent = "يرجى إدخال اسم العملة.";
+    return;
+  }
+
+  try {
+    const resp = await fetch('/check_currency_exists', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ currency_new })
+    });
+    const data = await resp.json();
+
+    if (data.exists) {
+      errorEl.textContent = "⚠️ هذه العملة موجودة بالفعل.";
+      return;
+    }
+
+    e.target.submit();
+  } catch (err) {
+    console.error('Error checking currency:', err);
+    errorEl.textContent = "حدث خطأ أثناء التحقق من العملة.";
+  }
+});
+</script>
+
+<div class="action_btnn25" id="action_btnn25" style="display: none;">
+  <form id="addCityForm" name="data_edit-form" action="/data_edit_add_city" method="POST">
+    <input type="hidden" name="user_name" value="<%= user_data.user %>" />
+
+    <div class="form-container-edit" style="width: 773px;">
+      <label style="display:block; font-size: 27px; font-weight: lighter; margin-bottom: 20px; text-align:center;">
+        إضافة مدينة جديدة
+      </label>
+
+      <div class="form-grid2" style="padding-top: 10px;">
+        <!-- Governorate selection -->
+        <div class="form-group2" style="display:flex; flex-direction:column;">
+          <label for="governorate_id" style="font-weight:600; margin-bottom:5px;">اختر المحافظة</label>
+          <select name="governorate_id" id="governorate_id" required style="width: 200px; font-size: medium;">
+            <option value="" disabled selected>-- اختر المحافظة --</option>
+            <% governorates.forEach(g => { %>
+              <option value="<%= g.id %>"><%= g.governorate_name_ar %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <!-- Arabic city name -->
+        <div class="form-group2" style="display:flex; flex-direction:column;">
+          <label for="city_name_ar" style="font-weight:600; margin-bottom:5px;">اسم المدينة (عربي)</label>
+          <input type="text" name="city_name_ar" id="city_name_ar" placeholder="اكتب اسم المدينة بالعربية" required
+            class="arabic-input" style="width: 200px; font-size: medium;" />
+        </div>
+
+        <!-- English city name -->
+        <div class="form-group2" style="display:flex; flex-direction:column;">
+          <label for="city_name_en" style="font-weight:600; margin-bottom:5px;">City Name (English)</label>
+          <input type="text" name="city_name_en" id="city_name_en" placeholder="Write city name in English" required
+            class="english-input" style="width: 200px; font-size: medium;" />
+        </div>
+
+        <!-- Submit -->
+        <div class="submit-button" style="width: 100px;">
+          <button type="submit" class="submit_form_1">إضافة</button>
+        </div>
+      </div>
+
+      <p id="formErrorCity" style="color:red; margin-top:10px;"></p>
+    </div>
+  </form>
+</div>
+
+<script>
+// ✅ Input validation: only Arabic or English
+document.getElementById('city_name_ar').addEventListener('input', function() {
+  this.value = this.value.replace(/[^\u0600-\u06FF\s]/g, ''); // Arabic only
+});
+document.getElementById('city_name_en').addEventListener('input', function() {
+  this.value = this.value.replace(/[^A-Za-z\s]/g, ''); // English only
+});
+
+// ✅ Prevent duplicate cities before submit
+document.getElementById('addCityForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const errorEl = document.getElementById('formErrorCity');
+  errorEl.textContent = '';
+
+  const governorate_id = document.getElementById('governorate_id').value;
+  const city_name_ar = document.getElementById('city_name_ar').value.trim();
+  const city_name_en = document.getElementById('city_name_en').value.trim();
+
+  if (!governorate_id || !city_name_ar || !city_name_en) {
+    errorEl.textContent = "⚠️ يرجى إدخال جميع الحقول.";
+    return;
+  }
+
+  try {
+    const resp = await fetch('/check_city_exists', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ governorate_id, city_name_ar, city_name_en })
+    });
+    const data = await resp.json();
+
+    if (data.exists) {
+      errorEl.textContent = "⚠️ هذه المدينة موجودة بالفعل في هذه المحافظة.";
+      return;
+    }
+
+    e.target.submit();
+  } catch (err) {
+    console.error('Error checking city:', err);
+    errorEl.textContent = "حدث خطأ أثناء التحقق من المدينة.";
+  }
+});
+</script>
+
+      
+ 
+            <!-- it not neeeeeeeded -->
+      <div class="action_btnn24" id="action_btnn27" style="display: none;">
+        <form name="data_edit-form" action="/data_edit" method="POST">
+          <div class="form-container-edit">
+            <input type="number" name="checkment6" id="checkment6" style="display: none;" value="0" />
+            <input type="text" name="user_name" style="display: none;" value="<%= user_data.user %>" />
+            <div class="form-grid2">
+              <label for="specialist_new"
+                style="position: absolute; font-size: 27px; font-weight: lighter; padding-right: 28%;">اضافة اخصائي
+                جديدة</label>
+              <div class="form-group2" style="padding-top: 52px;">
+
+                <input type="text" name="specialist_new" id="specialist_new" placeholder="اكتب اسم الاخصائي الجديد" required />
+              </div>
+
+              <div class="submit-button" style="padding-top: 26px;">
+                <button type="submit" class="submit_form_1" id="sub_one1">إضافة</button>
+              </div>
+
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <script>
+        function but_one1() {
+          document.getElementById('action_btnn22').style.display = "block";
+          document.getElementById('action_btnn23').style.display = "none";
+          document.getElementById('action_btnn24').style.display = "none";
+          document.getElementById('action_btnn25').style.display = "none";
+          document.getElementById('action_btnn78').style.display = "none";
+          document.getElementById('action_btnn27').style.display = "none";
+          document.getElementById('action_btnn77').style.display = "none";
+          document.getElementById('action_btnn88').style.display = "none";
+
+          document.getElementById('checkment7').value = 0;
+          document.getElementById('checkment1').value = 1;
+          document.getElementById('checkment2').value = 0;
+          document.getElementById('checkment3').value = 0;
+          document.getElementById('checkment4').value = 0;
+          document.getElementById('checkment5').value = 0;
+          document.getElementById('checkment6').value = 0;
+          document.getElementById('checkment8').value = 0;
+
+        }
+
+        function but_one2() {
+          document.getElementById('action_btnn22').style.display = "none";
+          document.getElementById('action_btnn23').style.display = "block";
+          document.getElementById('action_btnn24').style.display = "none";
+          document.getElementById('action_btnn25').style.display = "none";
+          document.getElementById('action_btnn78').style.display = "none";
+          document.getElementById('action_btnn27').style.display = "none";
+          document.getElementById('action_btnn77').style.display = "none";
+          document.getElementById('action_btnn88').style.display = "none";
+
+          document.getElementById('checkment7').value = 0;
+          document.getElementById('checkment2').value = 1;
+          document.getElementById('checkment1').value = 0;
+          document.getElementById('checkment3').value = 0;
+          document.getElementById('checkment4').value = 0;
+          document.getElementById('checkment5').value = 0;
+          document.getElementById('checkment6').value = 0;
+          document.getElementById('checkment8').value = 0;
+        }
+
+        function but_one3() {
+          document.getElementById('action_btnn22').style.display = "none";
+          document.getElementById('action_btnn23').style.display = "none";
+          document.getElementById('action_btnn24').style.display = "block";
+          document.getElementById('action_btnn25').style.display = "none";
+          document.getElementById('action_btnn78').style.display = "none";
+          document.getElementById('action_btnn27').style.display = "none";
+          document.getElementById('action_btnn77').style.display = "none";
+          document.getElementById('action_btnn88').style.display = "none";
+
+          document.getElementById('checkment7').value = 0;
+          document.getElementById('checkment3').value = 1;
+          document.getElementById('checkment1').value = 0;
+          document.getElementById('checkment2').value = 0;
+          document.getElementById('checkment4').value = 0;
+          document.getElementById('checkment5').value = 0;
+          document.getElementById('checkment6').value = 0;
+          document.getElementById('checkment8').value = 0;
+        }
+
+        function but_one4() {
+          document.getElementById('action_btnn22').style.display = "none";
+          document.getElementById('action_btnn23').style.display = "none";
+          document.getElementById('action_btnn24').style.display = "none";
+          document.getElementById('action_btnn25').style.display = "block";
+          document.getElementById('action_btnn78').style.display = "none";
+          document.getElementById('action_btnn27').style.display = "none";
+          document.getElementById('action_btnn77').style.display = "none";
+          document.getElementById('action_btnn88').style.display = "none";
+
+          document.getElementById('checkment7').value = 0;
+          document.getElementById('checkment4').value = 1;
+          document.getElementById('checkment1').value = 0;
+          document.getElementById('checkment2').value = 0;
+          document.getElementById('checkment3').value = 0;
+          document.getElementById('checkment5').value = 0;
+          document.getElementById('checkment6').value = 0;
+          document.getElementById('checkment8').value = 0;
+        }
+
+        function but_one5() {
+          document.getElementById('action_btnn22').style.display = "none";
+          document.getElementById('action_btnn23').style.display = "none";
+          document.getElementById('action_btnn24').style.display = "none";
+          document.getElementById('action_btnn25').style.display = "none";
+          document.getElementById('action_btnn78').style.display = "block";
+          document.getElementById('action_btnn27').style.display = "none";
+          document.getElementById('action_btnn77').style.display = "none";
+          document.getElementById('action_btnn88').style.display = "none";
+
+          document.getElementById('checkment7').value = 0;
+          document.getElementById('checkment5').value = 1;
+          document.getElementById('checkment1').value = 0;
+          document.getElementById('checkment2').value = 0;
+          document.getElementById('checkment3').value = 0;
+          document.getElementById('checkment4').value = 0;
+          document.getElementById('checkment6').value = 0;
+          document.getElementById('checkment8').value = 0;
+        }
+
+        function but_one6() {
+          document.getElementById('action_btnn22').style.display = "none";
+          document.getElementById('action_btnn23').style.display = "none";
+          document.getElementById('action_btnn24').style.display = "none";
+          document.getElementById('action_btnn25').style.display = "none";
+          document.getElementById('action_btnn78').style.display = "none";
+          document.getElementById('action_btnn27').style.display = "block";
+          document.getElementById('action_btnn77').style.display = "none";
+          document.getElementById('action_btnn88').style.display = "none";
+
+          document.getElementById('checkment7').value = 0;
+          document.getElementById('checkment6').value = 1;
+          document.getElementById('checkment1').value = 0;
+          document.getElementById('checkment2').value = 0;
+          document.getElementById('checkment3').value = 0;
+          document.getElementById('checkment4').value = 0;
+          document.getElementById('checkment5').value = 0;
+          document.getElementById('checkment8').value = 0;
+        }
+
+        function but_one7() {
+          document.getElementById('action_btnn22').style.display = "none";
+          document.getElementById('action_btnn23').style.display = "none";
+          document.getElementById('action_btnn24').style.display = "none";
+          document.getElementById('action_btnn25').style.display = "none";
+          document.getElementById('action_btnn78').style.display = "none";
+          document.getElementById('action_btnn27').style.display = "none";
+          document.getElementById('action_btnn77').style.display = "block";
+          document.getElementById('action_btnn88').style.display = "none";
+
+          document.getElementById('checkment7').value = 1;
+          document.getElementById('checkment6').value = 0;
+          document.getElementById('checkment1').value = 0;
+          document.getElementById('checkment2').value = 0;
+          document.getElementById('checkment3').value = 0;
+          document.getElementById('checkment4').value = 0;
+          document.getElementById('checkment5').value = 0;
+          document.getElementById('checkment8').value = 0;
+        }
+        function but_one8() {
+          document.getElementById('action_btnn22').style.display = "none";
+          document.getElementById('action_btnn23').style.display = "none";
+          document.getElementById('action_btnn24').style.display = "none";
+          document.getElementById('action_btnn25').style.display = "none";
+          document.getElementById('action_btnn78').style.display = "none";
+          document.getElementById('action_btnn27').style.display = "none";
+          document.getElementById('action_btnn77').style.display = "none";
+          document.getElementById('action_btnn88').style.display = "block";
+
+          document.getElementById('checkment7').value = 0;
+          document.getElementById('checkment6').value = 0;
+          document.getElementById('checkment1').value = 0;
+          document.getElementById('checkment2').value = 0;
+          document.getElementById('checkment3').value = 0;
+          document.getElementById('checkment4').value = 0;
+          document.getElementById('checkment5').value = 0;
+          document.getElementById('checkment8').value = 1;
+        }
+      </script>
+
+
+
+
+
+
+
+      <div id="editModal" class="modal" style=" padding-right: 80px; padding-left: 10px;">
+        <div class="modal-content">
+          <span class="close" style="color: #ffffff; visibility: hidden;">&times;</span>
+          <h2 style="color: #ffffff; font-weight: lighter;">تعديل البيانات</h2>
+          <form id="editForm" action="/main_ops" class="action_btnn1" method="POST">
+            <input type="text" id="_id_up" name="_id_up" style="display: none;" />
+            <div class="form-container">
+              <!-- <div class="form-header">
+          <h1>تشغيلة اليوم : <span id="currentDate"></span></h1>
+            
+        </div> -->
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="mainBank00">البنك الرئيسي</label>
+                  <input type="text" list="mainBank_edit" id="mainBank_edit00" name="mainBank_edit00" />
+                  <datalist id="mainBank_edit" name="mainBank_edit">
+                   
+                        <option value="">
+                        
+                        </option>
+
+                  </datalist>
+                </div>
+                <div class="form-group">
+                  <label for="fromBranch">من فرع</label>
+                  <input type="text" list="fromBranch" id="fromBranch_edit" name="fromBranch_edit"
+                    placeholder="اختر الفرع" required>
+                  <datalist id="fromBranch" name="fromBranch">
+                    <option value="غير شامل">غير شامل</option>
+                    <option value="شامل">شامل</option>
+                  </datalist>
+                </div>
+                <div class="form-group">
+                  <label for="toBranch">إلي فرع</label>
+                  <input type="text" list="toBranch" id="toBranch_edit" name="toBranch_edit" placeholder="اختر الفرع"
+                    required>
+                  <datalist id="toBranch" name="toBranch" placeholder="اختر الفرع" required>
+                    <option value="غير شامل">غير شامل</option>
+                    <option value="شامل">شامل</option>
+                  </datalist>
+                </div>
+                <div class="form-group">
+                  <label for="currency">العملة</label>
+                  <select id="currency_edit" name="currency_edit" style="width: 100px;">
+                  
+                      <option value="مصري" selected>مصري</option>
+                     
+                        <option value="">
+                          
+                        </option>
+                      
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="shipmentValue_edit">قيمة الشحنة</label>
+                  <input type='text' id="contractValue_edit" name="contractValue_edit"
+                    style="text-align: center; font-size: 25px; width: 190px;" />
+
+                </div>
+                <div class="form-group">
+                  <label for="teamLeader">اسم قائد الطاقم</label>
+                  <input type="text" list="teamLeader_edit" id="teamLeader_edit00" name="teamLeader_edit" />
+                  <datalist id="teamLeader_edit" name="teamLeader_edit">
+                   
+                      <option value="" selected>أختر قائد الطاقم</option>
+                     
+                        <option value="">
+                        
+                        </option>
+                     
+                  </datalist>
+                </div>
+                <div class="form-group">
+                  <label for="shipmentDate">تاريخ الشحنة</label>
+                  <input type="date" id="shipmentDate_edit" name="shipmentDate_edit" style="width: 170px;">
+                </div>
+                <div class="form-group">
+                  <label for="shipmentType_edit00">نوع الشحنة</label>
+                  <select id="shipmentType_edit" name="shipmentType_edit" style="width: 150px;">
+                        <option value="">
+                        </option>
+                  </select>
+                </div>
+
+
+                <div class="form-group" id="mosana_edit00" visibility="hidden">
+                  <label for="">تاريخ تسليم المحصنة</label>
+                  <input type="date" id="mohDate_edit" name="mohDate_edit" style="width: 170px;">
+                </div>
+
+                <div class="submit-button">
+                  <button type="submit">حفظ </button>
+                </div>
+              </div>
+
+            </div>
+
+         
+          </form>
+        </div>
+      </div>
+
+
+
+
+    </div>
+
+
+
+  </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+    let navigation = document.querySelector('.navigation');
+    let toggle = document.querySelector('.toggle');
+    let mains = document.querySelector('.main');
+    toggle.onclick = function () {
+      navigation.classList.toggle('active');
+      mains.classList.toggle('active');
+    }  
+  </script>
+
+
+
+  <script>
+    let list = document.querySelectorAll('.list');
+    for (let i = 0; i < list.length; i++) {
+      list[i].onclick = function () {
+        let j = 0;
+        while (j < list.length) {
+          list[j++].className = 'list';
+        }
+        list[i].className = 'list active';
+      }
+    }
+  </script>
+
+  <script>
+
+    var elem = document.documentElement;
+    function openFullscreen() {
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.webkitRequestFullscreen) { /* Safari */
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) { /* IE11 */
+        elem.msRequestFullscreen();
+      }
+    }
+
+    function closeFullscreen() {
+      if (document.exitFullscreen) {
+
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) { /* Safari */
+        document.webkitExitFullscreen();
+      } else if (document.msExitFullscreen) { /* IE11 */
+        document.msExitFullscreen();
+      }
+    }
+  </script>
+
+  <script>
+
+    let fullscreen = document.querySelectorAll('.fullscreen');
+    for (let i = 0; i < fullscreen.length; i++) {
+      fullscreen[i].onclick = function () {
+        let j = 0;
+        while (j < fullscreen.length) {
+          fullscreen[j++].className = 'fullscreen';
+        }
+        fullscreen[i].className = 'fullscreen active';
+      }
+    }
+  </script>
+
+  <script>
+
+    function search_click() {
+      var num = 'hello';
+      document.getElementById("demo").innerHTML = num;
+    }
+
+  </script>
+
+  <script>
+    function getVal() {
+      let val1 = document.getElementById('projectId').value;
+      let val2 = document.getElementById('contractId').value;
+      let val3 = document.getElementById('contractorId').value;
+
+      console.log(val1 + val2 + val3);
+    }
+  </script>
+
+
+
+
+
+
+  <script>
+
+    // var x = 50;
+    var x = document.getElementById("logout_val").value;
+    console.log(x);
+
+  </script>
+
+
+
+</body>
+
+</html>

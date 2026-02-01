@@ -1,0 +1,159 @@
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
+  <title>EGYCASH</title>
+  <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {background-image: image-set("\indexback.jpg");
+          background-size: 100%;
+          background-position-y: -170px;
+          text-align: center;
+          font-family: 'Open Sans', sans-serif;}
+ @media (max-width:1800px) {
+  .glass-panel{
+    top: 20%;
+    left: 20%;
+    position: fixed; 
+  }
+ 
+ .icon{
+  width: 100%;
+  height: 80%;
+ }
+  .icon-inner {
+    width: 100%;
+    height: 80%;
+  }
+  .title{
+    font-size: smaller;
+    /* width: 800%;
+    height: 100%; */
+  }
+}
+ @media (max-width:900px) {
+  .glass-panel{
+    top: 20%;
+    left: 1.5%;
+    position: fixed; 
+  }
+ .glass-button{
+  width: 100px;
+  height: 100px;
+  /* position: fixed; */
+
+ }
+  .icon-inner {
+    width: 50%;
+    height: 50%;
+  }
+  .title{
+    width: 50%;
+    height: 50%;
+  }
+}
+
+ @media  (max-width:800px) {
+ 
+ .glass-button{
+  width: 100px;
+  height: 100px;
+ }
+  .right {
+    width: 100%;
+  }
+}
+@media only screen and (max-width:500px) {
+  /* For mobile phones: */
+  .menu, .main, .right {
+    width: 100%;
+  }
+}
+ 
+    
+  </style>
+</head>
+<body>
+  
+
+  <div class="logocontainer">
+    <img style="height: 80px;margin-top: 15%;" src="\logo2.png" >
+    <div class="" style=" background-color:#003847; color: white; position: absolute; top: 140px; left: 14px; height: 8px; width: 243px; text-align: left; margin-top: 0px;">
+      <h1 class="h1" style="font-size: 25px; font-weight: 500; padding-top: 13px;"><%= user_data.user %></h1>
+    </div>
+  </div>
+
+  <!-- <div class="logoArcontainer">
+    <img style="height: 220px;" src="\logoAr.png">
+    <div class="" style=" background-color:#003847; color: white; position: absolute; top: 140px; left: 14px; height: 8px; width: 243px; text-align: left; margin-top: 0px; display: block; overflow: hidden; z-index: -1;">
+    </div>
+  </div> -->
+
+  <div class="lines">    
+    <div class="glass-panel">
+      <div class="glass-toolbar">
+
+        <a href="/add_emp" style="text-decoration:none">
+        <span class="glass-button">
+          <ion-icon name="person-add-outline"></ion-icon>
+          <br>
+        <span class="title">إضافة عامل</span>
+        </span>
+      </a>
+
+        <a href="/employees" style="text-decoration:none">
+        <span class="glass-button">
+          <ion-icon name="people-outline"></ion-icon>
+          <br>
+        <span class="title">العاملين</span>
+        </span>
+      </a>
+
+        <a href="/remove_emp" style="text-decoration:none">
+        <span class="glass-button">
+          <ion-icon name="person-remove-outline"></ion-icon>
+          <br>
+        <span class="title">استبعاد عامل</span>
+        </span>
+      </a>
+
+        <br>
+
+        <!-- <a href="/" style="text-decoration:none">
+        <span class="glass-button">
+          <ion-icon class="icon-inner" name="podium-outline"></ion-icon>
+          <br>
+        <span class="title">التقارير</span>
+        </span>
+      </a> -->
+
+        <a href="/hr_data_edit" style="text-decoration:none">
+        <span class="glass-button">
+          <span class="icon"><ion-icon class="icon-inner" name="server-outline"></ion-icon>
+          <br>
+        <span class="title">البيانات</span>
+        </span>
+      </a>
+
+      <form action="/home" class="action_btnn1" method="post" id="logout_form">
+        <a href="javascript:{}" style="text-decoration:none" onclick="document.getElementById('logout_form').submit();">
+        <span class="glass-button">
+          <ion-icon class="icon-inner" src="/icons/log-out-outline.svg"></ion-icon>
+          <br>
+        <span class="title">خروج</span>
+        </span>
+      </a>
+    </form>
+        
+
+      </div>
+    </div>
+  </div>
+
+  
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+</html>

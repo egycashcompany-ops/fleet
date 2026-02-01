@@ -1,0 +1,3319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> مخالفات </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css"> -->
+
+    <!-- Flatpickr -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/themes/dark.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+    <!-- Custom CSS  -->
+    <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+
+    <style>
+        :root {
+            max-height: 100vh !important;
+            max-width: calc(100vw - 5%) !important;
+        }
+
+        .header {
+            font-family: "mainfonts" !important;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+        }
+
+        .year-picker-container {
+            width: 250px;
+            text-align: center;
+        }
+
+        .year-input {
+            width: 100%;
+            padding: 10px;
+            font-size: 18px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .year-grid {
+            display: none;
+            position: absolute;
+            /* مهم */
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            z-index: 9999;
+            /* أعلى من أي حاجة في الصفحة */
+        }
+
+        .year-grid div {
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .year-grid div:hover {
+            background: #007bff;
+            color: #fff;
+        }
+
+        /* ✅ توزيع عناصر النموذج */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 170px 130px 200px 150px 150px 130px 250px 150px;
+            gap: 12px;
+            /* margin-bottom: 15px; */
+            align-items: center;
+        }
+
+        .form-grid1 {
+            display: grid;
+            grid-template-columns: 130px 190px 150px 150px !important;
+            gap: 8px;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+
+        .form-grid3 {
+            display: grid;
+            grid-template-columns: 120px 110px 160px 120px 10px 100px 100px;
+            gap: 8px;
+            /* margin-bottom: 15px; */
+            align-items: center;
+        }
+
+        .form-grid3 label {
+            margin-right: 10px;
+        }
+
+        .form-grid2 {
+            display: grid;
+            grid-template-columns: 130px 120px 120px 120px 120px 100px;
+            gap: 12px;
+            /* margin-bottom: 15px; */
+            align-items: center;
+        }
+
+        #sideLayer {
+            position: fixed;
+            top: 0;
+            right: -50%;
+            width: 50%;
+            height: 100vh;
+            background: #ffffff;
+            transition: 0.4s ease;
+            box-shadow: -3px 0 10px rgba(0, 0, 0, 0.3);
+            z-index: 9999;
+            padding: 15px;
+
+            /* أهم حاجة */
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+
+        #sideLayer.show {
+            right: 0;
+            /* يظهر */
+        }
+
+        .violation-item {
+            background: #020030;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+        }
+
+        .violation-item label {
+            color: #ddd;
+        }
+
+        .violation-input-row {
+            margin-top: 8px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .multi-select-container {
+            position: relative;
+        }
+
+        .multi-select-input {
+            width: 100%;
+            padding: 7px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .multi-select-dropdown {
+            display: none;
+            position: absolute;
+            width: 70%;
+            max-height: 580px;
+            overflow-y: auto;
+            background: white;
+            border: 1px solid #ccc;
+            padding: 8px;
+            z-index: 9999;
+        }
+
+        .multi-select-dropdown label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            /* padding: 5px; */
+            cursor: pointer;
+            /* margin: 0; */
+            /* height: 25px; */
+        }
+
+        /* نفس ستايل .filters input */
+        .violation-input-style {
+            padding: 10px;
+            font-size: 20px;
+            height: 60px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-family: mainfonts;
+            width: 200px;
+            margin-right: 10px;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 10px;
+            font-size: 20px;
+            height: 60px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-family: mainfonts;
+            width: 15px;
+        }
+
+        /* تحسين عرض التاريخ */
+        .violation-input-style[type="date"] {
+            width: 180px;
+        }
+
+        /* شكل اسم المخالفة */
+        .violation-label {
+            margin-bottom: 5px;
+            color: #333;
+            font-size: 22px;
+            display: block;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .form-grid-model-1 {
+            display: grid;
+            grid-template-columns: 150px 130px 200px 130px 130px 130px 130px !important;
+            gap: 8px;
+            /* margin-bottom: 15px; */
+            align-items: center;
+        }
+
+        .modal[aria-hidden="false"] {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #222;
+            color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+            padding: 18px;
+        }
+
+        /* table */
+        .table-container {
+            max-height: 585px;
+            /* ارتفاع تقريبي لظهور 10 صفوف تقريباً */
+            overflow-y: auto;
+            /* Scroll داخل الـ tbody */
+            position: relative;
+        }
+
+        .table-container thead,
+        .table-container tfoot {
+            position: sticky;
+            background: #fff;
+            /* لضمان وضوح الـ header/footer */
+            z-index: 2;
+        }
+
+        .table-container thead {
+            top: 2px;
+
+            /* يثبت الهيدر */
+        }
+
+        .table-container tfoot {
+            bottom: 0;
+            /* يثبت الفوتر */
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal[aria-hidden="false"] {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fff;
+            color: #000;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #0003;
+            padding: 20px;
+        }
+
+        .form-grid-model-1 {
+            display: grid;
+            grid-template-columns: 150px 130px 200px 130px 130px 130px 130px 130px !important;
+            gap: 8px;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <datalist id="driverName">
+        <% driver_name.forEach(driver=> { %>
+            <option value="<%= driver.name %>"></option>
+            <% }) %>
+    </datalist>
+    <div class="navigation">
+        <div class="toggle"></div>
+        <ul style="padding-left: 0; margin-top: 55px;">
+
+            <li class="list">
+                <a href="/fleet">
+                    <span class="icon"><ion-icon src="/icons/car-outline.svg"></ion-icon></span>
+                    <span class="title">السيارات</span>
+                </a>
+            </li>
+
+            <li class="list">
+                <a href="/one_car">
+                    <span class="icon"><ion-icon src="/icons/document-text-outline.svg"></ion-icon></span>
+                    <span class="title">بيانات سيارة</span>
+                </a>
+            </li>
+
+            <li class="list">
+                <a href="/drivers">
+                    <span class="icon"><ion-icon src="/icons/man-outline.svg"></ion-icon></span>
+                    <span class="title">السائقين</span>
+                </a>
+            </li>
+
+            <li class="list">
+                <a href="/fleet_attendance">
+                    <span class="icon"><ion-icon src="/icons/finger-print-outline.svg"></ion-icon></span>
+                    <span class="title">تمام الإدارة</span>
+                </a>
+            </li>
+
+            <li class="list">
+                <a href="/cars_log">
+                    <span class="icon"><ion-icon src="/icons/trail-sign-outline.svg"></ion-icon></span>
+                    <span class="title">كشف حركة</span>
+                </a>
+            </li>
+
+            <li class="list">
+                <a href="/cars_maintenance">
+                    <span class="icon"><ion-icon src="/icons/build-outline.svg"></ion-icon></span>
+                    <span class="title">الصيانات</span>
+                </a>
+            </li>
+
+            <li class="list">
+                <a href="">
+                    <span class="icon"><ion-icon src="/icons/speedometer-outline.svg"></ion-icon></span>
+                    <span class="title">التفويل</span>
+                </a>
+            </li>
+
+            <li class="list">
+                <a href="/fleet_accident">
+                    <span class="icon"><ion-icon name="train"></ion-icon></span>
+                    <span class="title">الحوادث</span>
+                </a>
+            </li>
+
+            <li class="list active">
+                <a href="/car_violations">
+                    <span class="icon"> <ion-icon name="close"></ion-icon></span>
+                    <span class="title">المخالفات</span>
+                </a>
+            </li>
+
+            <li class="list">
+                <a href="/taeen_drivers">
+                    <span class="icon"><ion-icon src="/icons/checkbox-outline.svg"></ion-icon></span>
+                    <span class="title">التعيين</span>
+                </a>
+            </li>
+
+            <!-- <li class="list">
+      <a href="/tash_cars">
+        <span class="icon"><ion-icon src="/icons/sync-outline.svg"></ion-icon></span>
+        <span class="title">التشغيل</span>
+      </a>
+    </li> -->
+
+            <li class="list">
+                <a href="/fleet_data_edit">
+                    <span class="icon"><ion-icon src="/icons/server.svg"></ion-icon></span>
+                    <span class="title">البيانات</span>
+                </a>
+            </li>
+
+            <li class="list">
+                <a href="/fleet_dashboard">
+                    <span class="icon"><ion-icon src="/icons/grid.svg"></ion-icon></span>
+                    <span class="title">Dashboard</span>
+                </a>
+            </li>
+
+            <li class="list">
+                <a href="/cars_alarm">
+                    <span class="icon"><ion-icon name="settings-outline"></ion-icon></span>
+                    <span class="title">إنذارات</span>
+                </a>
+            </li>
+
+            <li class="list">
+                <form action="/login" class="action_btnn1" method="get">
+                    <a href="/login">
+
+                        <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+                        <span class="title">خروج</span>
+                        <input class="textx160" type="number" value="1" id="logout_val" name="logout_val" />
+
+                    </a>
+                </form>
+            </li>
+        </ul>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <h1 style="font-size: 26px; padding-top: 6px;"> بيان المخالفات
+                <span id="currentDate1" style="color: yellow; ">
+                    <%#start_date%>
+                </span>
+            </h1>
+            <div class=""></div>
+            <div class="headerTitle">
+                <h1 class="h1" style="left: 150px;">
+                    <%# user_data.user %>
+                </h1>
+            </div>
+            <span class="title" style="left: 150px;">
+                <ion-icon name="person-circle"></ion-icon>
+                <a href="/home" style="text-decoration:none">
+                    <ion-icon name="home"></ion-icon>
+                </a>
+            </span>
+            <img style="position: absolute; height: 30px; top: 20px; left: 20px;" src="\logo2.png"
+                style="text-decoration:none">
+        </div>
+        <!-- ############################## violations with Tommy ######################################### -->
+        <div class="d-flex justify-content-around text-end">
+            <!-- ############################## violations cars with Tommy ######################################### -->
+
+            <div style="width: 49%;">
+                <h3 class=" text-center">مخالفات تتحملهـا الشركــــة</h3>
+                <hr>
+                <div class="form-contain" style="width:90% ;margin:auto"">
+                    <form id=" violationCarForm">
+                    <div class="form-grid3">
+                        <div class="form-group">
+                            <label for="yearSelect" class="me-2">السنة</label>
+                            <select id="yearSelect" name="yearSelect"
+                                style="text-align: center; font-size: 20px; width: 120px;" required>
+                                <option value="">اختر السنة</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="car_code_up1">كود السيارة</label>
+                            <input type="text" list="cars_code00" id="car_code_up1" name="car_code_up1"
+                                style="width: 130px; text-align: center;" placeholder="الكود" required
+                                autocomplete="off">
+
+                            <datalist id="cars_code00">
+                                <% cars.forEach(car=> { %>
+                                    <option value="<%= car.car_code %>">
+                                        <%= car.car_code %>
+                                    </option>
+                                    <% }) %>
+                            </datalist>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="violationInput" class="me-4">اختر نوع المخالفة</label>
+                            <input type="text" id="violationInput" list="violationsList" placeholder="نوع المخالفة"
+                                autocomplete="off"
+                                style="text-align: center; font-size: 20px; width: 150px; margin-right: 15px;" />
+
+                            <datalist id="violationsList">
+                                <option value="الانتظار في الممنوع"></option>
+                                <option value="تعمد تعطيل المرور"></option>
+                                <option value="عدم اتباع تعليمات المرور"></option>
+                                <option value="رسوم قضائية"></option>
+                                <option value="رسوم خدمة"></option>
+                            </datalist>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="valueInput" class="me-2">القيمة</label>
+                            <input type="number" step="0.01" inputmode="decimal" id="valueInput" name="valueInput"
+                                placeholder="القيمة" style="text-align: center; font-size: 20px; width: 120px;"
+                                autocomplete="off" />
+                        </div>
+
+                        <div class="form-group mt-4">X</div>
+
+                        <div class="form-group">
+                            <label for="repeatInput" class="me-2">التكرار</label>
+                            <input type="number" id="repeatInput" name="repeatInput" placeholder="التكرار"
+                                style="text-align: center; font-size: 20px; width: 100px;" autocomplete="off" />
+                        </div>
+
+                        <div class="submit-button">
+                            <button type="submit" id="sub_one">حفظ</button>
+                        </div>
+                    </div>
+                    </form>
+                </div>
+                <div class="export-btns" style="position: absolute; cursor: pointer; top: 241px; right: 47.5%;">
+                    <ion-icon name="print-outline" style="height: 47px; width: 38px;" id="print_one1"></ion-icon>
+                </div>
+
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        const printBtn = document.getElementById("print_one1");
+                        if (!printBtn) return;
+
+                        printBtn.addEventListener("click", function () {
+                            const table = document.getElementById("summaryTable");
+                            if (!table) { alert("Table not found!"); return; }
+
+                            // Only select visible rows (after filters applied)
+                            const rows = Array.from(table.querySelectorAll("tbody tr"))
+                                .filter(row => row.style.display !== "none"); // <-- filter out hidden rows
+                            const flattenedRows = [];
+
+                            for (let i = 0; i < rows.length; i += 4) {
+                                const row1 = rows[i];     // Company
+                                const row2 = rows[i + 1]; // Drivers
+                                const row4 = rows[i + 3]; // Car total
+
+                                if (!row1 || !row2 || !row4) continue;
+
+                                const index = row1.children[0]?.textContent.trim() || "";
+                                const year = row1.children[1]?.textContent.trim() || "";
+                                const carCode = row1.children[2]?.textContent.trim() || "";
+
+                                const companyCount = row1.children[4]?.textContent.trim() || "";
+                                const companyAmount = row1.children[5]?.textContent.trim() || "";
+                                const driverCount = row2.children[1]?.textContent.trim() || "";
+                                const driverAmount = row2.children[2]?.textContent.trim() || "";
+                                const carCount = row4.children[1]?.textContent.trim() || "";
+                                const carAmount = row4.children[2]?.textContent.trim() || "";
+
+                                flattenedRows.push({
+                                    index, year, carCode,
+                                    companyCount, companyAmount,
+                                    driverCount, driverAmount,
+                                    carCount, carAmount
+                                });
+                            }
+
+                            const tbodyHTML = flattenedRows.map(r => `
+            <tr>
+                <td>${r.index}</td>
+                <td>${r.year}</td>
+                <td>${r.carCode}</td>
+                <td>${r.companyCount}</td>
+                <td>${r.companyAmount}</td>
+                <td>${r.driverCount}</td>
+                <td>${r.driverAmount}</td>
+                <td>${r.carCount}</td>
+                <td>${r.carAmount}</td>
+            </tr>
+        `).join("");
+
+                            const totalCompany = document.getElementById("totalCompanyAmount")?.textContent.trim() || "";
+                            const totalDrivers = document.getElementById("totalDriversAmount")?.textContent.trim() || "";
+                            const totalAll = document.getElementById("totalAllAmount")?.textContent.trim() || "";
+
+                            const newWindow = window.open("", "_blank", "width=1000,height=1200");
+                            if (!newWindow) { alert("Popup blocked! Please allow popups for this site."); return; }
+
+                            newWindow.document.write(`<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>مخالفات تتحملهـا الشركــــة - إيجي كاش</title>
+<style>
+body { font-family: 'Cairo', sans-serif; direction: rtl; font-size: 14px; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { border: 1px solid #000; padding: 6px; text-align: center; }
+th { background-color: #f0f0f0; }
+.totals-table { width: 60%; margin: 30px auto 0; border-collapse: collapse; }
+.totals-table td { border: none; padding: 8px 12px; text-align: center; font-weight: bold; }
+.footer-table { width: 100%; margin-top: 50px; border-collapse: collapse; }
+.footer-table td { border: none; padding: 6px; text-align: center; font-weight: bold; }
+</style>
+</head>
+<body>
+<div style="display: flex; justify-content: space-between; align-items: center; direction: rtl;">
+  <div style="text-align:right;">
+    <p><strong>إيچى كاش للحلول النقدية</strong></p>
+    <p><strong>         إدارة الـحــركـــة</strong></p>
+  </div>
+  <div style="text-align:center;">
+    <h2> مخالفات تتحملهـا الشركــــة</h2>
+  </div>
+  <div style="text-align:left;">
+    <img src="EgyCash Logo.png" style="width:180px;" />
+  </div>
+</div>
+<hr>
+<table>
+<thead>
+<tr>
+<th>م</th>
+<th>السنة</th>
+<th>كود السيارة</th>
+<th>إجمالى الشركة (عدد المخالفات)</th>
+<th>إجمالى الشركة (القيمة)</th>
+<th>إجمالى السائقين (عدد المخالفات)</th>
+<th>إجمالى السائقين (القيمة)</th>
+<th>إجمالى السيارة (عدد المخالفات)</th>
+<th>إجمالى السيارة (القيمة)</th>
+</tr>
+</thead>
+<tbody>
+${tbodyHTML}
+</tbody>
+</table>
+
+<table class="totals-table">
+<tr>
+<td>إجمالى الشركة</td>
+<td>إجمالى السائقين</td>
+<td>إجمالى المخالفات</td>
+</tr>
+<tr>
+<td>${totalCompany}</td>
+<td>${totalDrivers}</td>
+<td>${totalAll}</td>
+</tr>
+</table>
+
+<table class="footer-table"  style="width:100%; border:none; margin-top:50px; ">
+
+
+        <tr style="
+display: flex !important ;justify-content: space-around !important;text-align: right  !important;   ">
+            <td style="border:none; text-align: right; vertical-align:top;">
+                القائم بالأعمال<br>
+                م / محمد حسين محمد<br>
+                التوقيع /
+            </td>
+            <td style="border:none; text-align:right; vertical-align:top;">
+                مدير إدارة الحركة<br>
+                عميد / إيهاب عبد السلام سليمان<br>
+                التوقيع /
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="border:none; text-align:center; padding-top:30px;">
+                يرجى المراجعة والتصديق على اجمالى المصروفات<br>
+                لواء أ ح / جمال أحمد أبواسماعيل - المدير العام التنفيذى - شركة ايجى كاش للحلول النقدية<br>
+                التوقيع    /
+            </td>
+        </tr>
+    
+
+</table>
+</body>
+</html>`);
+
+                            newWindow.document.close();
+                            setTimeout(() => { newWindow.focus(); newWindow.print(); }, 300);
+                        });
+                    });
+                </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <div class="export-btns" title="Export To Excel">
+                    <svg onclick="exportDriversTable()"
+                        style="position: absolute; cursor: pointer; top: 284px; right: 47%;"
+                        xmlns="http://www.w3.org/2000/svg" height="40" width="60"
+                        viewBox="-343.4625 -532.5 2976.675 3195">
+                        <path
+                            d="M1437.75 1011.75L532.5 852v1180.393c0 53.907 43.7 97.607 97.607 97.607h1562.036c53.907 0 97.607-43.7 97.607-97.607V1597.5z"
+                            fill="#185C37" />
+                        <path
+                            d="M1437.75 0H630.107C576.2 0 532.5 43.7 532.5 97.607V532.5l905.25 532.5L1917 1224.75 2289.75 1065V532.5z"
+                            fill="#21A366" />
+                        <path d="M532.5 532.5h905.25V1065H532.5z" fill="#107C41" />
+                        <path
+                            d="M1180.393 426H532.5v1331.25h647.893c53.834-.175 97.432-43.773 97.607-97.607V523.607c-.175-53.834-43.773-97.432-97.607-97.607z"
+                            opacity=".1" />
+                        <path
+                            d="M1127.143 479.25H532.5V1810.5h594.643c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z"
+                            opacity=".2" />
+                        <path
+                            d="M1127.143 479.25H532.5V1704h594.643c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z"
+                            opacity=".2" />
+                        <path
+                            d="M1073.893 479.25H532.5V1704h541.393c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z"
+                            opacity=".2" />
+                        <linearGradient gradientTransform="matrix(1 0 0 -1 0 2132)" y2="404.982" x2="967.987"
+                            y1="1729.018" x1="203.513" gradientUnits="userSpaceOnUse" id="a">
+                            <stop offset="0" stop-color="#18884f" />
+                            <stop offset=".5" stop-color="#117e43" />
+                            <stop offset="1" stop-color="#0b6631" />
+                        </linearGradient>
+                        <path
+                            d="M97.607 479.25h976.285c53.907 0 97.607 43.7 97.607 97.607v976.285c0 53.907-43.7 97.607-97.607 97.607H97.607C43.7 1650.75 0 1607.05 0 1553.143V576.857c0-53.907 43.7-97.607 97.607-97.607z"
+                            fill="url(#a)" />
+                        <path
+                            d="M302.3 1382.264l205.332-318.169L319.5 747.683h151.336l102.666 202.35c9.479 19.223 15.975 33.494 19.49 42.919h1.331a798.667 798.667 0 0121.3-44.677L725.371 747.79H864.3l-192.925 314.548L869.2 1382.263H721.378L602.79 1160.158a186.298 186.298 0 01-14.164-29.66h-1.757a140.458 140.458 0 01-13.739 28.755l-122.102 223.011z"
+                            fill="#FFF" />
+                        <path d="M2192.143 0H1437.75v532.5h852V97.607C2289.75 43.7 2246.05 0 2192.143 0z"
+                            fill="#33C481" />
+                        <path d="M1437.75 1065h852v532.5h-852z" fill="#107C41" />
+                    </svg>
+                </div>
+
+
+                <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+                <script>
+                    function exportDriversTable() {
+                        const table = document.getElementById("summaryTable");
+                        if (!table) { alert("الجدول غير موجود"); return; }
+
+                        const rows = [...table.querySelectorAll("tbody tr")].filter(r => r.style.display !== "none");
+                        if (!rows.length) { alert("لا توجد بيانات للتصدير"); return; }
+
+                        /* ================== HEADER ================== */
+                        const data = [[
+                            "م",
+                            "السنة",
+                            "كود السيارة",
+                            "إجمالى الشركة (عدد المخالفات)",
+                            "إجمالى الشركة (القيمة)",
+                            "إجمالى السائقين (عدد المخالفات)",
+                            "إجمالى السائقين (القيمة)",
+                            "إجمالى السيارة (عدد المخالفات)",
+                            "إجمالى السيارة (القيمة)"
+                        ]];
+
+                        let counter = 1;
+
+                        /* ================== BODY ================== */
+                        for (let i = 0; i < rows.length; i += 4) {
+                            const companyRow = rows[i];
+                            const driversRow = rows[i + 1];
+                            const totalRow = rows[i + 3];
+
+                            if (!companyRow || !driversRow || !totalRow) continue;
+
+                            const year = companyRow.children[1].innerText.trim();
+                            const carCode = companyRow.children[2].innerText.trim();
+
+                            const companyCount = companyRow.children[4].innerText.trim();
+                            const companyValue = companyRow.children[5].innerText.trim();
+
+                            const driversCount = driversRow.children[1].innerText.trim();
+                            const driversValue = driversRow.children[2].innerText.trim();
+
+                            const totalCount = totalRow.children[1].innerText.trim();
+                            const totalValue = totalRow.children[2].innerText.trim();
+
+                            data.push([
+                                counter++,
+                                year,
+                                carCode,
+                                companyCount,
+                                companyValue,
+                                driversCount,
+                                driversValue,
+                                totalCount,
+                                totalValue
+                            ]);
+                        }
+
+                        /* ================== FOOTER TOTALS ================== */
+                        const tfoot = table.querySelector("tfoot");
+                        if (tfoot) {
+                            const footerRows = tfoot.querySelectorAll("tr");
+                            const totalCompany = footerRows[0].querySelector("td:last-child").innerText.trim();
+                            const totalDrivers = footerRows[1].querySelector("td:last-child").innerText.trim();
+                            const totalAll = footerRows[2].querySelector("td:last-child").innerText.trim();
+
+                            // Totals in a single row, side by side
+                            data.push([
+                                "", "", "الإجمالى",
+                                "", totalCompany,
+                                "", totalDrivers,
+                                "", totalAll
+                            ]);
+                        }
+
+                        /* ================== SIGNATURE BLOCK ================== */
+                        data.push([]); // فاصل
+                        const signStartRow = data.length;
+
+                        // Row 1: Titles
+                        data.push([
+                            "القائم بالأعمال", "", "",
+                            "مدير إدارة الحركة", "", "",
+                            "يرجى المراجعة والتصديق على اجمالى المصروفات", "", ""
+                        ]);
+
+                        // Row 2: Names
+                        data.push([
+                            "م / محمد حسين محمد", "", "",
+                            "عميد / إيهاب عبد السلام سليمان", "", "",
+                            "لواء أ ح / جمال أحمد أبواسماعيل - المدير العام التنفيذى - شركة ايجى كاش للحلول النقدية", "", ""
+                        ]);
+
+                        // Row 3: Signature lines
+                        data.push([
+                            "التوقيع /", "", "",
+                            "التوقيع /", "", "",
+                            "التوقيع     (                                                              )", "", ""
+                        ]);
+
+                        /* ================== CREATE SHEET ================== */
+                        const ws = XLSX.utils.aoa_to_sheet(data);
+                        ws["!sheetViews"] = [{ rightToLeft: true }];
+
+                        ws["!cols"] = [
+                            { wch: 5 },   // م
+                            { wch: 10 },  // السنة
+                            { wch: 15 },  // كود السيارة
+                            { wch: 22 },
+                            { wch: 18 },
+                            { wch: 22 },
+                            { wch: 18 },
+                            { wch: 22 },
+                            { wch: 18 }
+                        ];
+
+                        /* ================== MERGES FOR SIGNATURES ================== */
+                        ws["!merges"] = ws["!merges"] || [];
+
+                        // Titles merge
+                        ws["!merges"].push(
+                            { s: { r: signStartRow, c: 0 }, e: { r: signStartRow, c: 2 } }, // Right
+                            { s: { r: signStartRow, c: 3 }, e: { r: signStartRow, c: 5 } }, // Center
+                            { s: { r: signStartRow, c: 6 }, e: { r: signStartRow, c: 8 } }  // Left
+                        );
+
+                        // Names merge
+                        ws["!merges"].push(
+                            { s: { r: signStartRow + 1, c: 0 }, e: { r: signStartRow + 1, c: 2 } }, // Right
+                            { s: { r: signStartRow + 1, c: 3 }, e: { r: signStartRow + 1, c: 5 } }, // Center
+                            { s: { r: signStartRow + 1, c: 6 }, e: { r: signStartRow + 1, c: 8 } }  // Left
+                        );
+
+                        // Signature lines merge
+                        ws["!merges"].push(
+                            { s: { r: signStartRow + 2, c: 0 }, e: { r: signStartRow + 2, c: 2 } }, // Right
+                            { s: { r: signStartRow + 2, c: 3 }, e: { r: signStartRow + 2, c: 5 } }, // Center
+                            { s: { r: signStartRow + 2, c: 6 }, e: { r: signStartRow + 2, c: 8 } }  // Left
+                        );
+
+                        /* ================== ALIGNMENT ================== */
+                        for (let r = signStartRow; r <= signStartRow + 2; r++) {
+                            for (let c = 0; c < 9; c++) {
+                                const cell = ws[XLSX.utils.encode_cell({ r, c })];
+                                if (!cell) continue;
+                                cell.s = cell.s || {};
+                                cell.s.alignment = { horizontal: "center", vertical: "center", readingOrder: 2 };
+                            }
+                        }
+
+                        /* ================== EXPORT ================== */
+                        const wb = XLSX.utils.book_new();
+                        wb.Workbook = { Views: [{ RTL: true }] };
+                        XLSX.utils.book_append_sheet(wb, ws, "ملخص المخالفات");
+
+                        const today = new Date().toISOString().split("T")[0];
+                        XLSX.writeFile(wb, `ملخص_المخالفات_${today}.xlsx`);
+                    }
+
+
+                </script>
+
+
+
+
+
+                <script>
+                    function updateSummaryFooter() {
+
+                        const table = document.getElementById("summaryTable");
+                        const rows = [...table.querySelectorAll("tbody tr")]
+                            .filter(r => r.style.display !== "none");
+
+                        let companyTotal = 0;
+                        let driversTotal = 0;
+                        let allTotal = 0;
+
+                        for (let i = 0; i < rows.length; i += 4) {
+                            const companyRow = rows[i];
+                            const driversRow = rows[i + 1];
+                            const totalRow = rows[i + 3];
+
+                            if (!companyRow || !driversRow || !totalRow) continue;
+
+                            companyTotal += parseFloat(companyRow.children[5].innerText) || 0;
+                            driversTotal += parseFloat(driversRow.children[2].innerText) || 0;
+                            allTotal += parseFloat(totalRow.children[2].innerText) || 0;
+                        }
+
+                        const tfoot = table.querySelector("tfoot");
+                        if (!tfoot) return;
+
+                        tfoot.querySelector("#totalCompanyAmount").innerText = companyTotal.toFixed(2);
+                        // tfoot.querySelector("#totalDriversAmount").innerText = driversTotal.toFixed(2);
+                        tfoot.querySelector("#totalAllAmount").innerText = allTotal.toFixed(2);
+                    }
+                </script>
+
+
+
+
+
+
+
+                <!-- Right 1 Filters -->
+                <div class="filters " style=" margin-top: 10px; margin-right: 43px;">
+                    <div class=" form-grid1 ">
+                        <div class="form-group">
+                            <!-- <label for="yearSelect" class="me-2">السنة</label> -->
+                            <select id="yearSelect2" name="yearSelect"
+                                style="text-align: center; font-size: 20px; width: 130px;" required>
+                                <option value="">اختر السنة</option>
+                            </select>
+                        </div>
+
+                        <!-- حقل كود السيارة -->
+                        <div class="form-group">
+                            <!-- <label class="me-2">كود السيارة</label> -->
+
+                            <div class="multi-select-container">
+
+                                <input type="text" id="car_multi_input_right" placeholder="اختيار كود"
+                                    onclick="toggleCarDropdownRight()" onkeyup="filterCarDropdownRight()"
+                                    autocomplete="off" style="width: 540px;">
+
+
+                                <div id="car_dropdown_right" class="multi-select-dropdown">
+                                    <% cars.forEach(car=> { %>
+                                        <label>
+                                            <input type="checkbox" style="height: 15px;" value="<%= car.car_code %>"
+                                                onchange="updateCarMultiSelectRight()">
+
+                                            <%= car.car_code %>
+                                        </label>
+                                        <% }) %>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <button type="button" class="reset" id="resetSummaryTable" onclick="resetRightFilters()"
+                            style="position: absolute; right :750px; ; top: 251px;">
+                            <ion-icon src="/icons/refresh-outline.svg"></ion-icon>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1 جدول يمين -->
+                <div class="table-container">
+                    <table id="summaryTable" class="table table-striped table-bordered text-center align-middle"
+                        style="width: 100%; font-size: 100%;">
+                        <thead>
+                            <tr>
+                                <th style="width: 5%;">م</th>
+                                <th>السنة</th>
+                                <th>كود السيارة</th>
+                                <th>الإجماليات</th>
+                                <th>عدد إجمالى المخالفات</th>
+                                <th style="width: 15%;">القيمة</th>
+                                <th style="width: 10%;">تعديل </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% let totalAllAmount=0; %>
+                                <% mergedResults.forEach((item, index)=> { %>
+                                    <tr data-year="<%= item.year %>" data-car="<%= item.car_code %>">
+                                        <td rowspan="4">
+                                            <%= index + 1 %>
+                                        </td>
+                                        <td rowspan="4">
+                                            <%= item.year %>
+                                        </td>
+                                        <td rowspan="4">
+                                            <%= item.car_code %>
+                                        </td>
+                                        <td>إجمالى الشركة</td>
+                                        <td>
+                                            <%= item.totalViolationsCar %>
+                                        </td>
+                                        <td>
+                                            <%= item.totalAmountCar %>
+                                        </td>
+                                        <td rowspan="4" style="font-size: larger;">
+                                            <ion-icon src="/icons/create-outline.svg" class="edit-btn"
+                                                data-year="<%= item.year %>" data-carcode="<%= item.car_code %>"
+                                                onclick="openDriverLayer(this)">
+                                            </ion-icon>
+                                            <!-- Overlay -->
+                                            <div id="driverLayerOverlay" onclick="closeDriverLayer()" style="position: fixed;
+                                                top: 0;
+                                                left: 0;
+                                                width: 100%;
+                                                height: 100%;
+                                                background: rgba(0,0,0,0.3);
+                                                display: none;
+                                                z-index: 998;">
+                                            </div>
+                                            <!-- Layer على الشمال جديد -->
+                                            <div id="driverLayer"
+                                                style="position: fixed; left: -925px; top: 0; width: 925px; height: 100%; background: #fff; box-shadow: 2px 0 5px rgba(0,0,0,0.2); transition: left 0.3s; overflow-y: auto; z-index: 999;">
+                                                <div id="driverLayerContent"></div>
+                                            </div>
+
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>إجمالى السائقين</td>
+                                        <td>
+                                            <%= item.totalViolationsDrivers %>
+                                        </td>
+                                        <td>
+                                            <%= item.totalAmountDrivers %>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>إجمالى السيارة قبل التظلم</td>
+                                        <td>
+                                            -
+                                        </td>
+                                        <td>
+                                            <%= item.totalBeforeGrievance %>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>إجمالى السيارة</td>
+                                        <td>
+                                            <%= item.totalAllViolations %>
+                                        </td>
+                                        <td>
+                                            <%= item.totalAllAmount %>
+                                        </td>
+                                    </tr>
+
+                                    <% totalAllAmount +=item.totalAllAmount; %>
+                                        <% }); %>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="5">إجمالى الشركة</td>
+                                <td colspan="2" id="totalCompanyAmount">
+                                    <%= (mergedResults.reduce((sum, item)=> sum + (parseFloat(item.totalAmountCar) ||
+                                        0), 0)).toFixed(2) %>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="5">إجمالى السائقين</td>
+                                <td colspan="2" id="totalDriversAmount">
+                                    <%= violationsByCarAndYearJSON.reduce((sum, i)=> sum + i.totalAmountDrivers,
+                                        0).toFixed(2) %>
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td colspan="5">إجمالى المخالفات</td>
+                                <td colspan="2" id="totalAllAmount">
+                                    <%= (mergedResults.reduce((sum, item)=> sum + (parseFloat(item.totalAllAmount) ||
+                                        0), 0)).toFixed(2) %>
+                                </td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+
+                <div id="carModal" class="modal" aria-hidden="true">
+                    <div class="modal-content  text-center" style="width:65%; padding:20px; position:relative;">
+                        <!-- الهيدر -->
+                        <h3 id="carModalTitle" style="text-align:center; margin-bottom:20px;"></h3>
+
+                        <!-- الفورم -->
+                        <form id="carForm" class="form-grid-model-1" method="POST">
+                            <input type="hidden" id="row_id_modal_car" name="id">
+
+                            <div class="form-group">
+                                <label for="date_modal_car">التاريخ</label>
+                                <input type="date" id="date_modal_car" name="date_modal_car"
+                                    style="width:150px; text-align:center;" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="car_code_modal_car">كود السيارة</label>
+                                <input type="text" list="cars_code00" id="car_code_modal_car" name="car_code_modal_car"
+                                    style="width: 130px; text-align: center;" placeholder="الكود" required
+                                    autocomplete="off">
+
+                                <datalist id="cars_code00">
+                                    <% cars.forEach(car=> { %>
+                                        <option value="<%= car.car_code %>">
+                                            <%= car.car_code %>
+                                        </option>
+                                        <% }) %>
+                                </datalist>
+                            </div>
+                            <div class="form-group">
+                                <label for="violationType_modal_car" class="me-4"> المخالفة</label>
+                                <input type="text" id="violationType_modal_car" list="violationsList"
+                                    name="violationType_modal_car" placeholder="نوع المخالفة" autocomplete="off"
+                                    required style="text-align: center; font-size: 20px; width: 170px; " />
+
+                                <datalist id="violationsList">
+                                    <option value="الانتظار في الممنوع"></option>
+                                    <option value="تعمد تعطيل المرور"></option>
+                                    <option value="عدم اتباع تعليمات المرور"></option>
+                                    <option value="رسوم قضائية"></option>
+                                    <option value="رسوم خدمة"></option>
+                                </datalist>
+                            </div>
+                            <!-- <div class="form-group">
+                                <label for="in_num_modal_car">القيمة</label>
+                                <input type="number" id="in_num_modal_car" name="in_num_modal_car"
+                                    style="width:130px; text-align:center;">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="num_modal_car">التكرار</label>
+                                <input type="number" id="num_modal_car" name="num_modal_car"
+                                    style="width:130px; text-align:center;">
+                            </div>
+                            <div class="form-group">
+                                <label for="num_modal_car">الاجمالى</label>
+                                <input type="number" id="num_modal_car" name="num_modal_car"
+                                    style="width:130px; text-align:center;">
+                            </div> -->
+                            <div class="form-group">
+                                <label>القيمة</label>
+                                <input type="number" step="0.01" inputmode="decimal" id="value_modal_car"
+                                    name="value_modal_car" style="width:130px; text-align:center;">
+                            </div>
+
+                            <div class="form-group">
+                                <label>التكرار</label>
+                                <input type="number" id="num_modal_car" name="num_modal_car"
+                                    style="width:130px; text-align:center;">
+                            </div>
+
+                            <div class="form-group">
+                                <label>الإجمالى</label>
+                                <input type="number" id="amount_modal_car" name="amount_modal_car"
+                                    style="width:130px; text-align:center;" readonly>
+                            </div>
+
+
+                            <!-- أزرار حسب العملية -->
+                            <!-- <div id="carEditButtons" style="text-align:center; margin-top:20px;">
+                                <button type="submit"
+                                    style="padding:10px 20px; background:green; color:#fff; border:none; border-radius:5px; width:130px;">
+                                    حفظ التعديل
+                                </button>
+                            </div>
+
+                            <div id="carDeleteButtons" style="display:none;text-align:center; margin-top:20px;">
+                                <button type="submit"
+                                    style="padding:10px 20px; background:red; color:#fff; border:none; border-radius:5px; width:130px;">
+                                    تأكيد الحذف
+                                </button>
+                            </div> -->
+                            <!-- أزرار حسب العملية -->
+                            <div id="carEditButtons" style="text-align:center; margin-top:20px;">
+                                <button type="button"
+                                    style="padding:10px 20px; background:green; color:#fff; border:none; border-radius:5px; width:130px;">
+                                    حفظ التعديل
+                                </button>
+                            </div>
+
+                            <div id="carDeleteButtons" style="display:none;text-align:center; margin-top:20px;">
+                                <button type="button"
+                                    style="padding:10px 20px; background:red; color:#fff; border:none; border-radius:5px; width:130px;">
+                                    تأكيد الحذف
+                                </button>
+                            </div>
+
+                            <!-- زر إغلاق -->
+                            <div style="text-align:center; margin-top:15px;">
+                                <button type="button" onclick="closeCarModal()"
+                                    style="padding:10px 20px; border:none; border-radius:5px; width:130px; margin-top:5px;">
+                                    إغلاق
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+
+
+            </div>
+            <div class=" bg-black " style="width: 1px; height: 93vh;"> </div>
+            <!-- ############################## violations driver with Tommy ######################################### -->
+            <div class=" text-center " style="width: 49%;">
+                <h3>مخالفات يتحملهـا السائقين</h3>
+                <hr>
+                <div class="form-contain" style="width:90% ; margin:auto">
+                    <div class="form-grid2 text-end me-2">
+                        <div class="form-group">
+                            <label for="car_code_up2">كود السيارة</label>
+                            <input type="text" list="cars_code00" id="car_code_up2" name="car_code_up2"
+                                style="width: 130px; text-align: center;" placeholder="الكود" required
+                                autocomplete="off">
+
+                            <datalist id="cars_code00">
+                                <% cars.forEach(car=> { %>
+                                    <option value="<%= car.car_code %>">
+                                        <%= car.car_code %>
+                                    </option>
+                                    <% }) %>
+                            </datalist>
+                        </div>
+                        <div class="form-group">
+                            <label class="me-2">سـرعة</label>
+                            <input type="number" name="سرعة" class="violation-input"
+                                style="text-align:center;font-size:20px;width:120px;" autocomplete="off" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="me-2">عكس</label>
+                            <input type="number" name="عكس" class="violation-input"
+                                style="text-align:center;font-size:20px;width:120px;" autocomplete="off" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="me-2">تليفون</label>
+                            <input type="number" name="ت" class="violation-input"
+                                style="text-align:center;font-size:20px;width:120px;" autocomplete="off" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="me-2">حزام</label>
+                            <input type="number" name="ح" class="violation-input"
+                                style="text-align:center;font-size:20px;width:120px;" autocomplete="off" />
+                        </div>
+
+
+
+                        <div class="submit-button">
+                            <button type="submit" id="sub_two">حفظ</button>
+                        </div>
+                        <div id="sideLayer">
+                            <h3 style="padding: 15px; text-align:center">المخالفات المدخلة</h3>
+                            <div id="violationsContainer"></div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <div class="export-btns" style="position: absolute; cursor: pointer; top: 241px; right: 97.3%;">
+                    <ion-icon name="print-outline" style="height: 47px; width: 38px;" id="print_one2"></ion-icon>
+                </div>
+
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        const printBtn = document.getElementById("print_one2");
+                        if (!printBtn) return;
+
+                        printBtn.addEventListener("click", function () {
+                            const table = document.getElementById("driversTable");
+                            if (!table) { alert("Table not found!"); return; }
+
+                            // Only select visible rows
+                            const rows = Array.from(table.querySelectorAll("tbody tr"))
+                                .filter(row => row.style.display !== "none");
+
+                            const tbodyHTML = rows.map(r => `<tr>
+            <td>${r.children[0]?.textContent.trim() || ''}</td>
+            <td>${r.children[1]?.textContent.trim() || ''}</td>
+            <td>${r.children[2]?.textContent.trim() || ''}</td>
+            <td>${r.children[3]?.textContent.trim() || ''}</td>
+            <td>${r.children[4]?.textContent.trim() || ''}</td>
+            <td>${r.children[5]?.textContent.trim() || ''}</td>
+        </tr>`).join("");
+
+                            const totalAmount = document.getElementById("totalAmount")?.textContent.trim() || '';
+
+                            const newWindow = window.open("", "_blank", "width=1000,height=1200");
+                            if (!newWindow) { alert("Popup blocked! Please allow popups for this site."); return; }
+
+                            newWindow.document.write(`
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>جدول السائقين - إيجي كاش</title>
+<style>
+body { font-family: 'Cairo', sans-serif; direction: rtl; font-size: 14px; margin: 0; padding: 0; }
+header, footer { width: 100%; text-align: center; }
+header { margin-bottom: 20px; }
+footer { margin-top: 40px; font-weight: bold; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { border: 1px solid #000; padding: 6px; text-align: center; }
+th { background-color: #f0f0f0; }
+.total-row td { font-weight: bold; font-size: 16px; border-top: 2px solid #000; }
+</style>
+</head>
+<body>
+
+<header>
+    <div style="display:flex; justify-content: space-between; align-items: center;">
+        <div style="text-align:right;">
+            <p><strong>إيجي كاش للحلول النقدية</strong></p>
+            <p><strong>         إدارة الـحــركـــة</strong></p>
+        </div>
+        <div style="text-align:center;">
+            <h2>جدول المخالفات للسائقين</h2>
+        </div>
+        <div style="text-align:left;">
+            <img src="EgyCash Logo.png" style="width:150px;" />
+        </div>
+    </div>
+    <hr>
+</header>
+
+<table>
+<thead>
+<tr>
+<th>م</th>
+<th>التاريخ</th>
+<th>كود السيارة</th>
+<th>اسم السائـق</th>
+<th>نوع المخالفة</th>
+<th>القيمة</th>
+</tr>
+</thead>
+<tbody>
+${tbodyHTML}
+<tr class="total-row">
+<td colspan="5">إجمالى السائقين</td>
+<td>${totalAmount}</td>
+</tr>
+</tbody>
+</table>
+
+<footer>
+    <table style="width:100%; border:none; margin-top:50px; ">
+        <tr style="
+display: flex !important ;justify-content: space-around !important;text-align: right  !important;   ">
+            <td style="border:none; text-align: right; vertical-align:top;">
+                القائم بالأعمال<br>
+                م / محمد حسين محمد<br>
+                التوقيع /
+            </td>
+            <td style="border:none; text-align:right; vertical-align:top;">
+                مدير إدارة الحركة<br>
+                عميد / إيهاب عبد السلام سليمان<br>
+                التوقيع /
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="border:none; text-align:center; padding-top:30px;">
+                يرجى المراجعة والتصديق على اجمالى المصروفات<br>
+                لواء أ ح / جمال أحمد أبواسماعيل - المدير العام التنفيذى - شركة ايجى كاش للحلول النقدية<br>
+                التوقيع    /
+            </td>
+        </tr>
+    </table>
+</footer>
+
+
+</body>
+</html>`);
+
+                            newWindow.document.close();
+                            setTimeout(() => { newWindow.focus(); newWindow.print(); }, 300);
+                        });
+                    });
+                </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <div class="export-btns" title="Export To Excel">
+                    <svg onclick="exportToExcel()" style=" cursor: pointer;    margin-top: 285px;"
+                        xmlns="http://www.w3.org/2000/svg" height="40" width="60"
+                        viewBox="-343.4625 -532.5 2976.675 3195">
+                        <path
+                            d="M1437.75 1011.75L532.5 852v1180.393c0 53.907 43.7 97.607 97.607 97.607h1562.036c53.907 0 97.607-43.7 97.607-97.607V1597.5z"
+                            fill="#185C37" />
+                        <path
+                            d="M1437.75 0H630.107C576.2 0 532.5 43.7 532.5 97.607V532.5l905.25 532.5L1917 1224.75 2289.75 1065V532.5z"
+                            fill="#21A366" />
+                        <path d="M532.5 532.5h905.25V1065H532.5z" fill="#107C41" />
+                        <path
+                            d="M1180.393 426H532.5v1331.25h647.893c53.834-.175 97.432-43.773 97.607-97.607V523.607c-.175-53.834-43.773-97.432-97.607-97.607z"
+                            opacity=".1" />
+                        <path
+                            d="M1127.143 479.25H532.5V1810.5h594.643c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z"
+                            opacity=".2" />
+                        <path
+                            d="M1127.143 479.25H532.5V1704h594.643c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z"
+                            opacity=".2" />
+                        <path
+                            d="M1073.893 479.25H532.5V1704h541.393c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z"
+                            opacity=".2" />
+                        <linearGradient gradientTransform="matrix(1 0 0 -1 0 2132)" y2="404.982" x2="967.987"
+                            y1="1729.018" x1="203.513" gradientUnits="userSpaceOnUse" id="a">
+                            <stop offset="0" stop-color="#18884f" />
+                            <stop offset=".5" stop-color="#117e43" />
+                            <stop offset="1" stop-color="#0b6631" />
+                        </linearGradient>
+                        <path
+                            d="M97.607 479.25h976.285c53.907 0 97.607 43.7 97.607 97.607v976.285c0 53.907-43.7 97.607-97.607 97.607H97.607C43.7 1650.75 0 1607.05 0 1553.143V576.857c0-53.907 43.7-97.607 97.607-97.607z"
+                            fill="url(#a)" />
+                        <path
+                            d="M302.3 1382.264l205.332-318.169L319.5 747.683h151.336l102.666 202.35c9.479 19.223 15.975 33.494 19.49 42.919h1.331a798.667 798.667 0 0121.3-44.677L725.371 747.79H864.3l-192.925 314.548L869.2 1382.263H721.378L602.79 1160.158a186.298 186.298 0 01-14.164-29.66h-1.757a140.458 140.458 0 01-13.739 28.755l-122.102 223.011z"
+                            fill="#FFF" />
+                        <path d="M2192.143 0H1437.75v532.5h852V97.607C2289.75 43.7 2246.05 0 2192.143 0z"
+                            fill="#33C481" />
+                        <path d="M1437.75 1065h852v532.5h-852z" fill="#107C41" />
+                    </svg>
+                </div>
+
+
+                <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+                <script>
+                    function exportToExcel() {
+
+                        const table = document.getElementById("driversTable");
+                        if (!table) {
+                            alert("الجدول غير موجود");
+                            return;
+                        }
+
+                        const rows = [...table.querySelectorAll("tbody tr")]
+                            .filter(r => r.style.display !== "none");
+
+                        if (!rows.length) {
+                            alert("لا توجد بيانات للتصدير");
+                            return;
+                        }
+
+                        const data = [
+                            ["م", "التاريخ", "كود السيارة", "اسم السائق", "نوع المخالفة", "القيمة"]
+                        ];
+
+                        let totalAmount = 0;
+                        let counter = 1;
+
+                        rows.forEach(row => {
+                            const c = row.children;
+                            const amount = Number(c[5].innerText.replace(/,/g, "")) || 0;
+
+                            totalAmount += amount;
+
+                            data.push([
+                                counter++,           // العداد
+                                c[1].innerText,      // التاريخ
+                                c[2].innerText,      // كود السيارة
+                                c[3].innerText,      // اسم السائق
+                                c[4].innerText,      // نوع المخالفة
+                                amount               // القيمة
+                            ]);
+                        });
+
+                        // ================== FOOTER TOTAL ==================
+                        data.push([]); // empty row
+                        data.push([
+                            "", "", "", "إجمالى السائقين", "", totalAmount
+                        ]);
+
+                        // ================== SIGNATURE BLOCK ==================
+                        data.push([]); // فاصل
+                        const signStartRow = data.length;
+
+                        // Row 1: Titles
+                        data.push([
+                            "القائم بالأعمال", "",
+                            "مدير إدارة الحركة", "",
+                            "يرجى المراجعة والتصديق على اجمالى المصروفات", ""
+                        ]);
+
+                        // Row 2: Names
+                        data.push([
+                            "م / محمد حسين محمد", "",
+                            "عميد / إيهاب عبد السلام سليمان", "",
+                            "لواء أ ح / جمال أحمد أبواسماعيل - المدير العام التنفيذى - شركة ايجى كاش للحلول النقدية", ""
+                        ]);
+
+                        // Row 3: Signature lines
+                        data.push([
+                            "التوقيع /", "",
+                            "التوقيع /", "",
+                            "التوقيع     (                                                              )", ""
+                        ]);
+
+                        // ================== CREATE SHEET ==================
+                        const ws = XLSX.utils.aoa_to_sheet(data);
+                        ws["!sheetViews"] = [{ rightToLeft: true }];
+
+                        ws["!cols"] = [
+                            { wch: 5 },   // م
+                            { wch: 15 },  // التاريخ
+                            { wch: 15 },  // كود السيارة
+                            { wch: 25 },  // اسم السائق
+                            { wch: 20 },  // نوع المخالفة
+                            { wch: 12 }   // القيمة
+                        ];
+
+                        // ================== MERGES FOR SIGNATURES ==================
+                        ws["!merges"] = ws["!merges"] || [];
+
+                        // Titles merge
+                        ws["!merges"].push(
+                            { s: { r: signStartRow, c: 0 }, e: { r: signStartRow, c: 1 } }, // Right
+                            { s: { r: signStartRow, c: 2 }, e: { r: signStartRow, c: 3 } }, // Center
+                            { s: { r: signStartRow, c: 4 }, e: { r: signStartRow, c: 5 } }  // Left
+                        );
+
+                        // Names merge
+                        ws["!merges"].push(
+                            { s: { r: signStartRow + 1, c: 0 }, e: { r: signStartRow + 1, c: 1 } },
+                            { s: { r: signStartRow + 1, c: 2 }, e: { r: signStartRow + 1, c: 3 } },
+                            { s: { r: signStartRow + 1, c: 4 }, e: { r: signStartRow + 1, c: 5 } }
+                        );
+
+                        // Signature lines merge
+                        ws["!merges"].push(
+                            { s: { r: signStartRow + 2, c: 0 }, e: { r: signStartRow + 2, c: 1 } },
+                            { s: { r: signStartRow + 2, c: 2 }, e: { r: signStartRow + 2, c: 3 } },
+                            { s: { r: signStartRow + 2, c: 4 }, e: { r: signStartRow + 2, c: 5 } }
+                        );
+
+                        // ================== ALIGNMENT ==================
+                        for (let r = signStartRow; r <= signStartRow + 2; r++) {
+                            for (let c = 0; c < 6; c++) {
+                                const cell = ws[XLSX.utils.encode_cell({ r, c })];
+                                if (!cell) continue;
+                                cell.s = cell.s || {};
+                                cell.s.alignment = { horizontal: "center", vertical: "center", readingOrder: 2 };
+                            }
+                        }
+
+                        // ================== EXPORT ==================
+                        const wb = XLSX.utils.book_new();
+                        wb.Workbook = { Views: [{ RTL: true }] };
+                        XLSX.utils.book_append_sheet(wb, ws, "مخالفات السائقين");
+
+                        const today = new Date().toISOString().split("T")[0];
+                        XLSX.writeFile(wb, `مخالفات يتحملهـا السائقين _ ${today}.xlsx`);
+                    }
+                </script>
+
+
+
+
+
+
+
+
+
+                <!-- Left Filters -->
+                <div class="filters " style="width:80% ; margin-top: 10px; margin-right: 45px;">
+                    <div class=" form-grid1">
+                        <!-- multi selection start for cars -->
+                        <div class="form-group">
+                            <!-- <label for="car_multi_input" class=" ms-5">كود السيارة</label> -->
+
+                            <div class="multi-select-container">
+
+                                <!-- INPUT -->
+                                <input type="text" id="car_multi_input" class="multi-select-input"
+                                    placeholder="اختيار كود" onfocus="openCarDropdown()" onkeyup="filterCarDropdown()"
+                                    style="width: 130px;" autocomplete="off" />
+
+
+                                <!-- DROPDOWN LIST -->
+                                <div id="car_dropdown" class="multi-select-dropdown">
+                                    <% cars.forEach(car=> { %>
+                                        <label>
+                                            <input type="checkbox" name="car_code_up[]" value="<%= car.car_code %>"
+                                                onchange="updateCarMultiSelect()" style="width:20px;height:20px;">
+                                            <%= car.car_code %>
+                                        </label>
+                                        <% }) %>
+                                </div>
+                            </div>
+                        </div>
+                        <script>
+                            function toggleCarDropdown() {
+                                const dropdown = document.getElementById("car_dropdown");
+                                dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+                            }
+
+                            function filterCarDropdown() {
+                                const input = document.getElementById("car_multi_input");
+                                const value = input.value.toLowerCase();
+
+                                // الأكواد المكتوبة
+                                const parts = value
+                                    .split('-')
+                                    .map(v => v.trim())
+                                    .filter(Boolean);
+
+                                const labels = document.querySelectorAll("#car_dropdown label");
+
+                                labels.forEach(label => {
+                                    const checkbox = label.querySelector("input");
+                                    const carCode = checkbox.value.toLowerCase();
+
+                                    // إظهار كل العناصر (مفيش hide)
+                                    label.style.display = "flex";
+
+                                    // sync check/uncheck
+                                    checkbox.checked = parts.includes(carCode);
+                                });
+
+                                applyLeftFilters();
+                            }
+
+
+                            function updateCarMultiSelect() {
+                                const checks = document.querySelectorAll('#car_dropdown input[type="checkbox"]:checked');
+                                const input = document.getElementById("car_multi_input");
+
+                                input.value = Array.from(checks).map(ch => ch.value).join(" - ");
+
+                                applyLeftFilters();
+                            }
+
+
+                            // إغلاق القائمة عند الضغط خارجها
+                            document.addEventListener("click", (e) => {
+                                const box = document.querySelector(".multi-select-container");
+                                const dropdown = document.getElementById("car_dropdown");
+
+                                if (!box.contains(e.target)) {
+                                    dropdown.style.display = "none";
+                                }
+                            });
+                        </script>
+                        <!-- multi selection end for cars -->
+                        <div class="form-group multi-select-container" style="position:relative; width:200px;">
+                            <!-- <label for="driver_multi_input" class="ms-5">اختر اسم السائـق</label> -->
+                            <input type="text" id="driver_multi_input" placeholder="اختر السائق"
+                                onkeyup="filterDriverDropdown()"
+                                style="text-align:center; font-size:16px; width:90%;" />
+
+
+                            <div id="driver_dropdown" class="dropdown-container"
+                                style="display:none; position:absolute; background:#fff; border:1px solid #ccc; max-height:150px; overflow-y:auto; z-index:10; width:90%; margin-right: 10%;">
+                                <% driver_name.forEach(driver=> { %>
+                                    <label style="display:flex; align-items:center; padding:5px; cursor:pointer;">
+                                        <input type="checkbox" value="<%= driver.name %>"
+                                            style="margin-left:10px; width:20px; height:20px;">
+                                        <span style="margin-left:5px;">
+                                            <%= driver.name %>
+                                        </span>
+                                    </label>
+                                    <% }) %>
+                            </div>
+                        </div>
+
+                        <script>
+                            const driverInput = document.getElementById('driver_multi_input');
+                            const driverDropdown = document.getElementById('driver_dropdown');
+
+                            // فتح/إغلاق الـ dropdown عند الضغط على الـ input
+                            driverInput.addEventListener('click', function (e) {
+                                e.stopPropagation();
+                                driverDropdown.style.display = driverDropdown.style.display === 'block' ? 'none' : 'block';
+                            });
+
+                            // تحديث قيمة الـ input عند اختيار أي checkbox
+                            driverDropdown.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+                                chk.addEventListener('change', function () {
+                                    const selected = Array.from(
+                                        driverDropdown.querySelectorAll('input[type="checkbox"]:checked')
+                                    ).map(c => c.value);
+
+                                    driverInput.value = selected.join(' - ');
+                                    applyLeftFilters();
+                                });
+                            });
+
+
+                            // اغلاق الـ dropdown عند الضغط خارجها
+                            document.addEventListener('click', function (e) {
+                                if (!driverDropdown.contains(e.target) && e.target !== driverInput) {
+                                    driverDropdown.style.display = 'none';
+                                }
+                            });
+
+                            // مزامنة الـ checkboxes مع الـ input
+                            function syncDriverCheckboxes() {
+                                const selectedValues = driverInput.value.split(' - ').map(v => v.trim()).filter(v => v !== '');
+                                driverDropdown.querySelectorAll('input[type="checkbox"]').forEach(ch => {
+                                    ch.checked = selectedValues.includes(ch.value);
+                                });
+                            }
+
+                            // استدعاء المزامنة بعد أي تعديل يدوي
+                            driverInput.addEventListener('input', syncDriverCheckboxes);
+                        </script>
+
+                        <!-- ======== Multi-select Container ======== -->
+                        <div class="form-group multi-select-container" style="position:relative; width:180px;">
+                            <!-- <label for="multi_input">اختر المخالفة</label> -->
+                            <input type="text" id="multi_input" placeholder="اختر المخالفة" readonly
+                                style="text-align:center; font-size:16px; width:80%;" />
+
+                            <div id="multi_dropdown" class="dropdown-container"
+                                style="display:none; position:absolute; background:#fff; border:1px solid #ccc; max-height:150px; overflow-y:auto; z-index:10; width:80%; margin-right: 10%;">
+                                <label style="display:flex; align-items:center; padding:5px; cursor:pointer;">
+                                    <input type="checkbox" value="سرعة"
+                                        style="margin-left:10px; width:20px; height:20px;">
+                                    <span style="margin-left:5px;">سرعة</span>
+                                </label>
+                                <label style="display:flex; align-items:center; padding:5px; cursor:pointer;">
+                                    <input type="checkbox" value="عكس"
+                                        style="margin-left:10px; width:20px; height:20px;">
+                                    <span style="margin-left:5px;">عكس</span>
+                                </label>
+                                <label style="display:flex; align-items:center; padding:5px; cursor:pointer;">
+                                    <input type="checkbox" value="تليفون"
+                                        style="margin-left:10px; width:20px; height:20px;">
+                                    <span style="margin-left:5px;">تليفون</span>
+                                </label>
+                                <label style="display:flex; align-items:center; padding:5px; cursor:pointer;">
+                                    <input type="checkbox" value="حزام"
+                                        style="margin-left:10px; width:20px; height:20px;">
+                                    <span style="margin-left:5px;">حزام</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <script>
+                            function filterDriverDropdown() {
+                                const input = document.getElementById("driver_multi_input");
+                                const value = input.value.toLowerCase();
+
+                                const parts = value
+                                    .split('-')
+                                    .map(v => v.trim())
+                                    .filter(Boolean);
+
+                                const labels = document.querySelectorAll("#driver_dropdown label");
+
+                                labels.forEach(label => {
+                                    const checkbox = label.querySelector("input");
+                                    const driver = checkbox.value.toLowerCase();
+
+                                    label.style.display = "flex";
+                                    checkbox.checked = parts.includes(driver);
+                                });
+
+                                applyLeftFilters();
+                            }
+                        </script>
+
+                        <script>
+                            function openCarDropdown() {
+                                document.getElementById("car_dropdown").style.display = "block";
+                            }
+                        </script>
+
+                        <script>
+                            const multiInput = document.getElementById('multi_input');
+                            const multiDropdown = document.getElementById('multi_dropdown');
+
+                            // فتح/إغلاق الـ dropdown عند الضغط على الـ input
+                            multiInput.addEventListener('click', function (e) {
+                                e.stopPropagation();
+                                multiDropdown.style.display = multiDropdown.style.display === 'block' ? 'none' : 'block';
+                            });
+
+                            // تحديث قيمة الـ input عند اختيار أي checkbox
+                            multiDropdown.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+                                chk.addEventListener('change', function () {
+                                    const selected = Array.from(multiDropdown.querySelectorAll('input[type="checkbox"]:checked'))
+                                        .map(c => c.value);
+                                    multiInput.value = selected.join(' - ');
+
+                                    // استدعاء الفلترة على الجدول مباشرة
+                                    applyLeftFilters();
+                                });
+                            });
+
+                            // اغلاق الـ dropdown عند الضغط خارجها
+                            document.addEventListener('click', function (e) {
+                                if (!multiDropdown.contains(e.target) && e.target !== multiInput) {
+                                    multiDropdown.style.display = 'none';
+                                }
+                            });
+
+                            // مزامنة الـ checkboxes مع الـ input
+                            function syncCheckboxesFromInput() {
+                                const selectedValues = multiInput.value.split(' - ').map(v => v.trim()).filter(v => v !== '');
+                                multiDropdown.querySelectorAll('input[type="checkbox"]').forEach(ch => {
+                                    ch.checked = selectedValues.includes(ch.value);
+                                });
+                            }
+
+                            // استدعاء المزامنة بعد أي تعديل يدوي
+                            multiInput.addEventListener('input', syncCheckboxesFromInput);
+                        </script>
+
+                        <div class=" form-group">
+                            <!-- <label for="in_num" class="ms-5">القيمة </label> -->
+                            <input type="number" id="in_num" name="in_num" placeholder=" القيمة"
+                                style="text-align: center; font-size: 20px; width: 120px;" autocomplete="off" />
+                        </div>
+                        <button type="button" class="reset" id="resetFiltersBtn"
+                            style="position: absolute; right :1676px ;" onclick="resetLeftFilters()"
+                            id="resetFiltersBtn">
+                            <ion-icon src="/icons/refresh-outline.svg"></ion-icon>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- جدول شمال -->
+                <div class="table-container">
+                    <table id="driversTable" class="table table-striped table-bordered text-center"
+                        style="width:100%; font-size:100%;">
+                        <thead>
+                            <tr>
+                                <th>م</th>
+                                <th style="width: 15%;">التاريخ</th>
+                                <th style="width: 10%;">كود السيارة</th>
+                                <th style="width: 30%;">اسم السائـق</th>
+                                <th style="width: 12%;">نوع المخالفة</th>
+                                <th style="width: 13%;">القيمة</th>
+                                <th style="width: 12%;">تعديل / حذف</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% rows .sort((a, b)=> {
+                                // تحويل الكود لأرقام لو ممكن يكون نص
+                                const carA = isNaN(a.car_code) ? a.car_code : Number(a.car_code);
+                                const carB = isNaN(b.car_code) ? b.car_code : Number(b.car_code);
+                                if (carA < carB) return -1; if (carA> carB) return 1;
+                                    return 0;
+                                    })
+                                    .map((driver , idx) => {
+                                    let formattedDate = '';
+                                    if(driver.date_driver){
+                                    if(driver.date_driver.includes('/')) {
+                                    const [day, month, year] = driver.date_driver.split('/');
+                                    formattedDate = `${year}-${month.padStart(2,'0')}-${day.padStart(2,'0')}`;
+                                    } else {
+                                    formattedDate = driver.date_driver;
+                                    }
+                                    }
+                                    %>
+                                    <tr data-id="<%= driver._id %>" data-car="<%= driver.car_code %>"
+                                        data-driver="<%= driver.driver %>"
+                                        data-violation="<%= driver.violation_driver %>"
+                                        data-amount="<%= driver.amount %>" data-date="<%= formattedDate %>">
+                                        <td>
+                                            <%= idx+1 %>
+                                        </td>
+                                        <td>
+                                            <%= formattedDate %>
+                                        </td>
+                                        <td>
+                                            <%= driver.car_code %>
+                                        </td>
+                                        <td>
+                                            <%= driver.driver %>
+                                        </td>
+                                        <td>
+                                            <%= driver.violation_driver %>
+                                        </td>
+                                        <td>
+                                            <%= driver.amount %>
+                                        </td>
+                                        <td>
+                                            <ion-icon src="/icons/create-outline.svg" class="edit-btn"
+                                                onclick="openModal('edit', this)"></ion-icon>
+                                            <ion-icon src="/icons/trash-outline.svg" class="edit-btn2 text-danger"
+                                                onclick="openModal('delete', this)"></ion-icon>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                        </tbody>
+
+
+                        <tfoot>
+                            <tr>
+                                <td colspan="5">إجمالى السائقين</td>
+                                <td colspan="2" id="totalAmount">
+                                    <%= rows.total %>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+
+            </div>
+        </div>
+
+        <!-- ======== مودال واحد للتعديل والحذف ======== -->
+        <div id="mainModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+background:rgba(0,0,0,.4); justify-content:center; align-items:center; z-index:1000;">
+            <div
+                style="width:58%; background:#fff; padding:20px; border-radius:12px; box-shadow:0 0 10px #0003; position:relative;">
+
+                <!-- الهيدر -->
+                <h3 id="modalTitle" style="text-align:center; margin-bottom:20px;"></h3>
+
+                <!-- الفورم -->
+                <form id="mainForm" class="form-grid-model-1" method="POST">
+
+                    <input type="hidden" id="row_id_modal" name="id">
+
+                    <div class="form-group">
+                        <label for="date_modal">التاريخ</label>
+                        <input type="date" id="date_modal" name="date_modal" style="width:150px; text-align:center;"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="car_code_modal">كود السيارة</label>
+                        <input type="text" list="cars_code00_modal" id="car_code_modal" name="car_code_modal"
+                            style="width:130px; text-align:center;" required autocomplete="off">
+                        <datalist id="cars_code00_modal">
+                            <% cars.forEach(car=> { %>
+                                <option value="<%= car.car_code %>">
+                                    <%= car.car_code %>
+                                </option>
+                                <% }) %>
+                        </datalist>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="driver_name_modal">اختر اسم السائق</label>
+                        <input type="text" list="driverList_modal" id="driver_name_modal" name="driver_name_modal"
+                            autocomplete="off" required style="width:200px; text-align:center;">
+                        <datalist id="driverList_modal">
+                            <% driver_name.forEach(driver=> { %>
+                                <option value="<%= driver.name %>">
+                                    <%= driver.name %>
+                                </option>
+                                <% }) %>
+                        </datalist>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="violationType_modal">اختر المخالفة</label>
+                        <input type="text" list="violationList_modal" id="violationType_modal"
+                            name="violationType_modal" autocomplete="off" required
+                            style="width:120px; text-align:center;">
+
+                        <datalist id="violationList_modal">
+                            <% const violationOptions=['سـرعة', 'عكـس' , 'تليفون' , 'حزام' ]; %>
+                                <% violationOptions.forEach(opt=> { %>
+                                    <option value="<%= opt %>">
+                                        <%= opt %>
+                                    </option>
+                                    <% }) %>
+                        </datalist>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="in_num_modal">القيمة</label>
+                        <input type="number" id="in_num_modal" name="in_num_modal" autocomplete="off"
+                            style="width:130px; text-align:center;">
+                    </div>
+
+                    <!-- أزرار حسب العملية -->
+                    <div id="editButtons" style="text-align:center; margin-top:20px;">
+                        <button type="submit" style="padding:10px 20px; background:green; color:#fff;
+                               border:none; border-radius:5px; width:130px;">
+                            حفظ التعديل
+                        </button>
+                    </div>
+
+                    <div id="deleteButtons" style="display:none; text-align:center; margin-top:20px;">
+                        <button type="submit" style="padding:10px 20px; background:red; color:white;
+                               border:none; border-radius:5px; width:130px;">
+                            تأكيد الحذف
+                        </button>
+                    </div>
+
+                    <!-- زر إغلاق -->
+                    <div style="text-align:center; margin-top:15px;">
+                        <button type="button" onclick="closeModal()" class="btn btn-secondary"
+                            style="padding:10px 20px; border:none; border-radius:5px; width:130px; margin-top:5px;">
+                            إغلاق
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <!-- Flatpickr -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+    <!-- ======================= Toggle ======================= -->
+    <script>
+        let navigation = document.querySelector('.navigation');
+        let toggle = document.querySelector('.toggle');
+        let mains = document.querySelector('.main');
+        toggle.onclick = function () {
+            navigation.classList.toggle('active');
+            mains.classList.toggle('active');
+        }  
+    </script>
+    <!-- ======================= Flatpickr ======================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            flatpickr("#start_date", {
+                enableTime: false,
+                dateFormat: "Y-m-d",
+                locale: { firstDayOfWeek: 6 }
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const select = document.getElementById("yearSelect");
+
+            let currentYear = new Date().getFullYear();
+            let startYear = 2000; // ممكن تغييره
+
+            // إضافة السنين للـ select
+            for (let y = currentYear; y >= startYear; y--) {
+                let option = document.createElement("option");
+                option.value = y;
+                option.textContent = y;
+                select.appendChild(option);
+            }
+
+            // استرجاع القيمة المحفوظة من localStorage
+            const savedYear = localStorage.getItem('violationForm_year');
+            if (savedYear) {
+                select.value = savedYear;
+                window.selectedYearStart = `${savedYear}-01-01`;
+            }
+
+            // عند اختيار سنة - حفظ في localStorage
+            select.addEventListener("change", function () {
+                if (this.value) {
+                    // متغير يحتوي أول يوم في السنة
+                    window.selectedYearStart = `${this.value}-01-01`;
+                    // حفظ في localStorage
+                    localStorage.setItem('violationForm_year', this.value);
+                } else {
+                    localStorage.removeItem('violationForm_year');
+                }
+            });
+
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const select = document.getElementById("yearSelect2");
+
+            let currentYear = new Date().getFullYear();
+            let startYear = 2000; // ممكن تغييره
+
+            // إضافة السنين للـ select
+            for (let y = currentYear; y >= startYear; y--) {
+                let option = document.createElement("option");
+                option.value = y;
+                option.textContent = y;
+                select.appendChild(option);
+            }
+
+            // استرجاع القيمة المحفوظة من localStorage
+            const savedYear2 = localStorage.getItem('violationFilter_year');
+            if (savedYear2) {
+                select.value = savedYear2;
+                window.selectedYearStart = `${savedYear2}-01-01`;
+            }
+
+            // عند اختيار سنة - حفظ في localStorage
+            select.addEventListener("change", function () {
+                if (this.value) {
+                    // متغير يحتوي أول يوم في السنة
+                    window.selectedYearStart = `${this.value}-01-01`;
+                    // حفظ في localStorage
+                    localStorage.setItem('violationFilter_year', this.value);
+                } else {
+                    localStorage.removeItem('violationFilter_year');
+                }
+            });
+
+        });
+    </script>
+
+    <!-- to enter car cade one time in forms  -->
+    <script>
+        const input1 = document.getElementById("car_code_up1");
+        const input2 = document.getElementById("car_code_up2");
+
+        // استرجاع القيم المحفوظة من localStorage
+        const savedCarCode = localStorage.getItem('violationForm_carCode');
+        if (savedCarCode) {
+            input1.value = savedCarCode;
+            input2.value = savedCarCode;
+        }
+
+        // حفظ كود السيارة عند التغيير
+        input1.addEventListener("input", function () {
+            input2.value = this.value;
+            // حفظ في localStorage
+            if (this.value) {
+                localStorage.setItem('violationForm_carCode', this.value);
+            } else {
+                localStorage.removeItem('violationForm_carCode');
+            }
+        });
+
+        input1.addEventListener("change", function () {
+            if (this.value) {
+                localStorage.setItem('violationForm_carCode', this.value);
+            } else {
+                localStorage.removeItem('violationForm_carCode');
+            }
+        });
+    </script>
+    <!-- this script for collect data from carFrom and send for Back-end -->
+    <script>
+        const form = document.getElementById("violationCarForm");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault(); // منع الإرسال التقليدي
+
+            // قراءة القيم
+            const year = document.getElementById("yearSelect").value;
+            const carCode = document.getElementById("car_code_up1").value;
+            const violation = document.getElementById("violationInput").value;
+            const value = parseFloat(document.getElementById("valueInput").value) || 0;
+            const repeat = parseFloat(document.getElementById("repeatInput").value) || 0;
+
+            // حساب amount = القيمة × التكرار
+            const amount = value * repeat;
+
+            // تجهيز البيانات لإرسالها للباك
+            const data = {
+                year,
+                carCode,
+                violation,
+                value,
+                repeat,
+                amount // الناتج هنا
+            };
+            // إرسال البيانات للباك
+            fetch("https://it-mohamed_hatem:6060/car_violations/cars", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            })
+                .then(res => res.json())
+                .then(response => {
+                    alert("تم الحفظ بنجاح!");
+
+                    // 🟢 إعادة ضبط الفورم بعد الحفظ (لكن نحتفظ بالسنة وكود السيارة)
+                    const savedYear = document.getElementById("yearSelect").value;
+                    const savedCarCode = document.getElementById("car_code_up1").value;
+
+                    form.reset();
+
+                    // استرجاع السنة وكود السيارة بعد إعادة الضبط
+                    if (savedYear) {
+                        document.getElementById("yearSelect").value = savedYear;
+                    }
+                    if (savedCarCode) {
+                        document.getElementById("car_code_up1").value = savedCarCode;
+                        document.getElementById("car_code_up2").value = savedCarCode;
+                    }
+
+                    // مسح باقي الحقول
+                    document.getElementById("violationInput").value = "";
+                    document.getElementById("valueInput").value = "";
+                    document.getElementById("repeatInput").value = "";
+                }).then(() => {
+
+                    window.location.reload('/car_violations'); // إعادة تحميل الصفحة لتحديث البيانات
+                })
+                .catch(err => {
+                    console.error("حدث خطأ:", err);
+                    alert("حدث خطأ أثناء الحفظ");
+                });
+        });
+    </script>
+
+    <!-- ======================= Layer Cars For Edit The Date ======================= -->
+    <script>
+        async function openDriverLayer(el) {
+            const year = el.getAttribute('data-year');
+            const carCode = el.getAttribute('data-carcode');
+
+            try {
+                const res = await fetch('/getCarViolations', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ year, carCode })
+                });
+
+                const data = await res.json();
+
+                let tableHTML = `
+               <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 15px;">
+
+    <ion-icon name="close-outline"
+        style="font-size:28px;cursor:pointer;color:#333;"
+        onclick="closeDriverLayer()">
+    </ion-icon>
+    <h1 style="margin-left:35%;">مخالفات الشركـــة</h1>
+
+</div>
+            <table class="table table-striped table-bordered text-center" style="width: 90%; margin: auto;font-size: 14px; margin-top:10px;">
+                <thead>
+                    <tr>
+                        <th>م</th>
+                        <th>التاريـخ</th>
+                        <th>المخالفة</th>
+                        <th>العدد</th>
+                        <th>القيمة</th>
+                        <th>تعديل / حذف</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+                let totalBeforeGrievance = 0;
+
+                data.forEach((v, i) => {
+                    const dateValue = v.date_car ? v.date_car.split('T')[0] : '';
+                    totalBeforeGrievance += Number(v.total_before_grievance || 0); // جمع الإجماليات
+                    tableHTML += `
+<tr
+  data-id="${v._id}"
+  data-car="${v.car_code}"
+  data-violation="${v.type}"
+  data-value="${v.value_violationCar}"
+  data-num="${v.num}"
+  data-date="${dateValue}">
+    <td>${i + 1}</td>
+    <td>${dateValue ? new Date(dateValue).toLocaleDateString("en-GB") : '-'}</td>
+    <td>${v.type}</td>
+    <td>${v.num}</td>
+    <td>${v.amount}</td>
+    <td style="font-size:18px;">
+        <ion-icon src="/icons/create-outline.svg" class="edit-btn"
+            onclick="openCarModal('edit', this)"></ion-icon>
+
+        <ion-icon src="/icons/trash-outline.svg" class="edit-btn2 text-danger"
+            onclick="openCarModal('delete', this)"></ion-icon>
+    </td>
+</tr>
+`;
+                });
+
+                tableHTML += `</tbody>
+<tfoot>
+<tr>
+    <td colspan="4">إجمالى السيارة قبل التظلم</td>
+    <td colspan="">${totalBeforeGrievance}</td>
+    <td style="font-size:18px;">
+        <ion-icon 
+            src="/icons/create-outline.svg" 
+            class="edit-btn edit-for-totalBeforeGrievance"
+            data-car="${carCode}"
+            data-year="${year}"
+            data-value="${totalBeforeGrievance}"
+            style="cursor:pointer;"
+        ></ion-icon>
+    </td>      
+</tr>
+</tfoot>
+
+</table>`;
+
+
+
+                document.getElementById('driverLayerContent').innerHTML = tableHTML;
+
+                // فتح الـ Layer
+                document.getElementById('driverLayer').style.left = '0';
+                document.getElementById('driverLayerOverlay').style.display = 'block';
+
+
+            } catch (err) {
+                console.error(err);
+                alert('حدث خطأ في جلب البيانات');
+            }
+        }
+    </script>
+    <script>
+        function closeDriverLayer() {
+            document.getElementById('driverLayer').style.left = '-925px';
+            document.getElementById('driverLayerOverlay').style.display = 'none';
+
+            // عمل تحديث للصفحة بعد إغلاق الـ Layer
+            location.reload();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDriverLayer();
+            }
+        });
+    </script>
+
+
+    <script>
+        function openCarModal(action, elem, isTotalBeforeGrievance = false) {
+            const row = elem.closest('tr');
+            if (!row) return;
+
+            const modal = document.getElementById('carModal');
+            const form = document.getElementById('carForm');
+            const title = document.getElementById('carModalTitle');
+            const editButtons = document.getElementById('carEditButtons');
+            const deleteButtons = document.getElementById('carDeleteButtons');
+
+            // استرجاع القيم من localStorage
+            const savedDate = localStorage.getItem('carModal_date');
+            const savedCarCode = localStorage.getItem('carModal_carCode');
+
+            // ملئ البيانات الأساسية من الـ row (أو من localStorage إذا لم تكن موجودة)
+            form.row_id_modal_car.value = row.dataset.id || '';
+            form.car_code_modal_car.value = row.dataset.car || savedCarCode || '';
+            form.violationType_modal_car.value = row.dataset.violation || '';
+            form.value_modal_car.value = row.dataset.value || '0';
+            form.num_modal_car.value = row.dataset.num || '0';
+            form.date_modal_car.value = row.dataset.date ? row.dataset.date.split('T')[0] : (savedDate || '');
+
+            if (!isTotalBeforeGrievance) {
+                // إظهار الحقول كلها
+                [form.car_code_modal_car, form.violationType_modal_car, form.num_modal_car, form.date_modal_car, form.value_modal_car]
+                    .forEach(el => el.parentElement.style.display = "block");
+
+                if (action === "edit") {
+                    title.innerText = "تعديل البيانات";
+                    editButtons.style.display = "block";
+                    deleteButtons.style.display = "none";
+
+                    form.value_modal_car.readOnly = false;
+                    form.num_modal_car.readOnly = false;
+
+                    form.dataset.action = "/car_violations/edit/carLayer";
+                } else if (action === "delete") {
+                    title.innerText = "حذف البيانات";
+                    editButtons.style.display = "none";
+                    deleteButtons.style.display = "block";
+
+                    // لا تسمح بتعديل الحقول
+                    [form.car_code_modal_car, form.violationType_modal_car, form.num_modal_car, form.date_modal_car, form.value_modal_car]
+                        .forEach(el => el.readOnly = true);
+
+                    form.dataset.action = "/car_violations/delete/carLayer";
+                }
+
+            } else {
+                // تعديل إجمالي السيارة قبل التظلم
+                title.innerText = "تعديل إجمالى السيارة قبل التظلم";
+                form.value_modal_car.parentElement.style.display = "block";
+                form.value_modal_car.readOnly = false;
+
+                [form.violationType_modal_car, form.num_modal_car, form.date_modal_car, form.car_code_modal_car]
+                    .forEach(el => el.parentElement.style.display = "none");
+
+                editButtons.style.display = "block";
+                deleteButtons.style.display = "block";
+
+                form.dataset.action = "/car_violations/edit/totalBeforeGrievance";
+
+                deleteButtons.onclick = (e) => {
+                    e.preventDefault();
+                    form.value_modal_car.value = 0;
+                    form.num_modal_car.value = 0;
+                    submitCarForm();
+                };
+            }
+
+            modal.style.display = "flex";
+            calcCarViolationTotal();
+        }
+
+        // حساب الإجمالي
+        function calcCarViolationTotal() {
+            const value = parseFloat(document.getElementById('value_modal_car').value) || 0;
+            const num = parseFloat(document.getElementById('num_modal_car').value) || 0;
+            document.getElementById('amount_modal_car').value = (value * num).toFixed(2);
+        }
+
+        // إعادة الحساب عند التغيير
+        document.getElementById('value_modal_car').addEventListener('input', calcCarViolationTotal);
+        document.getElementById('num_modal_car').addEventListener('input', calcCarViolationTotal);
+
+        // حفظ التاريخ وكود السيارة في localStorage عند التغيير
+        document.getElementById('date_modal_car').addEventListener('change', function () {
+            localStorage.setItem('carModal_date', this.value);
+        });
+
+        document.getElementById('car_code_modal_car').addEventListener('change', function () {
+            localStorage.setItem('carModal_carCode', this.value);
+        });
+
+        document.getElementById('car_code_modal_car').addEventListener('input', function () {
+            localStorage.setItem('carModal_carCode', this.value);
+        });
+
+        // إغلاق المودال
+        function closeCarModal() {
+            // حفظ القيم الحالية قبل الإغلاق
+            const form = document.getElementById('carForm');
+            if (form.date_modal_car.value) {
+                localStorage.setItem('carModal_date', form.date_modal_car.value);
+            }
+            if (form.car_code_modal_car.value) {
+                localStorage.setItem('carModal_carCode', form.car_code_modal_car.value);
+            }
+            document.getElementById('carModal').style.display = 'none';
+        }
+
+        // ارسال البيانات عبر fetch
+        function submitCarForm() {
+            const form = document.getElementById('carForm');
+            const action = form.dataset.action;
+
+            // حفظ القيم في localStorage قبل الإرسال
+            if (form.date_modal_car.value) {
+                localStorage.setItem('carModal_date', form.date_modal_car.value);
+            }
+            if (form.car_code_modal_car.value) {
+                localStorage.setItem('carModal_carCode', form.car_code_modal_car.value);
+            }
+
+            const data = {
+                id: form.row_id_modal_car.value,
+                car_code_modal_car: form.car_code_modal_car.value,
+                violationType_modal_car: form.violationType_modal_car.value,
+                value_violationCar: parseFloat(form.value_modal_car.value) || 0,
+                num: parseFloat(form.num_modal_car.value) || 0,
+                date_modal_car: form.date_modal_car.value
+            };
+
+            fetch(action, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+                .then(res => res.json())
+                .then(result => {
+                    if (result.success || result.message) {
+                        console.log('تم بنجاح', result);
+                        closeCarModal();
+                        location.reload();
+                    } else {
+                        alert(result.message || 'حدث خطأ');
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    alert('خطأ في الاتصال بالسيرفر');
+                });
+        }
+
+        // ربط زر الحفظ بالـ fetch
+        // document.getElementById('carEditButtons').addEventListener('click', (e) => {
+        //     e.preventDefault();
+        //     submitCarForm();
+        // });
+        // ربط زر الحفظ بالـ fetch
+        document.getElementById('carEditButtons').querySelector('button').addEventListener('click', () => {
+            submitCarForm();
+        });
+
+        // ربط زر الحذف بالـ fetch
+        document.getElementById('carDeleteButtons').querySelector('button').addEventListener('click', () => {
+            submitCarForm();
+        });
+
+        // عند الضغط على أيقونة تعديل إجمالي قبل التظلم
+        document.querySelectorAll(".edit-for-totalBeforeGrievance").forEach(el => {
+            el.addEventListener('click', () => openCarModal('edit', el, true));
+        });
+    </script>
+
+    <!-- ======================= Modal For Total Before Grievance ======================= -->
+    <script>
+        document.addEventListener('click', async function (e) {
+            if (e.target.classList.contains('edit-for-totalBeforeGrievance')) {
+                const icon = e.target;
+                const row = icon.closest('tr');
+                const carCode = icon.dataset.car;
+                const year = icon.dataset.year;
+
+                // الخانة اللي فيها القيمة (العمود قبل الأيقونة مباشرة)
+                const tdValue = icon.closest('td').previousElementSibling;
+                let value = tdValue.innerText.trim();
+
+                // حوّل القيمة ل input
+                tdValue.innerHTML = `<input type="number" value="${value}" style="width:100%;text-align: center;padding: 8px;height: 40px; border: 1px solid #ccc; border-radius: 10px;font-size: 20px;font-family: mainfonts;" id="editValueInput">`;
+
+                const saveBtn = document.createElement('button');
+                saveBtn.innerText = "حفظ";
+                saveBtn.classList.add('btn', 'btn-sm');
+
+                saveBtn.style.backgroundColor = "#232564";
+                saveBtn.style.color = "#fff";
+                saveBtn.style.border = "none";
+                saveBtn.style.padding = "0px";
+                saveBtn.style.fontSize = "25px";
+                saveBtn.style.width = "100px";
+                saveBtn.style.height = "40px";
+                saveBtn.style.borderRadius = "10px";
+                saveBtn.style.cursor = "pointer";
+                saveBtn.style.transition = "background-color 0.3s ease";
+                saveBtn.style.fontFamily = "mainfonts";
+                saveBtn.style.fontSize = "small";
+
+
+                // إضافة hover
+                saveBtn.addEventListener('mouseenter', () => {
+                    saveBtn.style.backgroundColor = "#004c99";
+                });
+                saveBtn.addEventListener('mouseleave', () => {
+                    saveBtn.style.backgroundColor = "#232564";
+                });
+
+                icon.replaceWith(saveBtn);
+
+                saveBtn.addEventListener('click', async () => {
+                    const newValue = document.getElementById('editValueInput').value;
+
+                    try {
+                        const res = await fetch('/car_violations/edit/totalBeforeGrievance', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                car_code: carCode,
+                                value: newValue,
+                                year: year
+                            })
+                        });
+
+                        const result = await res.json();
+
+                        if (result.success) {
+                            // رجّع القيمة للـ td
+                            tdValue.innerText = newValue;
+
+                            // رجّع الأيقونة الأصلية
+                            const editIcon = document.createElement('ion-icon');
+                            editIcon.src = "/icons/create-outline.svg";
+                            editIcon.classList.add('edit-btn', 'edit-for-totalBeforeGrievance');
+                            editIcon.dataset.car = carCode;
+                            editIcon.dataset.year = year;
+                            editIcon.dataset.value = newValue;
+                            editIcon.style.cursor = "pointer";
+
+                            saveBtn.replaceWith(editIcon);
+
+                        } else {
+                            alert('حدث خطأ أثناء الحفظ');
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        alert('حدث خطأ أثناء الاتصال بالسيرفر');
+                    }
+                });
+            }
+        });
+
+    </script>
+    <!-- ======================= Script For Driver Violations ======================= -->
+    <!-- this script for collect data from driverFrom and send for Back-end -->
+    <script>
+        (function () {
+            const carCodeInput = document.getElementById("car_code_up2");
+            const violationInputs = document.querySelectorAll('.violation-input');
+            const sideLayerDiv = document.getElementById("sideLayer");
+            const violationsContainerDiv = document.getElementById("violationsContainer");
+            const saveButton = document.getElementById("sub_two");
+
+            let savedViolations = {};
+
+            function updateViolations() {
+                // منع فتح layer إذا كود العربية فاضي
+                if (!carCodeInput.value) {
+                    containerCleanup();
+                    alert("اختر كود العربية أولاً!");
+                    return;
+                }
+
+                const existingItems = violationsContainerDiv.querySelectorAll(".violation-item");
+                savedViolations = {};
+
+                existingItems.forEach(item => {
+                    const labelText = item.querySelector(".violation-label").innerText;
+                    const [violationName, index] = labelText.split(" - ");
+                    const idx = Number(index) - 1;
+
+                    const date = item.querySelector('input[type="date"]').value;
+                    const driver = item.querySelector('input[list="driverName"]').value;
+                    const value = item.querySelector('input[type="number"]').value;
+
+                    if (!savedViolations[violationName]) savedViolations[violationName] = [];
+                    savedViolations[violationName][idx] = { date, driver, value };
+                });
+
+                violationsContainerDiv.innerHTML = "";
+                let hasAny = false;
+
+                violationInputs.forEach(input => {
+                    const count = Number(input.value);
+                    const violationName = input.name;
+
+                    if (count > 0) {
+                        hasAny = true;
+
+                        for (let i = 1; i <= count; i++) {
+                            const div = document.createElement("div");
+                            div.classList.add("violation-item");
+
+                            const old = savedViolations[violationName]?.[i - 1] || { date: "", driver: "", value: "" };
+
+                            div.innerHTML = `
+                        <label class="violation-label">${violationName} - ${i}</label>
+                        <div class="violation-input-row">
+                            <input type="date" class="violation-input-style" value="${old.date}" />
+                            <input type="text" list="driverName" class="violation-input-style" value="${old.driver}" placeholder="اسم السائق" autocomplete="off"/>
+                            <input type="number" class="violation-input-style" value="${old.value}" placeholder="القيمة" />
+                        </div>
+                    `;
+                            violationsContainerDiv.appendChild(div);
+                        }
+                    }
+                });
+
+                sideLayerDiv.style.display = hasAny ? "block" : "none";
+            }
+
+            function containerCleanup() {
+                violationsContainerDiv.innerHTML = "";
+                sideLayerDiv.style.display = "none";
+                violationInputs.forEach(input => input.value = "");
+            }
+
+            violationInputs.forEach(input => input.addEventListener("input", updateViolations));
+
+            // زر الحفظ
+            saveButton.addEventListener("click", function (e) {
+                e.preventDefault();
+
+                // لازم كود العربية يكون موجود
+                if (!carCodeInput.value) {
+                    alert("اختر كود العربية أولاً!");
+                    return;
+                }
+
+                const violationItems = violationsContainerDiv.querySelectorAll(".violation-item");
+
+                // لو مفيش مخلفات أصلاً
+                if (violationItems.length === 0) {
+                    alert("أضف بيانات المخالفات أولاً!");
+                    return;
+                }
+
+                // =========================
+                // ✅ التحقق من المدخلات
+                // =========================
+                let isValid = true;
+
+                violationItems.forEach(item => {
+                    const date = item.querySelector('input[type="date"]').value.trim();
+                    const driver = item.querySelector('input[list="driverName"]').value.trim();
+                    const value = item.querySelector('input[type="number"]').value.trim();
+
+                    if (!date || !driver || !value) {
+                        isValid = false;
+                    }
+                });
+
+                if (!isValid) {
+                    alert("من فضلك املأ جميع البيانات (التاريخ – اسم السائق – القيمة) قبل الحفظ.");
+                    return; // ❌ وقف أي إرسال للباك
+                }
+
+                // =========================
+                // 🟢 البيانات سليمة → نكمل
+                // =========================
+
+                const carCode = carCodeInput.value;
+                const violationsData = [];
+
+                violationItems.forEach(item => {
+                    const violationName = item.querySelector(".violation-label").innerText.split(" - ")[0];
+                    const date = item.querySelector('input[type="date"]').value;
+                    const driver = item.querySelector('input[list="driverName"]').value;
+                    const value = Number(item.querySelector('input[type="number"]').value);
+
+                    violationsData.push({ carCode, violationName, date, driver, value });
+                });
+
+                fetch("/car_violations/drivers", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(violationsData)
+                })
+                    .then(res => res.json())
+                    .then(response => {
+                        alert("تم الحفظ بنجاح!");
+
+                        // 🟢 مسح كل شيء بعد الحفظ
+                        containerCleanup();
+                    })
+                    .then(() => {
+                        window.location.reload('/car_violations');
+                    })
+                    .catch(err => {
+                        console.error("حدث خطأ:", err);
+                        alert("حدث خطأ أثناء الحفظ");
+                    });
+            });
+
+        })();
+    </script>
+    <!-- ======================= Layer Drivers For Enter The Date ======================= -->
+    <script>
+        const inputs = document.querySelectorAll('.violation-input');
+        const layer = document.getElementById("sideLayer");
+        const container = document.getElementById("violationsContainer");
+        const carCodeInput = document.getElementById("car_code_up2"); // حقل كود العربية
+
+        let savedData = {};
+
+        function updateLayer() {
+            // 🟢 تحقق من كود العربية قبل أي شيء
+            if (!carCodeInput.value) {
+                // لو المستخدم كتب أي رقم في المخالفات قبل اختيار العربية، نرجع الديفات للصفر
+                container.innerHTML = "";
+                layer.classList.remove("show");
+
+                // اختياري: مسح جميع الحقول المخالفة
+                inputs.forEach(input => input.value = "");
+
+                alert("اختر كود العربية أولاً!");
+                return; // توقف الدالة بدون إنشاء أي ديفات
+            }
+
+            // 🟦 حفظ البيانات القديمة
+            const existingItems = container.querySelectorAll(".violation-item");
+            savedData = {};
+
+            existingItems.forEach(item => {
+                const label = item.querySelector(".violation-label").innerText;
+                const [violationName, index] = label.split(" - ");
+                const idx = Number(index) - 1;
+
+                const date = item.querySelector('input[type="date"]').value;
+                const driver = item.querySelector('input[list="driverName"]').value;
+                const value = item.querySelector('input[type="number"]').value;
+
+                if (!savedData[violationName]) savedData[violationName] = [];
+                savedData[violationName][idx] = { date, driver, value };
+            });
+
+            // 🧹 مسح الشكل القديم
+            container.innerHTML = "";
+
+            let hasValue = false;
+
+            inputs.forEach(input => {
+                const count = Number(input.value);
+                const violationName = input.name;
+
+                if (count > 0) {
+                    hasValue = true;
+
+                    for (let i = 1; i <= count; i++) {
+                        const div = document.createElement("div");
+                        div.classList.add("violation-item");
+
+                        const old = savedData[violationName]?.[i - 1] || { date: "", driver: "", value: "" };
+
+                        div.innerHTML = `
+                    <label class="violation-label">${violationName} - ${i}</label>
+                    <div class="violation-input-row">
+                        <input type="date" class="violation-input-style" value="${old.date}" />
+                        <input type="text" list="driverName" 
+                            class="violation-input-style"
+                            value="${old.driver}"
+                            placeholder="اسم السائق" autocomplete="off"/>
+                        <input type="number" class="violation-input-style" 
+                            value="${old.value}"
+                            placeholder="القيمة" />
+                    </div>
+                `;
+                        container.appendChild(div);
+                    }
+                }
+            });
+
+            if (hasValue) layer.classList.add("show");
+            else layer.classList.remove("show");
+        }
+
+        inputs.forEach(input => {
+            input.addEventListener("input", updateLayer);
+        });
+    </script>
+    <!-- ======================= Modal Table Drivers For Edit and Delete ======================= -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const modal = document.getElementById('mainModal');
+            const form = document.getElementById('mainForm');
+            const title = document.getElementById('modalTitle');
+            const editButtons = document.getElementById('editButtons');
+            const deleteButtons = document.getElementById('deleteButtons');
+
+            if (!modal || !form) return; // حماية قوية
+
+            window.openModal = function (action, elem) {
+
+                const row = elem.closest('tr');
+                if (!row) return;
+
+                form.row_id_modal.value = row.dataset.id;
+                form.car_code_modal.value = row.dataset.car;
+                form.driver_name_modal.value = row.dataset.driver;
+                form.violationType_modal.value = row.dataset.violation;
+                form.in_num_modal.value = row.dataset.amount;
+                form.date_modal.value = row.dataset.date;
+
+                modal.style.display = "flex";
+
+                const allInputs = form.querySelectorAll("input, select");
+
+                if (action === "edit") {
+                    title.innerText = "تعديل البيانات";
+                    editButtons.style.display = "block";
+                    deleteButtons.style.display = "none";
+
+                    allInputs.forEach(inp => {
+                        inp.disabled = false;
+                        inp.readOnly = false;
+                    });
+
+                    form.dataset.action = "/car_violations/edit/driver";
+
+                } else {
+                    title.innerText = "حذف البيانات";
+                    editButtons.style.display = "none";
+                    deleteButtons.style.display = "block";
+
+                    allInputs.forEach(inp => {
+                        inp.disabled = false;
+                        inp.readOnly = true;
+                    });
+
+                    form.dataset.action = "/car_violations/delete/driver";
+                }
+            };
+
+            window.closeModal = function () {
+                modal.style.display = "none";
+            };
+
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                const url = form.dataset.action;
+
+                const data = {
+                    id: form.row_id_modal.value,
+                    car_code_modal: form.car_code_modal.value,
+                    driver_name_modal: form.driver_name_modal.value,
+                    violationType_modal: form.violationType_modal.value,
+                    in_num_modal: form.in_num_modal.value,
+                    date_modal: form.date_modal.value
+                };
+
+                try {
+                    const res = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(data)
+                    });
+
+                    const result = await res.json();
+                    console.log("Response:", result);
+
+                    window.location.reload();
+
+                } catch (err) {
+                    console.error("Error:", err);
+                    alert("حدث خطأ أثناء الاتصال بالسيرفر");
+                }
+            });
+
+        });
+    </script>
+
+    <!-- ====================== Filter For Table 2 ======================== -->
+    <script>
+        (function () {
+
+            const carInput = document.getElementById('car_multi_input');
+            const driverInput = document.getElementById('driver_multi_input');
+            const violationInput = document.getElementById('multi_input');
+            const valueInput = document.getElementById('in_num');
+            const resetBtn = document.getElementById('resetFiltersBtn');
+
+            const tableBody = document.querySelector('#driversTable tbody');
+
+            function splitValues(val) {
+                return val.split(' - ').map(v => v.trim()).filter(Boolean);
+            }
+
+            function applyLeftFilters() {
+                const cars = splitValues(carInput.value);
+                const drivers = splitValues(driverInput.value.toLowerCase());
+                const violations = splitValues(violationInput.value.toLowerCase());
+                const value = valueInput.value.trim();
+
+                tableBody.querySelectorAll('tr').forEach(row => {
+                    let show = true;
+
+                    if (cars.length)
+                        show = show && cars.includes(row.dataset.car);
+
+                    if (drivers.length)
+                        show = show && drivers.includes(row.dataset.driver.toLowerCase());
+
+                    if (violations.length)
+                        show = show && violations.includes(row.dataset.violation.toLowerCase());
+
+                    if (value)
+                        show = show && row.dataset.amount === value;
+
+                    row.style.display = show ? '' : 'none';
+                });
+
+                calculateTotal();
+                saveLeftFilters();
+            }
+
+            function calculateTotal() {
+                let total = 0;
+                tableBody.querySelectorAll('tr').forEach(row => {
+                    if (row.style.display !== 'none') {
+                        total += Number(row.dataset.amount) || 0;
+                    }
+                });
+                document.getElementById('totalAmount').innerText = total;
+            }
+
+            function saveLeftFilters() {
+                localStorage.setItem('driversTableFilters', JSON.stringify({
+                    cars: carInput.value,
+                    drivers: driverInput.value,
+                    violations: violationInput.value,
+                    value: valueInput.value
+                }));
+            }
+
+            function loadLeftFilters() {
+                const saved = JSON.parse(localStorage.getItem('driversTableFilters'));
+                if (!saved) return;
+
+                carInput.value = saved.cars || '';
+                driverInput.value = saved.drivers || '';
+                violationInput.value = saved.violations || '';
+                valueInput.value = saved.value || '';
+
+                applyLeftFilters();
+            }
+
+            function resetLeftFilters() {
+                carInput.value = '';
+                driverInput.value = '';
+                violationInput.value = '';
+                valueInput.value = '';
+
+                document.querySelectorAll('.multi-select-dropdown input[type="checkbox"], #driver_dropdown input[type="checkbox"], #multi_dropdown input[type="checkbox"]')
+                    .forEach(c => c.checked = false);
+
+                localStorage.removeItem('driversTableFilters');
+                applyLeftFilters();
+            }
+
+            /* Events */
+            valueInput.addEventListener('input', applyLeftFilters);
+            resetBtn.addEventListener('click', resetLeftFilters);
+
+            // expose for multi-select scripts
+            window.applyLeftFilters = applyLeftFilters;
+
+            loadLeftFilters();
+
+        })();
+    </script>
+
+
+
+
+    <!-- ====================== Filter For Table 1 ======================== -->
+    <!-- <script>
+        (function () {
+
+            /* ================== Elements ================== */
+            const yearSelect = document.getElementById('yearSelect2');
+            const carInput = document.getElementById('car_multi_input_right');
+
+            const table = document.getElementById('summaryTable');
+            const rows = table.querySelectorAll('tbody tr');
+
+            /* ================== Helpers ================== */
+            function splitValues(val) {
+                return val.split(' - ').map(v => v.trim()).filter(Boolean);
+            }
+
+            /* ================== Apply Filters ================== */
+            function applyRightFilters() {
+                const year = yearSelect.value.trim();
+                const cars = splitValues(carInput.value);
+
+                for (let i = 0; i < rows.length; i += 4) {
+                    const mainRow = rows[i];
+
+                    const rowYear = mainRow.dataset.year;
+                    const rowCar = mainRow.dataset.car;
+
+                    let show = true;
+
+                    if (year)
+                        show = show && rowYear === year;
+
+                    if (cars.length)
+                        show = show && cars.includes(rowCar);
+
+                    for (let j = 0; j < 4; j++) {
+                        rows[i + j].style.display = show ? '' : 'none';
+                    }
+                }
+
+                saveRightFilters();
+                updateSummaryFooter();
+            }
+
+            /* ================== LocalStorage ================== */
+            function saveRightFilters() {
+                localStorage.setItem('summaryTableFilters', JSON.stringify({
+                    year: yearSelect.value,
+                    cars: carInput.value
+                }));
+            }
+
+            function loadRightFilters() {
+                const saved = JSON.parse(localStorage.getItem('summaryTableFilters'));
+                if (!saved) return;
+
+                yearSelect.value = saved.year || '';
+                carInput.value = saved.cars || '';
+
+                // sync checkboxes
+                const selectedCars = splitValues(carInput.value);
+                document
+                    .querySelectorAll('#car_dropdown_right input[type="checkbox"]')
+                    .forEach(ch => {
+                        ch.checked = selectedCars.includes(ch.value);
+                    });
+
+                applyRightFilters();
+            }
+
+            /* ================== Reset ================== */
+            window.resetRightFilters = function () {
+                yearSelect.value = '';
+                carInput.value = '';
+
+                document
+                    .querySelectorAll('#car_dropdown_right input[type="checkbox"]')
+                    .forEach(c => c.checked = false);
+
+                localStorage.removeItem('summaryTableFilters');
+                applyRightFilters();
+                updateSummaryFooter();
+            };
+
+            /* ================== Events ================== */
+            yearSelect.addEventListener('change', applyRightFilters);
+
+            // expose for multi-select
+            window.applyRightFilters = applyRightFilters;
+
+            loadRightFilters();
+
+        })();
+    </script> -->
+
+<script>
+(function() {
+    const yearSelect = document.getElementById('yearSelect2');
+    const carInput = document.getElementById('car_multi_input_right');
+    const table = document.getElementById('summaryTable');
+    const rows = table.querySelectorAll('tbody tr');
+
+    const driversData = <%- JSON.stringify(violationsByCarAndYearJSON) %>;
+    const mergedResultsData = <%- JSON.stringify(mergedResults) %>;
+
+    function splitValues(val) {
+        return val.split(' - ').map(v => v.trim()).filter(Boolean);
+    }
+
+    function applyRightFilters() {
+        const year = yearSelect.value.trim();
+        const cars = splitValues(carInput.value);
+
+        // فلترة الصفوف في الجدول
+        for (let i = 0; i < rows.length; i += 4) {
+            const mainRow = rows[i];
+            const rowYear = mainRow.dataset.year;
+            const rowCar = mainRow.dataset.car;
+
+            let show = true;
+            if (year) show = show && rowYear === year;
+            if (cars.length) show = show && cars.includes(rowCar);
+
+            for (let j = 0; j < 4; j++) {
+                rows[i + j].style.display = show ? '' : 'none';
+            }
+        }
+
+        // تحديث الإجماليات
+        updateTotals(year, cars);
+
+        saveRightFilters();
+    }
+
+    function updateTotals(year, cars) {
+        // فلترة بيانات الشركة
+        let filteredMerged = mergedResultsData;
+        if (year) filteredMerged = filteredMerged.filter(i => i.year.toString() === year);
+        if (cars.length) filteredMerged = filteredMerged.filter(i => cars.includes(i.car_code));
+
+        // فلترة بيانات السائقين
+        let filteredDrivers = driversData;
+        if (year) filteredDrivers = filteredDrivers.filter(i => i.year.toString() === year);
+        if (cars.length) filteredDrivers = filteredDrivers.filter(i => cars.includes(i.car_code));
+
+        // حساب الإجماليات
+        const totalCompany = filteredMerged.reduce((sum, i) => sum + (parseFloat(i.totalAmountCar) || 0), 0);
+        const totalDrivers = filteredDrivers.reduce((sum, i) => sum + (i.totalAmountDrivers || 0), 0);
+
+        document.getElementById('totalCompanyAmount').textContent = totalCompany.toFixed(2);
+        document.getElementById('totalDriversAmount').textContent = totalDrivers.toFixed(2);
+
+        // إجمالى المخالفات = الشركة + السائقين
+        document.getElementById('totalAllAmount').textContent = (totalCompany + totalDrivers).toFixed(2);
+    }
+
+    function saveRightFilters() {
+        localStorage.setItem('summaryTableFilters', JSON.stringify({
+            year: yearSelect.value,
+            cars: carInput.value
+        }));
+    }
+
+    function loadRightFilters() {
+        const saved = JSON.parse(localStorage.getItem('summaryTableFilters'));
+        if (!saved) return;
+
+        yearSelect.value = saved.year || '';
+        carInput.value = saved.cars || '';
+
+        const selectedCars = splitValues(carInput.value);
+        document.querySelectorAll('#car_dropdown_right input[type="checkbox"]')
+            .forEach(ch => ch.checked = selectedCars.includes(ch.value));
+
+        applyRightFilters();
+    }
+
+    window.resetRightFilters = function() {
+        yearSelect.value = '';
+        carInput.value = '';
+        document.querySelectorAll('#car_dropdown_right input[type="checkbox"]')
+            .forEach(c => c.checked = false);
+        localStorage.removeItem('summaryTableFilters');
+        applyRightFilters();
+    };
+
+    yearSelect.addEventListener('change', applyRightFilters);
+    window.applyRightFilters = applyRightFilters;
+
+    loadRightFilters();
+})();
+</script>
+
+    <script>
+        function filterCarDropdownRight() {
+            const input = document.getElementById("car_multi_input_right");
+            const value = input.value.toLowerCase();
+
+            // الأكواد المكتوبة
+            const parts = value
+                .split('-')
+                .map(v => v.trim())
+                .filter(Boolean);
+
+            const labels = document.querySelectorAll("#car_dropdown_right label");
+
+            labels.forEach(label => {
+                const checkbox = label.querySelector("input");
+                const carCode = label.textContent.trim().toLowerCase();
+
+                // ✅ لو الكود موجود → check
+                if (parts.includes(carCode)) {
+                    checkbox.checked = true;
+                }
+                // ❌ لو مش موجود → uncheck
+                else {
+                    checkbox.checked = false;
+                }
+            });
+
+            applyRightFilters();
+        }
+    </script>
+    
+    <script>
+        function toggleCarDropdownRight() {
+            const dropdown = document.getElementById("car_dropdown_right");
+            dropdown.style.display =
+                dropdown.style.display === "block" ? "none" : "block";
+        }
+
+        function updateCarMultiSelectRight() {
+            const input = document.getElementById("car_multi_input_right");
+            const checks = document.querySelectorAll('#car_dropdown_right input[type="checkbox"]:checked');
+
+            let selected = [];
+            checks.forEach(ch => selected.push(ch.value));
+
+            input.value = selected.join(" - ");
+
+            applyRightFilters();
+        }
+
+        // اغلاق عند الضغط خارجها
+        document.addEventListener("click", e => {
+            const box = document.querySelector("#car_dropdown_right")?.parentElement;
+            if (box && !box.contains(e.target)) {
+                document.getElementById("car_dropdown_right").style.display = "none";
+            }
+        });
+
+    </script>
+
+    <!-- JQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <!-- Flatpickr -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/index.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,894 @@
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إستبعاد عامل</title>
+  <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <!--  Flatpickr  -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/themes/dark.css">
+
+
+  <style>
+th ion-icon {
+      cursor: pointer;
+      font-size: 1.2em;
+    }
+
+    .dropdown-content input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #007bff; /* لون اختياري */
+  cursor: pointer;
+}
+
+    .multi-dropdown {
+    position: relative;
+    display: inline-block;
+    margin: 5px;
+  }
+
+  .dropdown-btn {
+    padding: 10px;
+    width: 200px;
+    font-size: 18px;
+    height: 60px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-family: mainfonts;
+    background-color: white;
+    text-align: right;
+    cursor: pointer;
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    min-width: 200px;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    z-index: 1000;
+    padding: 10px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+  }
+
+  .dropdown-content label {
+    display: block;
+    padding: 5px;
+    cursor: pointer;
+  }
+
+  .dropdown-content input[type="checkbox"] {
+    margin-left: 5px;
+  }
+
+  .dropdown-content.show {
+    display: block;
+  }
+
+    .autocomplete-list {
+  position: absolute;
+  /* border: 1px solid #ccc; */
+  background-color: white;
+  z-index: 9999; /* بدل 1000 للتأكيد */
+  max-height: 150px;
+  overflow-y: auto;
+  width: 100%;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* تحسين الظهور */
+}
+
+  .autocomplete-item {
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+
+  .autocomplete-item:hover {
+    background-color: #eee;
+  }
+
+  .error-message {
+    color: darkred;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 5px;
+  }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 204px 410px 204px 410px 410px 120px;
+      gap: 5px;
+    }
+
+    .filters {
+      margin: 10px 0 10px 0;
+    }
+
+    .export-btns {
+      direction: ltr;
+      position: fixed;
+      left: 10px;
+      margin-top: 40px;
+    }
+
+    .export-btns button {
+      margin-right: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: #f9f9f9;
+    }
+
+    th,
+    td {
+      border: 1px solid #d8d8d8;
+      padding: 12px 8px;
+      text-align: center;
+      /* ← توسيط أفقي */
+      vertical-align: middle;
+      /* ← توسيط رأسي */
+      /* background-color: white; */
+      font-size: 16px;
+    }
+
+    th {
+      background-color: #dbdbdb;
+      color: #333;
+      font-weight: bold;
+    }
+
+
+    tbody tr:hover {
+      background-color: #ececec;
+    }
+
+    .filter-select {
+      width: 100%;
+      padding: 4px;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .edit-btn,
+    .edit-btn2,
+    .edit-btn3 {
+      border: none;
+      cursor: pointer;
+      font-size: 1.3em;
+      vertical-align: middle;
+    }
+
+    .edit-btn {
+      color: black;
+    }
+
+    .edit-btn2 {
+      color: red;
+      padding-right: 10px;
+    }
+
+    .edit-btn3 {
+      color: green;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 20;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.7);
+      /* padding-top: 10%; */
+    }
+
+    .modal-content {
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      margin: 5% auto;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 1600px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+    }
+
+    /* البحث والفلترة أعلى الجدول */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 15px;
+      margin-top: 10px;
+      justify-content: flex-end;
+    }
+
+    .filter-bar input[type="text"],
+    .filter-bar select {
+      padding: 6px 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      min-width: 160px;
+    }
+  </style>
+
+
+
+</head>
+
+<body>
+
+  <div class="navigation">
+    <div class="toggle"></div>
+    <ul>
+
+      <li class="list">
+        <a href="/add_emp">
+          <span class="icon"><ion-icon name="person-add-outline"></ion-icon></span>
+          <span class="title">إضافة عامل</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/employees">
+          <span class="icon"><ion-icon name="people-outline"></ion-icon></span>
+          <span class="title">العاملين</span>
+        </a>
+      </li>
+
+      <li class="list active">
+        <a href="">
+          <span class="icon"><ion-icon name="person-remove-outline"></ion-icon></span>
+          <span class="title">استبعاد عامل</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/hr_data_edit">
+          <span class="icon"><ion-icon src="/icons/grid.svg"></ion-icon></span>
+          <span class="title">بيانات</span>
+        </a>
+      </li>
+
+
+      <li class="list">
+        <form action="/login" class="action_btnn1" method="get">
+          <a href="/login">
+
+            <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+            <span class="title">خروج</span>
+            <input class="textx160" type="number" value="1" id="logout_val" name="logout_val" />
+
+          </a>
+        </form>
+      </li>
+
+    </ul>
+
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <h1>إستبعاد عامل</h1>
+
+      <div class="headerTitle">
+        <h1 class="h1" style="left: 150px;">
+          <%= user_data.user %>
+        </h1>
+      </div>
+
+      <span class="title" style="left: 150px;">
+
+
+
+        <ion-icon name="person-circle"></ion-icon>
+        <a href="/home" style="text-decoration:none">
+          <ion-icon name="home"></ion-icon>
+        </a>
+
+      </span>
+      <img style=" position: absolute; height: 30px; top: 20px; left: 20px; " src="\logo2.png"
+        style="text-decoration:none">
+
+    </div>
+
+
+    <form name="main_ops-form" action="/remove_emp" class="action_btnn1" method="POST" onsubmit="return validateForm()">
+
+      <input type="text" name="validation_test" id="validation_test" style="display: none;" value="0" />
+      <input type="text" name="user_name" style="display: none;" value="<%= user_data.user %>" />
+
+      <div class="form-contain" style="max-width: 1850px; ">
+<div class="form-grid">
+        <div class="form-group" style="position: relative;">
+    <label for="emp_code">كود العامل <span style="color: darkred; font-weight: bolder;">*</span></label>
+    <input type="text" name="emp_code" id="emp_code"
+  style="width: 204px; text-align: center;" placeholder="كود العامل" required autocomplete="off"
+  oninput="filterSuggestions(this, 'id')" onfocus="filterSuggestions(this, 'id')" onblur="hideSuggestionsDelayed()" />
+
+    <div id="code_suggestions" class="autocomplete-list"></div>
+    <div id="code_error" class="error-message"></div>
+  </div>
+
+  <div class="form-group" style="position: relative;">
+    <label for="name">الاسم <span style="color: darkred; font-weight: bolder;">*</span></label>
+    <input type="text" name="name" id="name"
+  style="width: 410px;" placeholder="الاسم" required autocomplete="off"
+  oninput="filterSuggestions(this, 'name')" onfocus="filterSuggestions(this, 'name')" onblur="hideSuggestionsDelayed()" />
+
+    <div id="name_suggestions" class="autocomplete-list"></div>
+    <div id="name_error" class="error-message"></div>
+  </div>
+
+  <input type="hidden" name="id_remove" id="id_remove" />
+
+  
+<script>
+  const employees_data = <%- employees %>;
+console.log(employees_data);
+  let hideTimer;
+
+  function filterSuggestions(input, type) {
+  clearTimeout(hideTimer);
+  const value = input.value.trim();
+  const suggestionBox = document.getElementById(type === 'id' ? 'code_suggestions' : 'name_suggestions');
+  suggestionBox.innerHTML = '';
+
+  const matched = employees_data.filter(emp => {
+    if (type === 'id') {
+      return value === '' || emp.employee_id.includes(value);
+    } else {
+      return value === '' || emp.employee_name.includes(value);
+    }
+  });
+
+  matched.forEach(emp => {
+    const item = document.createElement('div');
+    item.className = 'autocomplete-item';
+    item.textContent = type === 'id' ? emp.employee_id : emp.employee_name;
+    item.onclick = () => {
+      document.getElementById('emp_code').value = emp.employee_id;
+      document.getElementById('name').value = emp.employee_name;
+      document.getElementById('id_remove').value = emp._id;
+      suggestionBox.innerHTML = '';
+      clearErrors();
+    };
+    suggestionBox.appendChild(item);
+  });
+}
+
+
+  function hideSuggestionsDelayed() {
+    hideTimer = setTimeout(() => {
+      document.getElementById('code_suggestions').innerHTML = '';
+      document.getElementById('name_suggestions').innerHTML = '';
+    }, 200);
+  }
+
+  function validateForm() {
+    const code = document.getElementById('emp_code').value.trim();
+    const name = document.getElementById('name').value.trim();
+    const codeErr = document.getElementById('code_error');
+    const nameErr = document.getElementById('name_error');
+    const idField = document.getElementById('id_remove');
+
+    clearErrors();
+
+    const found = employees_data.find(emp =>
+      emp.employee_id === code && emp.employee_name === name
+    );
+
+    if (!found) {
+      const byCode = employees_data.find(emp => emp.employee_id === code);
+      const byName = employees_data.find(emp => emp.employee_name === name);
+
+      if (!byCode) codeErr.textContent = 'كود العامل غير موجود!';
+      if (!byName) nameErr.textContent = 'الاسم غير موجود!';
+      return false;
+    }
+
+    idField.value = found._id;
+    return true;
+  }
+
+  function clearErrors() {
+    document.getElementById('code_error').textContent = '';
+    document.getElementById('name_error').textContent = '';
+  }
+</script>
+
+                    <div class="form-group">
+            <label for="exclusion_date">تاريخ الاستبعاد <span style="color: darkred; font-weight: bolder;">*</span></label>
+            <input type='date' id="exclusion_date" name="exclusion_date" placeholder="تاريخ الاستبعاد"
+              style="text-align: center; font-size: 20px; width: 204px;" required autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="">سبب الإستبعاد <span style="color: darkred; font-weight: bolder;">*</span></label>
+            <select type="text"  name="reason" style="width: 410px;" id=""
+              onfocusout="mainBankValidation_mainBank()" placeholder="سبب الإستبعاد" autocomplete="off" >
+            <option value="" selected disabled>أختر سبب</option>
+            <option value="الإستقالة">الإستقالة</option>
+            <option value="الإنقطاع عن العمل">الإنقطاع عن العمل</option>
+            <option value="عدم الصلاحية">عدم الصلاحية</option>
+            <option value="إنتهاء عقد العمل">إنتهاء عقد العمل</option>
+            <option value="الفصل">الفصل</option>
+            <option value="بلوغ سن المعاش">بلوغ سن المعاش</option>
+            <option value="الوفاه">الوفاه</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="">ملاحظات</label>
+            <input type="text" name="notes" style="width: 410px;" id=""
+              onfocusout="mainBankValidation_mainBank()" placeholder="ملاحظات" autocomplete="off" />
+          </div>
+
+          <div class="submit-button7">
+        <button type="submit" id="sub_one" style="width: 120px; height: 60px;">إستبعاد</button>
+      </div>
+        </div>
+      </div>
+
+
+      
+
+  </form>
+
+  <!-- ✅ فلترة وبحث -->
+<!-- ✅ فلترة وبحث -->
+<div class="filters">
+  <input type="text" id="searchName" placeholder="ابحث بالاسم" style="width: 140px;">
+  <input type="text" id="searchCode" placeholder="ابحث بالكود" style="width: 140px;">
+  <input type="text" id="searchPhone" placeholder="ابحث برقم الموبايل">
+
+  <!-- الفرع -->
+  <div class="multi-dropdown">
+    <button type="button" class="dropdown-btn" onclick="toggleDropdown(event, 'branchDropdown')">اختر الفرع</button>
+    <div class="dropdown-content" id="branchDropdown"></div>
+  </div>
+
+  <!-- الإدارة -->
+  <div class="multi-dropdown">
+    <button type="button" class="dropdown-btn" onclick="toggleDropdown(event, 'departmentDropdown')">اختر الإدارة</button>
+    <div class="dropdown-content" id="departmentDropdown"></div>
+  </div>
+
+  <!-- القسم -->
+  <div class="multi-dropdown">
+    <button type="button" class="dropdown-btn" onclick="toggleDropdown(event, 'sub_departmentDropdown')">اختر القسم</button>
+    <div class="dropdown-content" id="sub_departmentDropdown"></div>
+  </div>
+
+  <!-- الوظيفة -->
+  <div class="multi-dropdown">
+    <button type="button" style="width: 300px;" class="dropdown-btn" onclick="toggleDropdown(event, 'titleDropdown')">اختر الوظيفة</button>
+    <div class="dropdown-content" id="titleDropdown"></div>
+  </div>
+
+  <!-- زر إعادة التعيين -->
+  <button type="button" class="reset" onclick="resetFilters()">
+    <ion-icon name="refresh-outline"></ion-icon>
+  </button>
+</div>
+
+
+<% function formatDate(date) {
+    if (!date) return "";
+    const d = new Date(date);
+    const day = String(d.getUTCDate()).padStart(2, '0');
+    const month = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const year = d.getUTCFullYear();
+    return `${year}-${month}-${day}`;
+} %>
+
+<!-- ✅ الجدول -->
+<div class="materialdxx">
+  <table id="transactionTable">
+    <thead>
+      <tr>
+        <th><ion-icon name="funnel-outline" onclick="sortTable(0)"></ion-icon> كود العامل</th>
+        <th><ion-icon name="funnel-outline" onclick="sortTable(1)"></ion-icon> الاسم</th>
+        <th><ion-icon name="funnel-outline" onclick="sortTable(2)"></ion-icon> الفرع</th>
+        <th><ion-icon name="funnel-outline" onclick="sortTable(3)"></ion-icon> الإدارة</th>
+        <th><ion-icon name="funnel-outline" onclick="sortTable(4)"></ion-icon> القسم</th>
+        <th><ion-icon name="funnel-outline" onclick="sortTable(5)"></ion-icon> الوظيفة</th>
+        <th>رقم الهاتف</th>
+        <th>سبب الإستبعاد</th>
+        <th>تاريخ التعيين</th>
+        <th>تاريخ الإستبعاد</th>
+        <th>ملاحظات</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+      <% removed_employees.forEach(employee => { %>
+        <tr>
+          <td><%= employee.employee_id %></td>
+          <td><%= employee.employee_name %></td>
+          <td><%= employee.comp_branch %></td>
+          <td><%= employee.department %></td>
+          <td><%= employee.sub_department %></td>
+          <td><%= employee.employee_title %></td>
+          <td><%= employee.phone %></td>
+          <td><%= employee.exclusion_reasom %></td>
+          <td><%= formatDate(employee.hiring_date) %></td>
+          <td><%= formatDate(employee.exclusion_date) %></td>
+          <td><%= employee.exclusion_note %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<script>
+ let sortDirections = {};
+
+function sortTable(colIndex) {
+  const table = document.getElementById("transactionTable");
+  const rows = Array.from(table.tBodies[0].rows);
+  const isCodeColumn = colIndex === 0;
+
+  // Toggle sort direction
+  const direction = sortDirections[colIndex] = !sortDirections[colIndex];
+
+  rows.sort((a, b) => {
+    let aText = a.cells[colIndex].textContent.trim();
+    let bText = b.cells[colIndex].textContent.trim();
+
+    if (isCodeColumn) {
+      // مثال: EM1234 → نحذف أول حرفين ونفرز كرقم
+      let aVal = parseInt(aText.substring(2)) || 0;
+      let bVal = parseInt(bText.substring(2)) || 0;
+      return direction ? aVal - bVal : bVal - aVal;
+    } else {
+      // فرز عادي نصي لباقي الأعمدة
+      return direction
+        ? aText.localeCompare(bText, 'ar', { numeric: true })
+        : bText.localeCompare(aText, 'ar', { numeric: true });
+    }
+  });
+
+  rows.forEach(row => table.tBodies[0].appendChild(row));
+}
+
+</script>
+
+
+<!-- ✅ سكريبت الفلترة والفرز -->
+<script>
+  const searchInputs = {
+    name: null,
+    code: null,
+    phone: null
+  };
+
+  function toggleDropdown(event, id) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    document.querySelectorAll(".dropdown-content").forEach(el => {
+      if (el.id !== id) el.classList.remove("show");
+    });
+
+    const dropdown = document.getElementById(id);
+    dropdown.classList.toggle("show");
+  }
+
+  function getCheckedValues(containerId) {
+    return Array.from(document.querySelectorAll(`#${containerId} input[type="checkbox"]:checked`))
+      .map(cb => cb.value);
+  }
+
+  function filterRows() {
+    const rows = document.querySelectorAll("#transactionTable tbody tr");
+
+    const selectedBranches = getCheckedValues("branchDropdown");
+    const selectedDepartments = getCheckedValues("departmentDropdown");
+    const selectedSubDepartments = getCheckedValues("sub_departmentDropdown");
+    const selectedTitles = getCheckedValues("titleDropdown");
+
+    rows.forEach(row => {
+      const cells = row.children;
+
+      const code = cells[0].textContent.toLowerCase();
+      const name = cells[1].textContent.toLowerCase();
+      const branch = cells[2].textContent.trim();
+      const department = cells[3].textContent.trim();
+      const subDepartment = cells[4].textContent.trim();
+      const title = cells[5].textContent.trim();
+      const phone = cells[6].textContent.toLowerCase();
+
+      const show =
+        code.includes(searchInputs.code.value.toLowerCase()) &&
+        name.includes(searchInputs.name.value.toLowerCase()) &&
+        phone.includes(searchInputs.phone.value.toLowerCase()) &&
+        (selectedBranches.length === 0 || selectedBranches.includes(branch)) &&
+        (selectedDepartments.length === 0 || selectedDepartments.includes(department)) &&
+        (selectedSubDepartments.length === 0 || selectedSubDepartments.includes(subDepartment)) &&
+        (selectedTitles.length === 0 || selectedTitles.includes(title));
+
+      row.style.display = show ? "" : "none";
+    });
+  }
+
+  function resetFilters() {
+    Object.values(searchInputs).forEach(input => input.value = "");
+    document.querySelectorAll(".dropdown-content input[type='checkbox']").forEach(cb => cb.checked = false);
+    filterRows();
+  }
+
+  document.addEventListener("click", function (e) {
+    if (!e.target.classList.contains('dropdown-btn')) {
+      document.querySelectorAll(".dropdown-content").forEach(dd => dd.classList.remove("show"));
+    }
+  });
+
+  window.onload = function () {
+    searchInputs.name = document.getElementById("searchName");
+    searchInputs.code = document.getElementById("searchCode");
+    searchInputs.phone = document.getElementById("searchPhone");
+
+    Object.values(searchInputs).forEach(input => {
+      input.addEventListener("input", filterRows);
+      input.addEventListener("change", filterRows);
+    });
+
+    const rows = document.querySelectorAll("#transactionTable tbody tr");
+    const branchSet = new Set();
+    const departmentSet = new Set();
+    const subDepartmentSet = new Set();
+    const titleSet = new Set();
+
+    rows.forEach(row => {
+      branchSet.add(row.children[2].textContent.trim());
+      departmentSet.add(row.children[3].textContent.trim());
+      subDepartmentSet.add(row.children[4].textContent.trim());
+      titleSet.add(row.children[5].textContent.trim());
+    });
+
+    function fillDropdown(set, containerId) {
+      const container = document.getElementById(containerId);
+      set.forEach(val => {
+        const label = document.createElement("label");
+        label.innerHTML = `<input type="checkbox" value="${val}" onchange="filterRows()"> ${val}`;
+        container.appendChild(label);
+      });
+    }
+
+    fillDropdown(branchSet, "branchDropdown");
+    fillDropdown(departmentSet, "departmentDropdown");
+    fillDropdown(subDepartmentSet, "sub_departmentDropdown");
+    fillDropdown(titleSet, "titleDropdown");
+  };
+</script>
+
+
+
+
+
+  </div>
+
+
+
+  </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var today = new Date();
+      var dateString = today.toISOString().split('T')[0];
+      document.getElementById('license_date_up').value = dateString;
+      // document.getElementById('deliveryDate').value = dateString;
+
+      var options = { year: 'numeric', month: 'long', day: 'numeric' };
+      var todayString = today.toLocaleDateString('ar-EG', options);
+      document.getElementById('currentDate').textContent = todayString;
+
+      var formElements = document.querySelectorAll('.form-group select, .form-group input');
+      formElements.forEach(function (element, index) {
+        element.addEventListener('change', function () {
+          if (index < formElements.length - 1) {
+            formElements[index + 1].focus();
+          }
+        });
+      });
+
+    });
+
+    $("#license_date_up").flatpickr({
+      enableTime: false,
+      // dateFormat: "y-m-d",
+      minDate: "today",
+      "disable": [
+        function (date) {
+          return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+        }
+      ],
+      "locale": {
+        "firstDayOfWeek": 0 // set start day of week to Monday
+      }
+    });
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var today = new Date();
+      var dateString = today.toISOString().split('T')[0];
+      document.getElementById('exclusion_date').value = dateString;
+      // document.getElementById('deliveryDate').value = dateString;
+
+      var options = { year: 'numeric', month: 'long', day: 'numeric' };
+      var todayString = today.toLocaleDateString('ar-EG', options);
+      document.getElementById('currentDate').textContent = todayString;
+
+      var formElements = document.querySelectorAll('.form-group select, .form-group input');
+      formElements.forEach(function (element, index) {
+        element.addEventListener('change', function () {
+          if (index < formElements.length - 1) {
+            formElements[index + 1].focus();
+          }
+        });
+      });
+
+    });
+
+    $("#exclusion_date").flatpickr({
+      enableTime: false,
+      // dateFormat: "y-m-d",
+      // minDate: "today",
+      // "disable": [
+      //   function (date) {
+      //     return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+      //   }
+      // ],
+      "locale": {
+        "firstDayOfWeek": 0 // set start day of week to Monday
+      }
+    });
+  </script>
+
+
+  <script>
+    document.getElementById("shipmentType").onchange = function () {
+      var xt = document.getElementById("shipmentType").value;
+      if (xt == "يومي") {
+        document.getElementById("mosana").style.visibility = "hidden";
+      } else {
+        document.getElementById("mosana").style.visibility = "visible";
+      };
+    };
+  </script>
+
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+    let navigation = document.querySelector('.navigation');
+    let toggle = document.querySelector('.toggle');
+    let mains = document.querySelector('.main');
+    toggle.onclick = function () {
+      navigation.classList.toggle('active');
+      mains.classList.toggle('active');
+    }  
+  </script>
+
+
+
+  <script>
+    let list = document.querySelectorAll('.list');
+    for (let i = 0; i < list.length; i++) {
+      list[i].onclick = function () {
+        let j = 0;
+        while (j < list.length) {
+          list[j++].className = 'list';
+        }
+        list[i].className = 'list active';
+      }
+    }
+  </script>
+
+  <script>
+
+    var elem = document.documentElement;
+    function openFullscreen() {
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.webkitRequestFullscreen) { /* Safari */
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) { /* IE11 */
+        elem.msRequestFullscreen();
+      }
+    }
+
+    function closeFullscreen() {
+      if (document.exitFullscreen) {
+
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) { /* Safari */
+        document.webkitExitFullscreen();
+      } else if (document.msExitFullscreen) { /* IE11 */
+        document.msExitFullscreen();
+      }
+    }
+  </script>
+
+  <script>
+
+    let fullscreen = document.querySelectorAll('.fullscreen');
+    for (let i = 0; i < fullscreen.length; i++) {
+      fullscreen[i].onclick = function () {
+        let j = 0;
+        while (j < fullscreen.length) {
+          fullscreen[j++].className = 'fullscreen';
+        }
+        fullscreen[i].className = 'fullscreen active';
+      }
+    }
+  </script>
+
+  <script>
+
+    function search_click() {
+      var num = 'hello';
+      document.getElementById("demo").innerHTML = num;
+    }
+
+  </script>
+
+  <script>
+    function getVal() {
+      let val1 = document.getElementById('projectId').value;
+      let val2 = document.getElementById('contractId').value;
+      let val3 = document.getElementById('contractorId').value;
+
+      console.log(val1 + val2 + val3);
+    }
+  </script>
+
+
+
+  <script>
+
+    // var x = 50;
+    var x = document.getElementById("logout_val").value;
+    console.log(x);
+
+  </script>
+
+
+  <script>
+    document.getElementById("shipmentType_edit").onchange = function () {
+      var xt = document.getElementById("shipmentType_edit").value;
+      if (xt == "يومي") {
+        document.getElementById("mosana_edit00").style.visibility = "hidden";
+      } else {
+        document.getElementById("mosana_edit00").style.visibility = "visible";
+      };
+    };
+
+  </script>
+
+</body>
+
+</html>

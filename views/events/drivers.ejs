@@ -1,0 +1,1175 @@
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سجل قيد السائقين</title>
+  <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <!--  Flatpickr  -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/themes/dark.css">
+
+
+  <style>
+    /* body{
+      zoom: 90%;
+    } */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 300px 130px 130px 110px 150px 400px 140px 140px ;
+      gap: 5px;
+    }
+
+    .form-grid2 {
+      display: grid;
+      grid-template-columns: 150px 150px 150px 140px 120px;
+      gap: 5px;
+    }
+
+    .filters {
+      margin: 10px 0 10px 0;
+    }
+
+    .export-btns {
+      direction: ltr;
+      position: fixed;
+      left: 10px;
+      margin-top: 40px;
+    }
+
+    .export-btns button {
+      margin-right: 10px;
+    }
+
+    table {
+      zoom: 95%;
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: #f9f9f9;
+    }
+
+    th,
+    td {
+      border: 1px solid #d8d8d8;
+      padding: 12px 8px;
+      text-align: center;
+      /* ← توسيط أفقي */
+      vertical-align: middle;
+      /* ← توسيط رأسي */
+      /* background-color: white; */
+      font-size: 16px;
+    }
+
+    th {
+      background-color: #dbdbdb;
+      color: #333;
+      font-weight: bold;
+    }
+
+
+    tbody tr:hover {
+      background-color: #ececec;
+    }
+
+    .filter-select {
+      width: 100%;
+      padding: 4px;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .edit-btn,
+    .edit-btn2,
+    .edit-btn3 {
+      border: none;
+      cursor: pointer;
+      font-size: 1.3em;
+      vertical-align: middle;
+    }
+
+    .edit-btn {
+      color: black;
+    }
+
+    .edit-btn2 {
+      color: red;
+      padding-right: 10px;
+    }
+
+    .edit-btn3 {
+      color: green;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 20;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.7);
+      /* padding-top: 10%; */
+    }
+
+    .modal-content {
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      margin: 5% auto;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 1600px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+    }
+
+    /* البحث والفلترة أعلى الجدول */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 15px;
+      margin-top: 10px;
+      justify-content: flex-end;
+    }
+
+    .filter-bar input[type="text"],
+    .filter-bar select {
+      padding: 6px 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      min-width: 160px;
+    }
+  </style>
+
+
+
+</head>
+
+<body>
+
+  <div class="navigation">
+    <div class="toggle"></div>
+    <ul>
+
+      <li class="list">
+        <a href="/fleet">
+          <span class="icon"><ion-icon src="/icons/car-outline.svg"></ion-icon></span>
+          <span class="title">السيارات</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/one_car">
+          <span class="icon"><ion-icon src="/icons/document-text-outline.svg"></ion-icon></span>
+          <span class="title">بيانات سيارة</span>
+        </a>
+      </li>
+
+      <li class="list active">
+        <a href="">
+          <span class="icon"><ion-icon src="/icons/man-outline.svg"></ion-icon></span>
+          <span class="title">السائقين</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/fleet_attendance">
+          <span class="icon"><ion-icon src="/icons/finger-print-outline.svg"></ion-icon></span>
+          <span class="title">تمام الإدارة</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/cars_log">
+          <span class="icon"><ion-icon src="/icons/trail-sign-outline.svg"></ion-icon></span>
+          <span class="title">كشف حركة</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/cars_maintenance">
+          <span class="icon"><ion-icon src="/icons/build-outline.svg"></ion-icon></span>
+          <span class="title">الصيانات</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="">
+          <span class="icon"><ion-icon src="/icons/speedometer-outline.svg"></ion-icon></span>
+          <span class="title">التفويل</span>
+        </a>
+      </li>
+
+              <li class="list">
+      <a href="/fleet_accident">
+        <span class="icon"><ion-icon name="train"></ion-icon></span>
+        <span class="title">الحوادث</span>
+      </a>
+    </li>
+
+      <li class="list">
+        <a href="/taeen_drivers">
+          <span class="icon"><ion-icon src="/icons/checkbox-outline.svg"></ion-icon></span>
+          <span class="title">التعيين</span>
+        </a>
+      </li>
+
+      <!-- <li class="list">
+        <a href="/tash_cars">
+          <span class="icon"><ion-icon src="/icons/sync-outline.svg"></ion-icon></span>
+          <span class="title">التشغيل</span>
+        </a>
+      </li> -->
+
+      <li class="list">
+        <a href="/fleet_data_edit">
+          <span class="icon"><ion-icon src="/icons/server.svg"></ion-icon></span>
+          <span class="title">البيانات</span>
+        </a>
+      </li>
+
+
+      <li class="list">
+        <a href="/fleet_dashboard">
+          <span class="icon"><ion-icon src="/icons/grid.svg"></ion-icon></span>
+          <span class="title">Dashboard</span>
+        </a>
+      </li>
+
+       <li class="list">
+      <a href="/cars_alarm">
+        <span class="icon"><ion-icon name="settings-outline"></ion-icon></span>
+        <span class="title">إنذارات</span>
+      </a>
+    </li>
+
+      <li class="list">
+        <form action="/login" class="action_btnn1" method="get">
+          <a href="/login">
+
+            <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+            <span class="title">خروج</span>
+            <input class="textx160" type="number" value="1" id="logout_val" name="logout_val" />
+
+          </a>
+        </form>
+      </li>
+
+    </ul>
+
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <h1>سجل قيد السائقين</h1>
+
+      <div class="headerTitle">
+        <h1 class="h1" style="left: 150px;">
+          <%= user_data.user %>
+        </h1>
+      </div>
+
+      <span class="title" style="left: 150px;">
+
+
+
+        <ion-icon name="person-circle"></ion-icon>
+        <a href="/home" style="text-decoration:none">
+          <ion-icon name="home"></ion-icon>
+        </a>
+
+      </span>
+      <img style=" position: absolute; height: 30px; top: 20px; left: 20px; " src="\logo2.png"
+        style="text-decoration:none">
+
+    </div>
+
+
+    <div class="export-btns" title="Export To Excel">
+      <svg onclick="exportToExcel()" style="position: relative; cursor: pointer;" xmlns="http://www.w3.org/2000/svg"
+        height="40" width="60" viewBox="-343.4625 -532.5 2976.675 3195">
+        <path
+          d="M1437.75 1011.75L532.5 852v1180.393c0 53.907 43.7 97.607 97.607 97.607h1562.036c53.907 0 97.607-43.7 97.607-97.607V1597.5z"
+          fill="#185C37" />
+        <path d="M1437.75 0H630.107C576.2 0 532.5 43.7 532.5 97.607V532.5l905.25 532.5L1917 1224.75 2289.75 1065V532.5z"
+          fill="#21A366" />
+        <path d="M532.5 532.5h905.25V1065H532.5z" fill="#107C41" />
+        <path
+          d="M1180.393 426H532.5v1331.25h647.893c53.834-.175 97.432-43.773 97.607-97.607V523.607c-.175-53.834-43.773-97.432-97.607-97.607z"
+          opacity=".1" />
+        <path
+          d="M1127.143 479.25H532.5V1810.5h594.643c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z"
+          opacity=".2" />
+        <path
+          d="M1127.143 479.25H532.5V1704h594.643c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z"
+          opacity=".2" />
+        <path
+          d="M1073.893 479.25H532.5V1704h541.393c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z"
+          opacity=".2" />
+        <linearGradient gradientTransform="matrix(1 0 0 -1 0 2132)" y2="404.982" x2="967.987" y1="1729.018" x1="203.513"
+          gradientUnits="userSpaceOnUse" id="a">
+          <stop offset="0" stop-color="#18884f" />
+          <stop offset=".5" stop-color="#117e43" />
+          <stop offset="1" stop-color="#0b6631" />
+        </linearGradient>
+        <path
+          d="M97.607 479.25h976.285c53.907 0 97.607 43.7 97.607 97.607v976.285c0 53.907-43.7 97.607-97.607 97.607H97.607C43.7 1650.75 0 1607.05 0 1553.143V576.857c0-53.907 43.7-97.607 97.607-97.607z"
+          fill="url(#a)" />
+        <path
+          d="M302.3 1382.264l205.332-318.169L319.5 747.683h151.336l102.666 202.35c9.479 19.223 15.975 33.494 19.49 42.919h1.331a798.667 798.667 0 0121.3-44.677L725.371 747.79H864.3l-192.925 314.548L869.2 1382.263H721.378L602.79 1160.158a186.298 186.298 0 01-14.164-29.66h-1.757a140.458 140.458 0 01-13.739 28.755l-122.102 223.011z"
+          fill="#FFF" />
+        <path d="M2192.143 0H1437.75v532.5h852V97.607C2289.75 43.7 2246.05 0 2192.143 0z" fill="#33C481" />
+        <path d="M1437.75 1065h852v532.5h-852z" fill="#107C41" />
+      </svg>
+    </div>
+
+    <!-- ✅ فلترة وبحث -->
+    <div class="filters">
+      <input type="text" id="searchName" placeholder="ابحث بالاسم" style="width: 140px;">
+      <input type="text" id="searchCode" placeholder="ابحث بالكود" style="width: 140px;">
+
+      <select id="searchTitle" style="width: 140px;">
+        <option value="">اختر الوظيفة</option>
+      </select>
+
+      <input type="text" id="searchAddress" placeholder="ابحث بالعنوان">
+      <input type="text" id="searchArea" placeholder="ابحث بالمنطقة" style="width: 140px;">
+      <input type="text" id="searchPhone" placeholder="ابحث برقم الموبايل">
+
+      <select id="filterLicense" style="width: 100px;">
+        <option value="">الرخصة</option>
+      </select>
+
+      <select id="filterSpecialization" style="width: 100px;">
+        <option value="">التخصص</option>
+      </select>
+
+      <select id="filterGovernorate" style="width: 140px;">
+        <option value="">المحافظة</option>
+      </select>
+
+      <select id="filterBranch" style="width: 120px;">
+        <option value="">الفرع</option>
+      </select>
+
+      <!-- زر إعادة التعيين -->
+      <button type="button" class="reset" onclick="resetFilters()">
+        <ion-icon name="refresh-outline"></ion-icon>
+      </button>
+
+      <span id="filterCount" style="position: absolute; margin-right:90px; font-size: 40px; font-weight:bold; font-family: mainfonts;">0</span>
+    </div>
+
+
+
+
+    <% function formatDate(date) { if (!date) return "" ; const d=new Date(date); const
+      day=String(d.getUTCDate()).padStart(2, '0' ); const month=String(d.getUTCMonth() + 1).padStart(2, '0' ); const
+      year=d.getUTCFullYear(); return year + '-' + month + '-' + day; } %>
+
+
+      <!-- ✅ الجدول -->
+      <div class="materialdx">
+        <table id="transactionTable">
+          <thead>
+            <tr>
+              <th>م</th>
+              <th>اسم السائق</th>
+              <th>كود الموظف</th>
+              <th>الوظيفة</th>
+              <th>الرخصة</th>
+              <th>تاريخ الرخصة</th>
+              <th>العنوان</th>
+              <th>المنطقة</th>
+              <th>المحافظة</th>
+              <th>رقم الموبايل</th>
+              <th>تاريخ التعيين</th>
+              <th>التخصص</th>
+              <th>الفرع</th>
+              <th>تعديل</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <% let i=0; drivers.forEach(driver=> { %>
+              <tr>
+                <td>
+                  <%= ++i %>
+                </td>
+                <td>
+                  <%= driver.employee_name %>
+                </td>
+                <td>
+                  <%= driver.employee_id %>
+                </td>
+                <td>
+                  <%= driver.employee_title %>
+                </td>
+                <td>
+                  <%= driver.license %>
+                </td>
+                <td>
+                  <%= formatDate(driver.license_date) %>
+                </td>
+                <td>
+                  <%= driver.address %>
+                </td>
+                <td>
+                  <%= driver.area %>
+                </td>
+                <td>
+                  <%= driver.governorate %>
+                </td>
+                <td>
+                  <%= driver.phone %>
+                </td>
+                <td>
+                  <%= formatDate(driver.hiring_date) %>
+                </td>
+                <td>
+                  <%= driver.specialization %>
+                </td>
+                <td>
+                  <%= driver.comp_branch %>
+                </td>
+                <td>
+                  <ion-icon src="/icons/create-outline.svg" class="edit-btn"
+                    onclick="pass_data('<%=driver._id%>', '<%=driver.employee_name%>', '<%=driver.employee_id%>', '<%=driver.employee_title%>', '<%=driver.license%>', '<%=driver.license_date%>', '<%=driver.address%>', '<%=driver.area%>', '<%= driver.governorate %>', '<%= driver.phone %>', '<%= driver.hiring_date %>' , '<%= driver.specialization %>' , '<%= driver.comp_branch %>')">
+                  </ion-icon>
+                </td>
+              </tr>
+              <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+
+      <!-- ✅ سكريبت الفلترة -->
+      <!-- ================== سكريبت الفلترة + حفظ الكاش ================== -->
+<script>
+const searchInputs = {
+  name: document.getElementById("searchName"),
+  code: document.getElementById("searchCode"),
+  title: document.getElementById("searchTitle"),
+  address: document.getElementById("searchAddress"),
+  area: document.getElementById("searchArea"),
+  phone: document.getElementById("searchPhone"),
+  license: document.getElementById("filterLicense"),
+  specialization: document.getElementById("filterSpecialization"),
+  governorate: document.getElementById("filterGovernorate"),
+  branch: document.getElementById("filterBranch"),
+};
+
+// ================== حفظ الفلاتر ==================
+function saveFilters() {
+  const filters = {};
+  Object.keys(searchInputs).forEach(key => {
+    filters[key] = searchInputs[key].value;
+  });
+  localStorage.setItem("driverFilters", JSON.stringify(filters));
+}
+
+// ================== استرجاع الفلاتر ==================
+function restoreFilters() {
+  const saved = JSON.parse(localStorage.getItem("driverFilters"));
+  if (!saved) return;
+  Object.keys(searchInputs).forEach(key => {
+    if (saved[key] !== undefined) searchInputs[key].value = saved[key];
+  });
+}
+
+// ================== فلترة الجدول ==================
+function filterRows() {
+  const rows = document.querySelectorAll("#transactionTable tbody tr");
+  let visibleCount = 0;
+
+  rows.forEach(row => {
+    const cells = row.children;
+
+    const name = cells[1];
+    const code = cells[2];
+    const title = cells[3];
+    const license = cells[4];
+    const address = cells[6];
+    const area = cells[7];
+    const governorate = cells[8];
+    const phone = cells[9];
+    const specialization = cells[11];
+    const branch = cells[12];
+
+    const show =
+      name.textContent.toLowerCase().includes(searchInputs.name.value.toLowerCase()) &&
+      code.textContent.toLowerCase().includes(searchInputs.code.value.toLowerCase()) &&
+      address.textContent.toLowerCase().includes(searchInputs.address.value.toLowerCase()) &&
+      area.textContent.toLowerCase().includes(searchInputs.area.value.toLowerCase()) &&
+      phone.textContent.toLowerCase().includes(searchInputs.phone.value.toLowerCase()) &&
+      (searchInputs.license.value === "" || license.textContent.trim() === searchInputs.license.value) &&
+      (searchInputs.title.value === "" || title.textContent.trim() === searchInputs.title.value) &&
+      (searchInputs.specialization.value === "" || specialization.textContent.trim() === searchInputs.specialization.value) &&
+      (searchInputs.governorate.value === "" || governorate.textContent.trim() === searchInputs.governorate.value) &&
+      (searchInputs.branch.value === "" || branch.textContent.trim() === searchInputs.branch.value);
+
+    row.style.display = show ? "" : "none";
+
+    if (show) visibleCount++;
+  });
+
+  document.getElementById("filterCount").textContent = visibleCount;
+
+  // حفظ الفلاتر بعد تطبيق الفلترة
+  saveFilters();
+}
+
+// ================== إعادة تعيين ==================
+function resetFilters() {
+  Object.values(searchInputs).forEach(input => {
+    if (input.tagName === "SELECT") {
+      input.selectedIndex = 0;
+    } else {
+      input.value = "";
+    }
+  });
+  filterRows(); // إعادة عرض كل الصفوف وتحديث العد
+}
+
+// ================== إضافة أحداث للفلترة ==================
+Object.values(searchInputs).forEach(input => {
+  input.addEventListener("input", filterRows);
+  input.addEventListener("change", filterRows);
+});
+
+// ================== تحميل الصفحة ==================
+window.onload = function() {
+  const rows = document.querySelectorAll("#transactionTable tbody tr");
+
+  const sets = {
+    title: new Set(),
+    license: new Set(),
+    specialization: new Set(),
+    governorate: new Set(),
+    branch: new Set()
+  };
+
+  rows.forEach(row => {
+    sets.title.add(row.children[3].textContent.trim());
+    sets.license.add(row.children[4].textContent.trim());
+    sets.specialization.add(row.children[11].textContent.trim());
+    sets.governorate.add(row.children[8].textContent.trim());
+    sets.branch.add(row.children[12].textContent.trim());
+  });
+
+  function fillSelect(select, set) {
+    set.forEach(val => {
+      const opt = document.createElement("option");
+      opt.value = opt.textContent = val;
+      select.appendChild(opt);
+    });
+  }
+
+  fillSelect(searchInputs.title, sets.title);
+  fillSelect(searchInputs.license, sets.license);
+  fillSelect(searchInputs.specialization, sets.specialization);
+  fillSelect(searchInputs.governorate, sets.governorate);
+  fillSelect(searchInputs.branch, sets.branch);
+
+  restoreFilters(); // استرجاع الفلاتر المخزنة
+  filterRows();    // تطبيق الفلترة بعد الاسترجاع
+};
+</script>
+
+
+
+
+      <div id="editModal" class="modal" style=" padding-right: 80px; padding-left: 10px;">
+        <div class="modal-content" id="modal-content">
+          <span class="close" style="color: #ffffff; visibility: hidden; display: none;">&times;</span>
+          <h2 id="edit_text" style="color: #ffffff; font-weight: lighter;">تعديل بيانات السائق</h2>
+          <!-- <h2 id="delete_text" style="color: #ffffff; font-weight: lighter;">متأكد من حذف السائق ؟</h2> -->
+          <form id="editForm" action="/drivers" class="action_btnn1" method="POST">
+            <input type="text" id="_id_up" name="_id_up" style="display: none;" />
+            <div class="form-contain">
+              <input type="text" name="validation_test" id="validation_test" style="display: none;" value="0" />
+              <input type="text" name="user_name" style="display: none;" value="<%= user_data.user %>" />
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="driver_name_up">اسم السائق</label>
+                  <input type="text" name="driver_name_up" style="width: 300px;" id="driver_name_up"
+                    onfocusout="mainBankValidation_mainBank()" placeholder="اسم السائق" required autocomplete="off" />
+
+                </div>
+
+                <div class="form-group">
+                  <label for="driver_code_up">كود الموظف</label>
+                  <input type="text" id="driver_code_up" name="driver_code_up" style="width: 130px; text-align: center;"
+                    onfocusout="mainBankValidation_fromBranch()" placeholder="كود الموظف" required autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                  <label for="employee_title_up">الوظيفة</label>
+                  <input type="text" id="employee_title_up" name="employee_title_up" style="width: 130px; text-align: center;"
+                    onfocusout="mainBankValidation_fromBranch()" placeholder="الوظيفة" required autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                  <label for="license_up">الرخصة</label>
+                  <select type="text" list="license00_up" id="license_up" name="license_up"
+                    style="width: 110px; text-align: center;" onfocusout="mainBankValidation_toBranch()"
+                    placeholder="الرخصة" required autocomplete="off">
+                    <option value="" disabled selected>أختر</option>
+                    <option value="أولى">أولى</option>
+                    <option value="ثانية">ثانية</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="license_date_up">تاريخ الرخصة</label>
+                  <input type='date' id="license_date_up" name="license_date_up" placeholder="تاريخ الرخصة"
+                    style="text-align: center; font-size: 20px; width: 150px;" required autocomplete="off" />
+
+                </div>
+
+                <div class="form-group">
+                  <label for="address_up">العنوان</label>
+                  <input type="text" name="address_up" id="address_up"
+                    style="text-align: center; font-size: 20px; width: 400px;"
+                    onfocusout="mainBankValidation_teamLeader()" placeholder="العنوان" required autocomplete="off" />
+
+                </div>
+
+                <div class="form-group" id="tarkh" disabled-days="0, 6">
+                  <label for="area_up">المنطقة</label>
+                  <input type="text" list="area00" name="area_up" id="area_up" style=" width: 140px;"
+                    onfocusout="mainBankValidation_mainBank()" placeholder="المنطقة" required autocomplete="off" />
+                  <datalist id="area00">
+                    <option value="">
+
+                    </option>
+
+                  </datalist>
+
+                </div>
+
+
+
+                <div class="form-group" id="farr3" disabled-days="0, 6">
+                  <label for="governorate_up">المحافظة</label>
+                  <input type="text" list="governorate_up00" name="governorate_up" id="governorate_up"
+                    style=" width: 140px;" onfocusout="mainBankValidation_mainBank()" placeholder="المحافظة" required
+                    autocomplete="off" />
+                  <datalist id="governorate_up00">
+                    <% governorates.forEach(governorate=> { %>
+                      <option value="<%= governorate %>">
+                        <%= governorate %>
+                      </option>
+                      <% }) %>
+                  </datalist>
+                </div>
+
+
+                <div class="form-grid2">
+                  <div class="form-group">
+                  <label for="phnoe_up">رقم الموبايل</label>
+                  <input type="text" id="phnoe_up" name="phnoe_up" style="width: 150px; text-align: center;"
+                    onfocusout="mainBankValidation_fromBranch()" placeholder="رقم الموبايل" required autocomplete="off">
+                </div>
+                
+                  <div class="form-group">
+                    <label for="appointment_date_up">تاريخ التعيين</label>
+                    <input type='date' id="appointment_date_up" name="appointment_date_up" placeholder="تاريخ التعيين"
+                      style="text-align: center; font-size: 20px; width: 150px;" required autocomplete="off" />
+
+                  </div>
+
+                  <!-- التخصص -->
+                  <div class="form-group">
+                    <label for="specialization_up">التخصص</label>
+                    <select id="specialization_up" name="specialization_up" style="width: 150px; text-align: center;"
+                      onfocusout="mainBankValidation_fromBranch()" required>
+                      <option value="" disabled selected>أختر</option>
+                      <% specializations.forEach(specialization=> { %>
+                        <option value="<%= specialization %>">
+                          <%= specialization %>
+                        </option>
+                        <% }) %>
+                    </select>
+                  </div>
+                  
+                  <!-- الفرع -->
+                  <div class="form-group" id="tarkh" disabled-days="0, 6">
+                    <label for="branch_up">الفرع</label>
+                    <select name="branch_up" id="branch_up" style="width: 140px; text-align: center;"
+                      onfocusout="mainBankValidation_mainBank()" required>
+                      <option value="" disabled selected>أختر</option>
+                      <% branches.forEach(branche=> { %>
+                        <option value="<%= branche %>">
+                          <%= branche %>
+                        </option>
+                        <% }) %>
+                    </select>
+                  </div>
+
+
+
+                  <div class="submit-button">
+                    <button type="submit" id="sub_one">حفظ</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p id="validationMessage" style="display:none; color:rgb(92, 0, 0);">البنك غير متوفر. يرجى اختيار بنك آخر
+              أو إضافة بنك جديد.</p>
+
+        </div>
+
+        <!-- <button type="submit">حفظ التغييرات</button> -->
+        </form>
+      </div>
+  </div>
+  </div>
+
+
+
+  </div>
+  </div>
+
+
+
+  <script>
+
+    function pass_data(id, employee_name, employee_id, employee_title, license, license_date, address, area, governorate, phone, hiring_date, specialization, comp_branch) {
+      // console.log(id,main_bank,from,to,currency,value,leader,trans_date,type,moh_date);
+      // console.log(new Date(trans_date).toLocaleDateString('sv-SE'));
+      console.log("pass_data");
+      console.log(hiring_date);
+
+      document.getElementById("edit_text").style.display = "block";
+      // document.getElementById("delete_text").style.display = "none";
+      document.getElementById("modal-content").style.backgroundColor = "rgba(255, 255, 255, 0.1)";
+
+      document.getElementById("_id_up").value = id;
+      document.getElementById("driver_name_up").value = employee_name;
+      document.getElementById("driver_code_up").value = employee_id;
+      document.getElementById("employee_title_up").value = employee_title;
+      document.getElementById("license_up").value = license;
+
+      if (license_date) {
+  let license_date2 = new Date(license_date);
+  if (!isNaN(license_date2)) {
+    let formattedDate2 = license_date2.toISOString().split("T")[0];
+    document.getElementById("license_date_up").value = formattedDate2;
+  } else {
+    // التاريخ غير صالح (Invalid Date)
+    document.getElementById("license_date_up").value = ""; // أو اتركه كما هو
+  }
+} else {
+  // license_date كان null أو undefined
+  document.getElementById("license_date_up").value = ""; // أو اتركه فاضي
+}
+
+
+      document.getElementById("address_up").value = address;
+      document.getElementById("area_up").value = area;
+      document.getElementById("governorate_up").value = governorate;
+      document.getElementById("phnoe_up").value = phone;
+      
+      if (hiring_date) {
+  let hiring_date2 = new Date(hiring_date);
+  if (!isNaN(hiring_date2)) {
+    let formattedDate = hiring_date2.toISOString().split("T")[0];
+    document.getElementById("appointment_date_up").value = formattedDate;
+  } else {
+    document.getElementById("appointment_date_up").value = "";
+  }
+} else {
+  document.getElementById("appointment_date_up").value = "";
+}
+
+
+
+      document.getElementById("specialization_up").value = specialization;
+      document.getElementById("branch_up").value = comp_branch;
+
+      document.getElementById("driver_name_up").disabled = true;
+      document.getElementById("driver_code_up").disabled = true;
+      document.getElementById("employee_title_up").disabled = true;
+      document.getElementById("license_up").disabled = false;
+      document.getElementById("license_date_up").disabled = false;
+      document.getElementById("address_up").disabled = true;
+      document.getElementById("area_up").disabled = true;
+      document.getElementById("governorate_up").disabled = true;
+      document.getElementById("phnoe_up").disabled = false;
+      document.getElementById("appointment_date_up").disabled = true;
+      document.getElementById("specialization_up").disabled = false;
+      document.getElementById("branch_up").disabled = false;
+
+      document.getElementById("save_data").style.display = "block";
+      document.getElementById("delete_data").style.display = "none";
+
+    }
+
+
+    var modal = document.getElementById("editModal");
+    var editButtons = document.querySelectorAll("table .edit-btn");
+    editButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        modal.style.display = "block";
+      });
+    });
+    var span = document.querySelector(".modal-content .close");
+    span.onclick = function () {
+      modal.style.display = "none";
+    }
+    window.onclick = function (event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+    document.getElementById("editForm").addEventListener("submit", function (event) {
+      // event.preventDefault();
+      modal.style.display = "none";
+    });
+  </script>
+
+
+  <!-- <script>
+
+
+    function pass_data2(id, car_type, car_code, plate_num, chassis_num, motor_num, joining_date, expiry_date, licens, branch) {
+      // console.log(id,main_bank,from,to,currency,value,leader,trans_date,type,moh_date);
+      // console.log(new Date(trans_date).toLocaleDateString('sv-SE'));
+      console.log("pass_data2");
+      document.getElementById("edit_text").style.display = "none";
+      document.getElementById("delete_text").style.display = "block";
+      document.getElementById("modal-content").style.backgroundColor = "#642323";
+
+      var objSelect1 = document.getElementById("_id_up");
+      objSelect1.value = id;
+
+      var objSelect1 = document.getElementById("cars_type_edit");
+      objSelect1.value = car_type;
+      objSelect1.disabled = true;
+
+      var objSelect2 = document.getElementById("car_code_edit");
+      objSelect2.value = car_code;
+      objSelect2.disabled = true;
+
+      var objSelect3 = document.getElementById("plate_num_edit");
+      objSelect3.value = plate_num;
+      objSelect3.disabled = true;
+
+      var objSelect4 = document.getElementById("chassis_num_edit");
+      objSelect4.value = chassis_num;
+      objSelect4.disabled = true;
+
+      var objSelect5 = document.getElementById("motor_num_edit");
+      objSelect5.value = motor_num;
+      objSelect5.disabled = true;
+
+      var objSelect6 = document.getElementById("joining_date_edit");
+      objSelect6.value = new Date(joining_date).toLocaleDateString('sv-SE');
+      objSelect6.disabled = true;
+
+      var objSelect7 = document.getElementById("expiry_date_edit");
+      objSelect7.value = new Date(expiry_date).toLocaleDateString('sv-SE');
+      objSelect7.disabled = true;
+
+      var objSelect9 = document.getElementById("tarkhees_edit");
+      objSelect9.value = licens;
+      objSelect9.disabled = true;
+
+      var objSelect10 = document.getElementById("company_branches_edit");
+      objSelect10.value = branch;
+      objSelect10.disabled = true;
+
+      var objSelect11 = document.getElementById("deleted_dock");
+      objSelect11.value = 1;
+
+      document.getElementById("delete_data").style.display = "block";
+      document.getElementById("save_data").style.display = "none";
+
+    }
+
+
+    var modal = document.getElementById("editModal");
+    var editButtons = document.querySelectorAll("table .edit-btn2");
+    editButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        modal.style.display = "block";
+      });
+    });
+    var span = document.querySelector(".modal-content .close");
+    span.onclick = function () {
+      modal.style.display = "none";
+    }
+    window.onclick = function (event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+    document.getElementById("editForm").addEventListener("submit", function (event) {
+      // event.preventDefault();
+      modal.style.display = "none";
+    });
+  </script> -->
+
+<!-- ================== تصدير الإكسيل للصفوف المفلترة ================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+<script>
+function exportToExcel() {
+  const table = document.querySelector('#transactionTable');
+
+  // ===== الهيدر (بدون عمود "م" و"تعديل") =====
+  const headers = Array.from(
+    table.querySelectorAll('thead th')
+  )
+    .slice(1, -1) // يشيل أول وآخر عمود
+    .map(th => th.textContent.trim());
+
+  // ===== الصفوف الظاهرة فقط =====
+  const bodyRows = Array.from(table.querySelectorAll('tbody tr'))
+    .filter(row => row.style.display !== 'none');
+
+  const data = [
+    headers, // أول صف هو فلتر
+    ...bodyRows.map(row =>
+      Array.from(row.querySelectorAll('td'))
+        .slice(1, -1) // يشيل أول وآخر عمود
+        .map(td => td.textContent.trim())
+    )
+  ];
+
+  // ===== إنشاء الشيت =====
+  const worksheet = XLSX.utils.aoa_to_sheet(data);
+
+  const lastCol = XLSX.utils.encode_col(headers.length - 1);
+  const lastRow = bodyRows.length + 1;
+
+  /* ✅ تفعيل الفلتر على أول صف */
+  worksheet['!autofilter'] = { ref: `A1:${lastCol}${lastRow}` };
+
+  /* ✅ محاذاة كل الخلايا في المنتصف */
+  Object.keys(worksheet).forEach(cell => {
+    if (cell[0] === '!') return;
+    worksheet[cell].s = {
+      alignment: {
+        horizontal: "center",
+        vertical: "center",
+        wrapText: true
+      }
+    };
+  });
+
+  /* تحسين عرض الأعمدة تلقائي */
+  worksheet['!cols'] = headers.map(h => ({ wch: Math.max(h.length + 2, 15) }));
+
+  // ===== إنشاء الملف =====
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, worksheet, 'السائقين');
+
+  /* ✅ اتجاه الشيت من اليمين لليسار */
+  workbook.Workbook = { Views: [{ RTL: true }] };
+
+  const currentDate = new Date();
+  const dateString =
+    currentDate.getFullYear() + '-' +
+    String(currentDate.getMonth() + 1).padStart(2, '0') + '-' +
+    String(currentDate.getDate()).padStart(2, '0');
+
+  XLSX.writeFile(workbook, `سائقين_${dateString}.xlsx`, { cellStyles: true });
+}
+</script>
+
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var today = new Date();
+      var dateString = today.toISOString().split('T')[0];
+      document.getElementById('shipmentDate').value = dateString;
+      // document.getElementById('deliveryDate').value = dateString;
+
+      var options = { year: 'numeric', month: 'long', day: 'numeric' };
+      var todayString = today.toLocaleDateString('ar-EG', options);
+      document.getElementById('currentDate').textContent = todayString;
+
+      var formElements = document.querySelectorAll('.form-group select, .form-group input');
+      formElements.forEach(function (element, index) {
+        element.addEventListener('change', function () {
+          if (index < formElements.length - 1) {
+            formElements[index + 1].focus();
+          }
+        });
+      });
+
+    });
+
+    $("#shipmentDate").flatpickr({
+      enableTime: false,
+      // dateFormat: "y-m-d",
+      minDate: "today",
+      "disable": [
+        function (date) {
+          return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+        }
+      ],
+      "locale": {
+        "firstDayOfWeek": 0 // set start day of week to Monday
+      }
+    });
+  </script>
+
+  <script>
+
+
+    $("#mohDate").flatpickr({
+      enableTime: false,
+      // dateFormat: "y-m-d",
+      minDate: "today",
+      "disable": [
+        function (date) {
+          return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+        }
+      ],
+      "locale": {
+        "firstDayOfWeek": 0 // set start day of week to Monday
+      }
+    });
+  </script>
+
+  <script>
+    document.getElementById("shipmentType").onchange = function () {
+      var xt = document.getElementById("shipmentType").value;
+      if (xt == "يومي") {
+        document.getElementById("mosana").style.visibility = "hidden";
+      } else {
+        document.getElementById("mosana").style.visibility = "visible";
+      };
+    };
+  </script>
+
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+    let navigation = document.querySelector('.navigation');
+    let toggle = document.querySelector('.toggle');
+    let mains = document.querySelector('.main');
+    toggle.onclick = function () {
+      navigation.classList.toggle('active');
+      mains.classList.toggle('active');
+    }  
+  </script>
+
+
+
+  <script>
+    let list = document.querySelectorAll('.list');
+    for (let i = 0; i < list.length; i++) {
+      list[i].onclick = function () {
+        let j = 0;
+        while (j < list.length) {
+          list[j++].className = 'list';
+        }
+        list[i].className = 'list active';
+      }
+    }
+  </script>
+
+  <script>
+
+    var elem = document.documentElement;
+    function openFullscreen() {
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.webkitRequestFullscreen) { /* Safari */
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) { /* IE11 */
+        elem.msRequestFullscreen();
+      }
+    }
+
+    function closeFullscreen() {
+      if (document.exitFullscreen) {
+
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) { /* Safari */
+        document.webkitExitFullscreen();
+      } else if (document.msExitFullscreen) { /* IE11 */
+        document.msExitFullscreen();
+      }
+    }
+  </script>
+
+  <script>
+
+    let fullscreen = document.querySelectorAll('.fullscreen');
+    for (let i = 0; i < fullscreen.length; i++) {
+      fullscreen[i].onclick = function () {
+        let j = 0;
+        while (j < fullscreen.length) {
+          fullscreen[j++].className = 'fullscreen';
+        }
+        fullscreen[i].className = 'fullscreen active';
+      }
+    }
+  </script>
+
+  <script>
+
+    function search_click() {
+      var num = 'hello';
+      document.getElementById("demo").innerHTML = num;
+    }
+
+  </script>
+
+  <script>
+    function getVal() {
+      let val1 = document.getElementById('projectId').value;
+      let val2 = document.getElementById('contractId').value;
+      let val3 = document.getElementById('contractorId').value;
+
+      console.log(val1 + val2 + val3);
+    }
+  </script>
+
+
+
+  <script>
+
+    // var x = 50;
+    var x = document.getElementById("logout_val").value;
+    console.log(x);
+
+  </script>
+
+
+  <script>
+    document.getElementById("shipmentType_edit").onchange = function () {
+      var xt = document.getElementById("shipmentType_edit").value;
+      if (xt == "يومي") {
+        document.getElementById("mosana_edit00").style.visibility = "hidden";
+      } else {
+        document.getElementById("mosana_edit00").style.visibility = "visible";
+      };
+    };
+
+  </script>
+
+</body>
+
+</html>

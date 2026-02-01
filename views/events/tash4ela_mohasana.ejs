@@ -1,0 +1,1227 @@
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>توزيع المحصنات</title>
+  <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+      <!--  Flatpickr  -->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/themes/dark.css">
+    
+
+  <style>
+    #vault_header {
+      font-family: mainfonts;
+    }
+  
+    .area-footer {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 8px;
+      padding: 6px;
+      background: #f7f7f7;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #333;
+    }
+  
+    .area-footer .counter {
+      font-weight: bold;
+    }
+  
+    .trans_card {
+      position: relative;
+      background-color: white;
+      border: 1px solid #5e0000;
+      border-radius: 12px;
+      padding: 0px 10px;
+      margin-bottom: 5px;
+      font-family: mainfonts;
+      color: #333;
+      cursor: grab;
+    }
+  
+    .trans_card:active {
+      cursor: grabbing;
+    }
+  
+    .trans_card:hover {
+      background-color: #ffffff;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+  
+    .trans_card h3 {
+      margin-bottom: 5px;
+      font-size: 16px;
+      color: #000000;
+    }
+  
+    .trans_card h2 {
+      margin: 0;
+      font-size: 16px;
+      color: #741414;
+    }
+  
+    
+/* مربع الهفر */
+.hover-box {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #464646;
+  color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  min-width: 220px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+  display: none;
+  z-index: 100;
+  font-size: 14px;
+}
+
+/* يظهر عند الهفر */
+.trans_card:hover .hover-box {
+  display: block;
+}
+
+/* تنسيق داخلي */
+.hover-box h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.hover-box .field {
+  margin: 4px 0;
+}
+
+.hover-box .egypt {
+  color: #4caf50;
+}
+
+.hover-box .others {
+  color: #ff9800;
+}
+
+.hover-box .fields {
+  /* margin-top: 6px; */
+  border-top: 1px solid #444;
+  /* padding-top: 6px; */
+}
+
+    .line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+  
+    .fields {
+      display: flex;
+      justify-content: space-between;
+      /* gap: 8px; */
+      flex-wrap: wrap;
+      /* margin-top: 6px; */
+    }
+  
+    .field {
+      /* background: #f3f6fb; */
+      
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+  
+    .field.egypt {
+      background: #e8f7e8;
+      color: #006400;
+      font-weight: bold;
+      margin: 6px 0;
+      padding: 4px 6px;
+    }
+  
+    .field.others {
+      background: #fef7e6;
+      color: #7a4e00;
+      margin: 6px 0;
+      font-weight: bold;
+      padding: 4px 6px;
+    }
+  
+    /* ==================== */
+  
+    input {
+      padding: 10px;
+      font-size: 25px;
+      height: 60px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-family: mainfonts;
+      width: 270px;
+      text-align: center;
+    }
+  
+    .form-grid {
+      display: grid;
+      grid-template-columns: 200px 200px 200px 100px 190px 200px 170px 150px 170px 100px;
+      gap: 10px;
+    }
+  
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+  
+    th,
+    td {
+      border: 1px solid #d8d8d8;
+      padding: 8px;
+      text-align: right;
+      background-color: transparent;
+    }
+  
+    th {
+      background-color: #ffffff;
+    }
+  
+    .export-btns {
+      margin-top: 20px;
+    }
+  
+    .export-btns button {
+      margin-right: 10px;
+    }
+  
+    .edit-btn {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 16px;
+      margin: 2px 2px;
+      cursor: pointer;
+    }
+  
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgb(0, 0, 0);
+      background-color: rgba(0, 0, 0, 0.7);
+      padding-top: 10%;
+    }
+  
+    .modal-content {
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      margin: 5% auto;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 99%;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+  
+    }
+  
+    .filter-select {
+      width: 100%;
+    }
+  
+  
+  
+  
+  
+  
+  
+  
+    .cardddds {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+  
+    .incardsss {
+      display: flex;
+      flex-direction: column;
+      /* align-items: center; */
+      padding-top: 20px;
+      max-height: 84%;
+    }
+  
+    
+.incardsss-content {
+  /* هنا تعمل Scroll */
+  overflow-y: auto;
+  max-height: 10%;
+}
+
+    .maincards {
+      display: flex;
+      flex-wrap: wrap;
+      /* Allow wrapping */
+      gap: 20px;
+      margin-bottom: 20px;
+      /* justify-content: center;  */
+  
+    }
+  
+    .area {
+      background-color: #fff;
+      /* border-radius: 10px; */
+      padding: 20px;
+      width: 320px;
+      min-height: 300px;
+      display: inline-block;
+      margin-right: 10px;
+  
+      border: 2px solid #323232;
+      box-shadow: 4px 4px #323232;
+      border-radius: 5px;
+  
+  
+    }
+  
+    .tasks {
+      background-color: #eef6ff;
+      border: 1px dashed #007BFF;
+      min-height: 100px;
+      padding: 10px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+    }
+  
+    .tasks,
+    .vault_trans {
+      border: 1px dashed transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+  
+    .tasks.drag-over,
+    .vault_trans.drag-over {
+      border-color: #007BFF;
+      background-color: #e3f2ff;
+    }
+  
+    .task {
+      background-color: white;
+      border: 1px solid #007BFF;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      cursor: grab;
+      text-align: center;
+    }
+  
+    .task:hover {
+      background-color: #cce5ff;
+    }
+  
+    .headers-wrapper {
+      display: grid;
+      /* تخلي العناصر جنب بعض */
+      gap: 10px;
+      /* مسافة بين العناصر */
+      justify-content: center;
+      /* لو عايزهم في النص */
+      grid-template-columns: 60px 210px;
+      /* margin-top: 10px; */
+      /* margin-bottom: 10px; */
+  font-family: mainfonts;
+    }
+
+    .headers-wrapper3 {
+      display: grid;
+      /* تخلي العناصر جنب بعض */
+      gap: 5px;
+      /* مسافة بين العناصر */
+      justify-content: center;
+      /* لو عايزهم في النص */
+      grid-template-columns: 30px 30px 210px ;
+      /* margin-top: 10px; */
+      margin-bottom: 10px;
+  
+    }
+
+        .headers-wrapper2 {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      background: #333;
+      border-radius: 6px;
+      font-size: 16px;
+      color: #ffffff;
+      font-family: mainfonts;
+      font-weight: bold;
+    }
+
+    
+  
+    .headerr {
+      background-color: #232564;
+      color: white;
+      padding-bottom: 5px;
+      border-radius: 5px;
+      text-align: center;
+      font-size: 20px;
+    }
+  
+    .leader {
+      /* padding: 10px; */
+      
+      font-size: 20px;
+      /* height: 40px; */
+      border: 1px transparent;
+      border-radius: 10px;
+      font-family: mainfonts;
+      /* width: 250px; */
+      text-align: center;
+    }
+  
+    .leader.icon {
+      padding-top: 5px;
+      padding-right: 5px;
+    }
+    .add-area-btn {
+      padding: 10px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      /* Circular button */
+      cursor: pointer;
+      position: relative;
+      /* Needed for positioning the "+" icon */
+      width: 50px;
+      /* Set a width */
+      height: 50px;
+      /* Set a height */
+      display: flex;
+      /* Use flexbox to center the "+" icon */
+      justify-content: center;
+      align-items: center;
+    }
+  
+    .add-area-btn:before {
+  
+      position: absolute;
+      left: 15px;
+      /* Position it to the left */
+      font-size: 20px;
+      /* Adjust the size of the "+" */
+    }
+  
+    .add-area-btn:hover {
+      background-color: #0056b3;
+    }
+  
+    /* Modal styles */
+    .modal {
+      display: none;
+      /* Hidden by default */
+      position: fixed;
+      /* Stay in place */
+      z-index: 1000;
+      /* Sit on top */
+      left: 0;
+      top: 0;
+      width: 100%;
+      /* Full width */
+      height: 100%;
+      /* Full height */
+      overflow: auto;
+      /* Enable scroll if needed */
+      background-color: rgba(0, 0, 0, 0.4);
+      /* Black w/ opacity */
+    }
+  
+    .modal-content {
+      background-color: #fefefe;
+      margin: 15% auto;
+      /* 15% from the top and centered */
+      padding: 10px;
+      /* Smaller padding */
+      border: 1px solid #888;
+      width: 300px;
+      /* Smaller width */
+      border-radius: 5px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+  
+    .modal h2 {
+      font-size: 18px;
+      /* Smaller font size for the header */
+      margin-bottom: 10px;
+      /* Smaller margin */
+    }
+  
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+    }
+  
+    .close:hover,
+    .close:focus {
+      color: black;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  
+    #areaName {
+      width: 100%;
+      padding: 5px;
+      /* Smaller padding */
+      margin-bottom: 10px;
+      /* Smaller margin */
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+  
+    .modal button {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      /* Smaller button padding */
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  
+    .modal button:hover {
+      background-color: #0056b3;
+    }
+  
+    .add-more-area-in-the-same-card {
+      display: inline-block;
+      background-color: #c5c6dd;
+      color: #000000;
+      padding: 5px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 20px;
+      text-align: center;
+      width: 30px;
+      height: 30px;
+      line-height: 20px;
+      margin-right: 240px;
+      margin-top: -45;
+    }
+  
+    .remove-area {
+      color: red;
+      cursor: pointer;
+      font-size: 20px;
+      margin-left: 10px;
+    }
+  </style>
+  
+  <!-- <link rel="stylesheet" href="bootstrap/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/custom.css"> -->
+  <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"> -->
+</head>
+<body>
+
+ <div class="navigation">
+    <div class="toggle"></div>
+    <div class="fullscreen">
+      <i class="sicon" onclick="openFullscreen();"><ion-icon name="resize-outline"></ion-icon></i>
+    </div>
+    <div class="fullscreen">
+      <i class="sicon" onclick="closeFullscreen();"><ion-icon name="close-circle-outline"></ion-icon></i>
+    </div>
+    <ul>
+      <li class="list">
+        <a href="/main_ops">
+          <span class="icon"><ion-icon name="swap-horizontal-outline"></ion-icon></span>
+          <span class="title">يومي</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/mohsana">
+          <span class="icon"><ion-icon name="archive-outline"></ion-icon></span>
+          <span class="title">المحصنات</span>
+        </a>
+      </li>
+
+
+      <li class="list">
+        <a href="/tashghela">
+          <span class="icon"><ion-icon name="git-compare-outline"></ion-icon></span>
+          <span class="title">التشغيلة </span>
+        </a>
+      </li>
+
+      <li class="list active">
+        <a href="">
+          <span class="icon"><ion-icon name="expand-outline"></ion-icon></span>
+          <span class="title">توزيع محصنات </span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/requirement">
+          <span class="icon"><ion-icon name="person-circle-outline"></ion-icon></span>
+          <span class="title">مهمات</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/ops_report">
+          <span class="icon"><ion-icon name="podium-outline"></ion-icon></span>
+          <span class="title">تقرير البنوك</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/ops_bank_report">
+          <span class="icon"><ion-icon name="podium-outline"></ion-icon></span>
+          <span class="title">تقرير القادة</span>
+        </a>
+      </li>
+
+
+      <li class="list">
+        <a href="/data_edit">
+          <span class="icon"><ion-icon name="server-outline"></ion-icon></span>
+          <span class="title">البيانات</span>
+        </a>
+      </li>
+      <!-- 
+    <li class="list">
+      <a href="/settings">
+        <span class="icon"><ion-icon name="settings-outline"></ion-icon></span>
+        <span class="title">الإعدادات</span>
+      </a>
+    </li> -->
+
+      <li class="list">
+        <form action="/login" class="action_btnn1" method="get">
+          <a href="/login">
+
+            <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+            <span class="title">خروج</span>
+            <input class="textx160" type="number" value="1" id="logout_val" name="logout_val" />
+
+          </a>
+        </form>
+      </li>
+
+    </ul>
+
+  </div>
+
+<div class="main">
+<div class="header">
+  <h1>توزيع المحصنات - عن يوم <span id="currentDate" style="color: yellow;"></span></h1>
+
+  <div class="headerTitle" >
+    <h1 class="h1" style="left: 150px;"><%= user_data.user %></h1>
+  </div>
+
+  <span class="title" style="left: 150px;">
+
+    
+
+    <ion-icon name="person-circle"></ion-icon>
+    <a href="/home" style="text-decoration:none">
+    <ion-icon name="home"></ion-icon>
+  </a>
+  
+  </span>
+  <img style=" position: absolute; height: 30px; top: 20px; left: 20px; " src="\logo2.png" style="text-decoration:none">
+  
+</div>
+
+<br>
+
+<form name="tash4ela_mohasana" id="tash4ela_mohasana" action="/tash4ela_mohasana" class="action_btnn105" method="POST">
+
+  <div style="position: absolute;   display: flex; gap: 10px; align-items: center;">
+
+    <div style=" position: fixed; margin-top: 90px; margin-right: 10px;">
+      <input type='date' id="date_up" name="date_up" placeholder="التاريخ" value="<%= dateUppx %>"
+        style="text-align: center; font-size: 20px; width: 170px;" required autocomplete="off" />
+
+    </div>
+  </div>
+
+
+  <input type="hidden" name="tableData" id="tableDataInput">
+  <div class="submit-button" style="position: fixed; left: 40px; top: 50px;">
+    <button type="submit" class="submit_form_1" id="sub_one1">حــفــظ</button>
+  </div>
+
+
+</form>
+
+<!-- القائمة الجانبية (Vault) -->
+<div class="vault_trans" 
+     style="position: fixed; width: 270px; bottom: 20px; left: 10px; top: 150px; background-color: #ecd0d0; padding: 10px; overflow-y: auto; border-radius: 8px;"
+     ondrop="drop(event)" 
+     ondragover="allowDrop(event)">
+  
+  <!-- العنوان -->
+  <div id="vault_header" 
+       style="font-weight: bold; font-size: 16px; margin-bottom: 10px; text-align: center; color:#000000;">
+    عدد المحصنات (0)
+  </div>
+
+  <!-- فلتر المناطق -->
+<div style="margin: 5px 0; text-align: center;">
+  <select id="areaFilter" style="width: 90%; padding: 5px; border-radius: 6px;">
+    <option value="">عرض كل المناطق</option>
+  </select>
+</div>
+
+<!-- فلتر الفروع (بحث بالكتابة) -->
+<div style=" text-align: center;">
+  <input 
+    type="text"
+    id="branchFilter"
+    placeholder="ابحث باسم الفرع..."
+    style="width: 90%; padding: 0px; border-radius: 6px; height: 35px; margin-bottom: 10px; border: 1px solid #ccc; font-size: 20px;" 
+  />
+</div>
+
+  <!-- الكروت هتترمي هنا -->
+  <div id="vault_cards"></div>
+</div>
+
+
+
+<!-- أماكن الاسقاط -->
+<div class="cardddds" style="margin-top: 70px; margin-left: 280px; background-color: #d0ecd2; border-radius: 8px;">
+  <div class="incardsss">
+    <div class="incardsss-content">
+    <div class="maincards" id="container">
+
+
+<!-- Predefined Area 1 -->
+<% mohsanat.forEach((item, index) => { %>
+  <div class="area">
+
+    <!-- الرأس -->
+    <div class="headers-wrapper">
+      <div class="headerr"><%= item.car_num %></div>
+      <div class="headerr"><%= item.direction %></div>
+    </div>
+
+    <!-- بيانات القائد -->
+    <div class="headers-wrapper3">
+      <div class="leader icon"><img src="pack.png" width="25" height="25" /></div>
+      <div class="leader num">
+        <%= index + 1 %>
+      </div>
+      <div class="leader" data-fullname="<%= item.leader %>">
+        <%= item.leader ? item.leader.split(" ").slice(0, 3).join(" ") : "" %>
+    </div>
+
+    </div>
+
+    <!-- العدادات -->
+    <div class="headers-wrapper2">
+      <div class="counter bags">0</div>
+      <div class="counter cartoons">0</div>
+      <div class="counter boxes">0</div>
+    </div>
+
+    <!-- منطقة الكروت -->
+    <div class="tasks" ondrop="drop(event)" ondragover="allowDrop(event)">
+      <!-- الكروت هتترمي هنا -->
+    </div>
+
+  </div>
+<% }) %>
+
+
+
+    </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  const transaction_data = <%- JSON.stringify(transaction_data) %>;
+  const vaultCards = document.getElementById('vault_cards');
+  const vaultHeader = document.getElementById('vault_header');
+
+  // تحديث عداد Vault
+  function updateVaultCount() {
+  const count = Array.from(vaultCards.querySelectorAll('.trans_card'))
+    .filter(card => card.style.display !== "none").length;
+
+  vaultHeader.textContent = `عدد المحصنات (${count})`;
+}
+
+
+  // تحديث عداد كل Area + Counters
+  function updateAllAreasCount() {
+  document.querySelectorAll('.area').forEach(areaEl => {
+    const tasks = areaEl.querySelector('.tasks');
+    const cards = tasks.querySelectorAll('.trans_card');
+    
+    // عداد المحصنات
+    const numBox = areaEl.querySelector('.leader.num');
+    if (numBox) numBox.textContent = cards.length;
+
+    // Counters (حقائب - كراتين - صناديق)
+    let totalBags = 0, totalCartoons = 0, totalBoxes = 0;
+    cards.forEach(card => {
+      totalBags += parseInt(card.dataset.bag) || 0;
+      totalCartoons += parseInt(card.dataset.cartoon) || 0;
+      totalBoxes += parseInt(card.dataset.box) || 0;
+    });
+
+    areaEl.querySelector('.counter.bags').textContent = `${totalBags} حقيبة`;
+    areaEl.querySelector('.counter.cartoons').textContent = `${totalCartoons} كارتونة`;
+    areaEl.querySelector('.counter.boxes').textContent = `${totalBoxes} صندوق`;
+  });
+}
+
+
+  // إنشاء الكروت
+  transaction_data.forEach((item, idx) => {
+  const card = document.createElement('div');
+  card.className = 'trans_card';
+  card.draggable = true;
+  card.id = "trans_" + idx;
+  card.dataset.id = item._id; // 👈 مهم جدًا
+  card.dataset.bag = item.bag;
+  card.dataset.cartoon = item.cartoon;
+  card.dataset.box = item.box;
+  card.dataset.carNum2 = item.car_num2 || ""; // 👈 نضيف car_num2 اللي جاي من الداتا
+  card.dataset.area = item.area;
+  card.ondragstart = drag;
+
+  console.log("AREA:", item.area);
+  // تجميع العملات (زي ما عندك)
+  let egyptValue = 0, otherValue = 0;
+  if (item.currencies && item.values) {
+    item.currencies.forEach((cur, i) => {
+      let val = parseFloat(item.values[i]) || 0;
+      if (cur === "مصري") egyptValue += val;
+      else otherValue += val;
+    });
+  }
+  const egyptFormatted = egyptValue > 0 ? egyptValue.toLocaleString('en-US') + " مصري" : "";
+  const otherFormatted = otherValue > 0 ? otherValue.toLocaleString('en-US') + " عملات" : "";
+
+card.innerHTML = `
+  <div class="line">
+    <h3>${card.dataset.toName = item.to_name || ""}</h3>
+    <h3>${item.sec_bank}</h3>
+  </div>
+
+  <div class="hover-box">
+    <div class="line">
+      <h3 style="color: #fff;">${item.sec_bank}</h3>
+    </div>
+
+    <div class="line">
+      <h3 style="color: #fff;">${card.dataset.toName = item.to_name || ""}</h3>
+      <h2 style="color: #d4b005;">${item.area}</h2>
+    </div>
+
+    ${egyptValue > 0 ? `<div class="field egypt">${egyptFormatted}</div>` : ""}
+    ${otherValue > 0 ? `<div class="field others">${otherFormatted}</div>` : ""}
+
+    <div class="fields">
+      <div class="field"><b>${item.bag}</b> حقيبة</div>
+      <div class="field"><b>${item.cartoon}</b> كارتونة</div>
+      <div class="field"><b>${item.box}</b> صندوق</div>
+    </div>
+  </div>
+`;
+
+
+  // <h2>${item.area}</h2>
+  // <div class="line"><h3>${item.sec_bank}</h3></div>
+    // ${egyptValue > 0 ? `<div class="field egypt">${egyptFormatted}</div>` : ""}
+    // ${otherValue > 0 ? `<div class="field others">${otherFormatted}</div>` : ""}
+
+    //     <div class="fields">
+    //   <div class="field"><span style="font-weight: bold;">${item.bag}</span> حقيبة</div>
+    //   <div class="field"><span style="font-weight: bold;">${item.cartoon}</span> كارتونة</div>
+    //   <div class="field"><span style="font-weight: bold;">${item.box}</span> صندوق</div>
+    // </div>
+
+  // نضيف الكارت مبدئياً في Vault
+  vaultCards.appendChild(card);
+});
+
+  // أول تحديث
+  updateVaultCount();
+  updateAllAreasCount();
+
+  // 🧲 توزيع تلقائي للكروت حسب car_num2
+function autoAssignCards() {
+  const allCards = document.querySelectorAll('.trans_card');
+  allCards.forEach(card => {
+    const carNum2 = card.dataset.carNum2?.trim();
+    if (carNum2 && carNum2 !== "null") {
+      // دور على الـ area اللي رقم عربيتها يساوي carNum2
+      const targetArea = Array.from(document.querySelectorAll('.area')).find(area => {
+        const carNum = area.querySelector('.headers-wrapper .headerr:first-child')?.innerText.trim();
+        return carNum === carNum2;
+      });
+
+      // لو لقينا المنطقة ننقل الكارت إليها
+      if (targetArea) {
+        const tasksDiv = targetArea.querySelector('.tasks');
+        tasksDiv.appendChild(card);
+      }
+    }
+  });
+
+  
+  // بعد التوزيع نحدّث العدادات
+  updateVaultCount();
+  updateAllAreasCount();
+}
+
+
+// 🧭 استدعاء التوزيع التلقائي بعد ما الكروت تتبني
+autoAssignCards();
+fillAreaFilter();
+
+
+  // Drag & Drop
+  function allowDrop(ev) {
+    ev.preventDefault();
+    ev.currentTarget.classList.add("drag-over");
+  }
+
+  function drag(ev) {
+    ev.dataTransfer.setData("text", ev.target.id);
+  }
+
+  function drop(ev) {
+    ev.preventDefault();
+    ev.currentTarget.classList.remove("drag-over");
+    const data = ev.dataTransfer.getData("text");
+    const el = document.getElementById(data);
+
+    if (el) {
+      if (ev.currentTarget.querySelector('#vault_cards')) {
+        // رجع للـ Vault
+        ev.currentTarget.querySelector('#vault_cards').appendChild(el);
+      } else {
+        // رميته في Area
+        ev.currentTarget.appendChild(el);
+      }
+      // نحدث كل العدادات
+      updateVaultCount();
+      updateAllAreasCount();
+    }
+  }
+  
+</script>
+ 
+<script>
+function fillAreaFilter() {
+  const filter = document.getElementById("areaFilter");
+  const areas = new Set();
+
+  // تفريغ الفلتر
+  filter.innerHTML = `<option value="">عرض كل المناطق</option>`;
+
+  document.querySelectorAll('.trans_card').forEach(card => {
+    if (card.dataset.area) {
+      areas.add(card.dataset.area.trim());
+    }
+  });
+
+  // ترتيب أبجدي (اختياري)
+  [...areas].sort().forEach(area => {
+    const opt = document.createElement("option");
+    opt.value = area;
+    opt.textContent = area;
+    filter.appendChild(opt);
+  });
+}
+</script>
+
+
+<script>
+let selectedAreaFilter = "";
+let toNameFilter = "";
+</script>
+
+<script>
+document.getElementById("areaFilter").addEventListener("change", function () {
+  selectedAreaFilter = this.value.toLowerCase();
+  applyAllFilters();
+});
+</script>
+
+<script>
+document.getElementById("branchFilter").addEventListener("input", function () {
+  toNameFilter = this.value.toLowerCase();
+  applyAllFilters();
+});
+</script>
+
+<script>
+function applyAllFilters() {
+
+  /* =========================
+     1️⃣ فلترة كروت الـ Vault فقط
+  ==========================*/
+  document.querySelectorAll("#vault_cards .trans_card").forEach(card => {
+    const cardArea = (card.dataset.area || "").toLowerCase();
+    const toName = (card.dataset.toName || "").toLowerCase();
+
+    const areaMatch =
+      !selectedAreaFilter || cardArea.includes(selectedAreaFilter);
+
+    const toNameMatch =
+      !toNameFilter || toName.includes(toNameFilter);
+
+    card.style.display = (areaMatch && toNameMatch) ? "block" : "none";
+  });
+
+  /* =========================
+     2️⃣ السيارات (Areas)
+        ← فلترة بالمنطقة فقط
+        ← بدون لمس كروت اليمين
+  ==========================*/
+  document.querySelectorAll(".area").forEach(area => {
+    const direction =
+      area.querySelector(".headers-wrapper .headerr:nth-child(2)")
+        ?.innerText.toLowerCase() || "";
+
+    if (!selectedAreaFilter || direction.includes(selectedAreaFilter)) {
+      area.style.display = "block";
+    } else {
+      area.style.display = "none";
+    }
+  });
+
+  /* =========================
+     3️⃣ تحديث عداد Vault فقط
+  ==========================*/
+  updateVaultCount();
+}
+</script>
+
+
+
+
+
+
+
+
+
+<!-- سكريبت تعديل بيانات الشحنات حسب المناطق -->
+ <script>
+document.getElementById('tash4ela_mohasana').addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const allCards = document.querySelectorAll('.trans_card');
+  const dataToSend = [];
+
+  allCards.forEach(card => {
+    const id = card.dataset.id || card.id.replace("trans_", "");
+    let car_num = "";
+    let leader_name = "";
+
+    // نعرف هل الكارت جوه area؟
+    const parentArea = card.closest('.area');
+    if (parentArea) {
+      car_num = parentArea.querySelector('.headers-wrapper .headerr:first-child')?.innerText.trim() || "";
+      // 👇 هنا نجيب الاسم الكامل من الـ data attribute
+      const leaderEl = parentArea.querySelector('.headers-wrapper3 .leader:last-child');
+      leader_name = leaderEl?.dataset.fullname?.trim() || leaderEl?.innerText.trim() || "";
+    }
+
+    dataToSend.push({ id, car_num, leader_name });
+  });
+
+  // نحطها في input مخفي
+  document.getElementById('tableDataInput').value = JSON.stringify(dataToSend);
+
+  // نكمل الإرسال
+  e.target.submit();
+});
+
+</script>
+
+
+</div>
+
+
+</div>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<script>
+  let navigation = document.querySelector('.navigation');
+  let toggle = document.querySelector('.toggle');
+  let mains = document.querySelector('.main');
+  toggle.onclick = function (){
+    navigation.classList.toggle('active');
+    mains.classList.toggle('active');
+  }  
+</script>
+
+
+
+<script>
+  let list = document.querySelectorAll('.list');
+  for (let i=0; i<list.length; i++){
+    list[i].onclick = function(){
+      let j = 0;
+      while(j < list.length){
+        list[j++].className = 'list';
+      }
+      list[i].className = 'list active';
+    }
+  }
+</script>
+
+<script>
+
+  var elem = document.documentElement;
+  function openFullscreen() {
+    if (elem.requestFullscreen) {
+      elem.requestFullscreen();
+    } else if (elem.webkitRequestFullscreen) { /* Safari */
+      elem.webkitRequestFullscreen();
+    } else if (elem.msRequestFullscreen) { /* IE11 */
+      elem.msRequestFullscreen();
+    }
+  }
+  
+  function closeFullscreen() {
+    if (document.exitFullscreen) {
+    
+      document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) { /* Safari */
+      document.webkitExitFullscreen();
+    } else if (document.msExitFullscreen) { /* IE11 */
+      document.msExitFullscreen();
+    }
+  }
+  </script>
+
+<script>
+  
+  let fullscreen = document.querySelectorAll('.fullscreen');
+  for (let i=0; i<fullscreen.length; i++){
+    fullscreen[i].onclick = function(){
+      let j = 0;
+      while(j < fullscreen.length){
+        fullscreen[j++].className = 'fullscreen';
+      }
+      fullscreen[i].className = 'fullscreen active';
+    }
+  }
+</script>
+
+<script>
+
+  function search_click(){
+    var num = 'hello';
+  document.getElementById("demo").innerHTML = num;
+  }
+
+</script>
+
+
+<script>
+
+// var x = 50;
+var x = document.getElementById("logout_val").value;
+console.log(x);
+
+</script>
+
+  <!-- ======================================================================== -->
+  <!-- ================================  طباعة ================================ -->
+  <!-- ======================================================================== -->
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var today = new Date(`<%= dateUppx %>`);
+    // today.setDate(today.getDate() + 1); // خليه بكرة
+
+    var dateString = today.toISOString().split('T')[0];
+    document.getElementById('date_up').value = dateString; // ✨ استخدم القيمة مباشرة
+
+    var options = { year: 'numeric', month: 'long', day: 'numeric' };
+    var todayString = today.toLocaleDateString('ar-EG', options);
+    document.getElementById('currentDate').textContent = todayString;
+
+    var formElements = document.querySelectorAll('.form-group select, .form-group input');
+    formElements.forEach(function (element, index) {
+      element.addEventListener('change', function () {
+        if (index < formElements.length - 1) {
+          formElements[index + 1].focus();
+        }
+      });
+    });
+
+    // Flatpickr هيقرأ القيمة اللي جوه input تلقائيًا
+    flatpickr("#date_up", {
+      enableTime: false,
+      // dateFormat: "y-m-d",
+      // minDate: "today",
+      // "disable": [
+      //   function (date) {
+      //     return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+      //   }
+      // ],
+      locale: {
+        firstDayOfWeek: 0
+      }
+    });
+  });
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const dateInput = document.getElementById("date_up");
+
+      dateInput.addEventListener("change", function () {
+        const selectedDate = this.value;
+        if (selectedDate) {
+          // إعادة تحميل الصفحة مع التاريخ في GET
+          window.location.href = `/tash4ela_mohasana?date_up=${selectedDate}`;
+        }
+      });
+    });
+  </script>
+
+<script>
+window.onload = function() {
+    fillAreaFilter();
+};
+</script>
+
+
+</body>
+</html>

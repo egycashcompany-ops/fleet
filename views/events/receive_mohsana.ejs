@@ -1,0 +1,4052 @@
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إستلام محصنات</title>
+  <link rel="icon" type="image/svg+xml" href="swap-horizontal-outline.svg">
+  <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <!--  Flatpickr  -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/themes/dark.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+
+  <style>
+    .hover-highlight {
+      background-color: #e6e6e6 !important;
+      /* Light cyan */
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 200px 200px 200px 150px 100px 190px 200px 170px 150px auto;
+      gap: 10px;
+    }
+
+    .form-grid2 {
+      display: grid;
+      grid-template-columns: 1300px 170px 160px auto;
+      gap: 10px;
+    }
+
+    .form-grid-x {
+      display: grid;
+      grid-template-columns: 250px 170px 170px 170px;
+      gap: 10px;
+      font-size: 18px;
+  font-family: mainfonts;
+  font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      direction: rtl;
+      text-align: right;
+      table-layout: auto;
+      border-spacing: 0;
+    }
+
+    .table-container {
+      max-height: 500px;
+      /* Adjust height as needed */
+      overflow-y: auto;
+      direction: rtl;
+      /* Optional: sets Right-To-Left layout */
+    }
+
+
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background-color: #d1d1d1;
+      z-index: 2;
+      border-bottom: 2px solid #ccc;
+      border-top: 2px solid #ccc;
+      box-shadow: inset 0 0px 0 #ccc;
+      /* Fix border visual at bottom */
+      text-align: center;
+      height: 60px;
+    }
+
+    td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+      background-color: transparent;
+    }
+
+    .filter-select {
+      margin-top: 5px;
+      width: 90%;
+    }
+
+    .export-btns {
+      direction: ltr;
+    }
+
+    .export-btns button {
+      margin-right: 10px;
+
+    }
+
+    .edit-btn {
+      color: green;
+      border: none;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+      font-size: 1.5em;
+      margin-left: 10px;
+    }
+
+
+    .edit-btn3 {
+      color: green;
+      border: none;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+      font-size: 1.5em;
+      margin-left: 10px;
+    }
+
+    .download00 {
+      color: black;
+      border: none;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+      font-size: 30px;
+    }
+
+    .edit-btn2 {
+      color: red;
+      border: none;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+      font-size: 1.5em;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 3;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgb(0, 0, 0);
+      background-color: rgba(0, 0, 0, 0.7);
+      padding-top: 4%;
+    }
+
+    .modal-content {
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      /* margin: 5% auto; */
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 99%;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+
+    }
+
+    .filter-select {
+      width: 100%;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="navigation">
+    <div class="toggle"></div>
+    <div class="fullscreen">
+      <i class="sicon" onclick="openFullscreen();"><ion-icon name="resize-outline"></ion-icon></i>
+    </div>
+    <div class="fullscreen active">
+      <i class="sicon" onclick="closeFullscreen();"><ion-icon name="close-circle-outline"></ion-icon></i>
+    </div>
+    <ul>
+      
+                    
+      <li class="list">
+        <a href="/vault1">
+          <span class="icon"><ion-icon name="cash-outline"></ion-icon></span>
+          <span class="title">بيان الشحنات</span>
+        </a>
+      </li>
+
+
+      <li class="list active">
+        <a href="">
+          <span class="icon"><ion-icon name="enter-outline"></ion-icon></span>
+          <span class="title">إستلام</span>
+        </a>
+      </li>
+
+
+
+      <li class="list">
+        <a href="/deliver_mohsana">
+          <span class="icon"><ion-icon name="exit-outline"></ion-icon></span>
+          <span class="title">تسليم</span>
+        </a>
+      </li>
+
+            
+      <li class="list">
+        <a href="/vault1_reports">
+          <span class="icon"><ion-icon name="document-text-outline"></ion-icon></span>
+          <span class="title">التقارير</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <form action="/login" class="action_btnn1" method="get">
+          <a href="/login">
+
+            <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+            <span class="title">خروج</span>
+            <input class="textx160" type="number" value="1" id="logout_val" name="logout_val" />
+
+          </a>
+        </form>
+      </li>
+
+    </ul>
+
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <h1>إستلام محصنات نقل الأموال - عن يوم <span id="currentDate" style="color: yellow;"></span></h1>
+
+      <div class="headerTitle">
+        <h1 class="h1" style="left: 150px;">
+          <%= user_data.user %>
+        </h1>
+      </div>
+
+      <span class="title" style="left: 150px;">
+
+
+
+        <ion-icon name="person-circle"></ion-icon>
+        <a href="/home" style="text-decoration:none">
+          <ion-icon name="home"></ion-icon>
+        </a>
+
+      </span>
+      <img style=" position: absolute; height: 30px; top: 20px; left: 20px; " src="\logo2.png"
+        style="text-decoration:none">
+
+    </div>
+
+
+    <script>
+      document.getElementById('multi_currency').addEventListener('change', function () {
+        var currencySelect = document.getElementById('currency1');
+        if (this.checked) {
+          // Checkbox is checked
+          currencySelect.innerHTML = '<option value="اخترالعملة">اخترالعملة</option>';
+          currencySelect.disabled = true;
+        } else {
+          // Checkbox is unchecked
+          // Rebuild the original options here
+          `<% data_Lists.forEach(data_List => { %>`
+            `<% for (let i = 0; i < data_List.currencys.length; i++) { %>`
+          var option = document.createElement('option');
+          option.value = '<%= data_List.currencys[i] %>';
+          option.textContent = '<%= data_List.currencys[i] %>';
+          currencySelect.appendChild(option);
+          `<% } %>`
+            `  <% }) %>`
+          currencySelect.disabled = false;
+        }
+      });
+    </script>
+
+    <script>
+      $(document).ready(function () {
+        let selectedValues = [];
+
+        function handleDropdownChange() {
+          if ($('#multi_currency').is(':checked')) {
+            let selectedValue = $(this).val();
+            let currentId = $(this).attr('id');
+            let previousValue = $(this).data('previous');
+
+            if (previousValue) {
+              selectedValues = selectedValues.filter(value => value !== previousValue);
+            }
+
+            if (selectedValue) {
+              selectedValues.push(selectedValue);
+            }
+
+
+            $(this).data('previous', selectedValue);
+
+            $('select').each(function () {
+              $(this).find('option').prop('disabled', false);
+            });
+
+            selectedValues.forEach(value => {
+              $('select').each(function () {
+                $(this).find(`option[value='${value}']`).not(':selected').prop('disabled', true);
+              });
+            });
+
+          }
+
+        }
+
+        for (let i = 1; i <= 17; i++) {
+          let fieldId = `#currency${i === 1 ? '' : i}`;
+          $(fieldId).change(handleDropdownChange);
+        }
+
+        $('#multi_currency').change(function () {
+
+          selectedValues = [];
+          for (z = 1; z <= 17; z++) {
+            $('#currency' + z).each(
+
+              function () {
+                $(this).off('change', handleDropdownChange);
+                $(this).find('option').prop('disabled', false);
+                $(this).val(''); // Reset the selected value to the default
+                $(this).data('previous', '');
+
+                if ($('#multi_currency').is(':checked')) {
+                  $(this).change(handleDropdownChange); // Rebind change event if checkbox is checked
+                }
+              }
+            )
+          };
+
+        });
+      });
+    </script>
+
+    <script>
+      $(document).ready(function () {
+        // Check if jQuery is loaded
+        if (typeof jQuery != 'undefined') {
+          console.log("jQuery is loaded");
+          // Set the selected option
+          var optionExists = $("#currency1 option[value='مصري']").length > 0;
+          if (optionExists) {
+            $("#currency1 option[value='مصري']").prop('selected', true);
+            console.log("Option selected");
+          } else {
+            console.log("Option with value 'مصري' not found");
+          }
+        } else {
+          console.log("jQuery is not loaded");
+        }
+      });
+    </script>
+
+
+
+
+
+
+
+
+    <form name="receive_mohsana-form" action="/receive_mohsana" class="action_btnn1" method="POST">
+      <div class="form-container">
+
+
+        <input type="text" name="validation_test" id="validation_test" style="display: none;" value="0" />
+        <input type="text" name="user_name" style="display: none;" value="<%= user_data.user %>" />
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="mainBank">البنك الرئيسي</label>
+            <input type="text" list="mainBank00" name="mainBank" id="mainBankInput" placeholder="اختر البنك" required autocomplete="off"/>
+            <datalist id="mainBank00" name="mainBank00">
+              <% for (let i=0; i < banks.length; i++) { %>
+                <option value="<%= banks[i] %>">
+                  <%= banks[i] %>
+                </option>
+                <% } %>
+            </datalist>
+          </div>
+
+          <div class="form-group">
+            <label for="fromBranch">من فرع</label>
+            <select id="fromBankSelect"
+              style=" position: absolute; margin-top: -5px; margin-right: 5px; width: 145px; height: 30px; padding: 0; font-size: 15px;"></select>
+            <input type="text" list="fromBranch" id="fromBranchInput" name="fromBranch" placeholder="اختر الفرع"
+              required autocomplete="off"/>
+            <datalist id="fromBranch"></datalist>
+          </div>
+
+          <div class="form-group">
+            <label for="toBranch">إلي فرع</label>
+            <select id="toBankSelect" name="toBankSelect"
+              style="position: absolute; margin-top: -5px; margin-right: 5px; width: 145px; height: 30px; padding: 0; font-size: 15px;"></select>
+            <input type="text" list="toBranch" id="toBranchInput" name="toBranch" placeholder="اختر الفرع" required autocomplete="off"/>
+            <datalist id="toBranch"></datalist>
+          </div>
+
+          <div class="form-group">
+            <label for="areas">المنطقة</label>
+            <input type="text" list="areas_edit00" id="shipment_area" name="shipment_area" style="width: 150px;" autocomplete="off"
+              onfocusout="editModalValidation_teamLeader()" />
+            <datalist id="areas_edit00" name="areas_edit00">
+              <option value="" selected>أختر المنطقة</option>
+              <% for( i=0; i < area.length; i++){ %>
+                <option value="<%= area[i] %>">
+                  <%= area[i] %>
+                </option>
+                <%}%>
+            </datalist>
+          </div>
+
+          <script>
+            const branches = <%- JSON.stringify(branches) %>;
+            const allBanks = <%- JSON.stringify(banks) %>;
+          
+            const mainBankInput = document.getElementById('mainBankInput');
+            const fromBankSelect = document.getElementById('fromBankSelect');
+            const toBankSelect = document.getElementById('toBankSelect');
+            const fromDatalist = document.getElementById('fromBranch');
+            const toDatalist = document.getElementById('toBranch');
+            const shipmentAreaInput = document.getElementById('shipment_area');
+            const toBranchInput = document.getElementById('toBranchInput');
+          
+            function fillBankDropdowns(defaultBank) {
+              [fromBankSelect, toBankSelect].forEach(select => {
+                select.innerHTML = '';
+                if (!defaultBank) return;
+          
+                allBanks.forEach(bank => {
+                  const opt = document.createElement('option');
+                  opt.value = bank;
+                  opt.textContent = bank;
+                  if (bank === defaultBank) opt.selected = true;
+                  select.appendChild(opt);
+                });
+              });
+            }
+          
+            function getAvailableBranchesForBank(selectedBank) {
+              return branches.filter(branch => branch.bank_ops === selectedBank);
+            }
+          
+            function updateBranchDatalist(datalist, bank) {
+              datalist.innerHTML = '';
+              if (!bank) return;
+          
+              const relevantBranches = getAvailableBranchesForBank(bank);
+              relevantBranches.forEach(branch => {
+                const opt = document.createElement('option');
+                opt.value = branch.branche_name;
+                datalist.appendChild(opt);
+              });
+            }
+          
+            document.addEventListener('DOMContentLoaded', () => {
+              fillBankDropdowns('');
+              fromDatalist.innerHTML = '';
+              toDatalist.innerHTML = '';
+          
+              fromBankSelect.addEventListener('change', () => {
+                updateBranchDatalist(fromDatalist, fromBankSelect.value);
+              });
+          
+              toBankSelect.addEventListener('change', () => {
+                updateBranchDatalist(toDatalist, toBankSelect.value);
+              });
+          
+              mainBankInput.addEventListener('change', () => {
+                const selectedMain = mainBankInput.value;
+          
+                if (!allBanks.includes(selectedMain)) {
+                  fillBankDropdowns('');
+                  fromDatalist.innerHTML = '';
+                  toDatalist.innerHTML = '';
+                  return;
+                }
+          
+                fillBankDropdowns(selectedMain);
+                updateBranchDatalist(fromDatalist, selectedMain);
+                updateBranchDatalist(toDatalist, selectedMain);
+              });
+          
+              // ✅ عند تغيير "إلى فرع"، عين المنطقة تلقائياً
+              toBranchInput.addEventListener('change', () => {
+                const selectedBranchName = toBranchInput.value;
+          
+                const branch = branches.find(
+                  b => b.branche_name === selectedBranchName
+                );
+          
+                if (branch && branch.area) {
+                  shipmentAreaInput.value = branch.area;
+                }
+              });
+            });
+          </script>
+
+
+
+
+
+
+
+
+
+          <div class="form-group">
+            <span style=" position: absolute; top: 18px;"><input type="checkbox" id="multi_currency"
+                name="multi_currency" style="width: 18px; height: 18px;"></span>
+            <label for="currency" style="padding-right: 25px;">العملة</label>
+            <select id="currency1" name="currency1" style="width: 100px;">
+              <%data_Lists.forEach(data_List=> {%>
+
+                <% for( i=0; i < data_List.currencys.length; i++){ %>
+                  <option value="<%= data_List.currencys[i] %>">
+                    <%= data_List.currencys[i] %>
+                  </option>
+                  <%}%>
+                    <%})%>
+            </select>
+          </div>
+          <!-- Fixed and Centered currency dropdowns -->
+          <% const topStart=185; const spacing=63; %>
+            <% for (let i=2; i <=10; i++) { %>
+              <div class="form-group" id="cr<%= i %>" style="position: fixed; right: 830px; transform: translateX(-50%); z-index: 10;
+              top: <%= topStart + (i - 2) * spacing %>px; display: none;">
+                <select id="currency<%= i %>" name="currency<%= i %>" style="width: 100px;">
+                  <% data_Lists.forEach(data_List=> { %>
+                    <% for (let j=0; j < data_List.currencys.length; j++) { %>
+                      <option value="<%= data_List.currencys[j] %>">
+                        <%= data_List.currencys[j] %>
+                      </option>
+                      <% } %>
+                        <% }) %>
+                </select>
+              </div>
+              <% } %>
+
+                <% const leftShift=250; const topStart2=243; const spacing2=63; %>
+                  <% for (let i=11; i <=17; i++) { %>
+                    <div class="form-group" id="cr<%= i %>" style="position: fixed; right: 970px; transform: translateX(-<%= leftShift %>px); z-index: 10;
+              top: <%= topStart2 + (i - 11) * spacing2 %>px; display: none;">
+                      <select id="currency<%= i %>" name="currency<%= i %>" style="width: 100px;">
+                        <% data_Lists.forEach(data_List=> { %>
+                          <% for (let j=0; j < data_List.currencys.length; j++) { %>
+                            <option value="<%= data_List.currencys[j] %>">
+                              <%= data_List.currencys[j] %>
+                            </option>
+                            <% } %>
+                              <% }) %>
+                      </select>
+                    </div>
+                    <% } %>
+
+
+                      <div class="form-group">
+                        <label for="shipmentValue">قيمة الشحنة</label>
+                        <input type='text' id="contractValue" name="contractValue" placeholder="ادخل القيمة"
+                          style="text-align: center; font-size: 25px; width: 190px; " />
+
+                      </div>
+                      <% const topStart3=185; const spacing3=63; %>
+
+                        <!-- Column 1 (center + 50px right) -->
+                        <% for (let i=2; i <=10; i++) { %>
+                          <div class="form-group" id="va<%= i %>" style="position: fixed; right: 841px; transform: translateX(-150px); 
+                            top: <%= topStart3 + (i - 2) * spacing3 %>px; display: none; z-index: 10;">
+                            <input type="text" id="contractValue<%= i %>" name="contractValue<%= i %>"
+                              placeholder="ادخل القيمة" style="text-align: center; font-size: 25px; width: 190px;" />
+                          </div>
+                          <% } %>
+
+                            <!-- Column 2 (center - 150px left) -->
+                            <% for (let i=11; i <=17; i++) { %>
+                              <div class="form-group" id="va<%= i %>" style="position: fixed; right: 981px; transform: translateX(-350px); 
+                            top: <%= topStart3 + (i - 11) * spacing3 + 63 %>px; display: none; z-index: 10;">
+                                <input type="text" id="contractValue<%= i %>" name="contractValue<%= i %>"
+                                  placeholder="ادخل القيمة"
+                                  style="text-align: center; font-size: 25px; width: 190px;" />
+                              </div>
+                              <% } %>
+
+
+                                <div class="form-group">
+                                  <label for="teamLeader">اسم قائد الطاقم</label>
+                                  <input type="text" list="teamLeader" name="teamLeader" id="teamLeader00"
+                                    onfocusout="mainBankValidation_teamLeader()" placeholder="اسم قائد الطاقم"
+                                    required autocomplete="off"/>
+                                  <datalist id="teamLeader" name="teamLeader">
+                                    <% empp.forEach(emp => { %>
+                                    <option value="<%= emp.employee_name %>"></option>
+                                  <% }) %>
+                                  </datalist>
+                                </div>
+                                <div class="form-group">
+                                  <label for="shipmentDate00">تاريخ إستلام الشحنة</label>
+                                  <input type="date" id="shipmentDate" name="shipmentDate" style="width: 170px;">
+                                </div>
+                                <div class="form-group">
+                                  <label for="shipmentType">رقم السيارة</label>
+                                  <input type="text" list="shipmentTypee" id="shipmentType" name="shipmentType"
+                                    placeholder="رقم السيارة" required autocomplete="off" style="width: 150px;">
+                                  <datalist id="shipmentTypee" name="shipmentTypee">
+
+                                    <%cars.forEach(car=> {%>
+                                      <option value="<%= car.car_code %>">
+                                        <%= car.car_code %>
+                                      </option>
+                                      <%})%>
+
+                                  </datalist>
+
+                                </div>
+
+
+                                <div class="submit-button" style="width: 100px;">
+                                  <button type="submit" id="sub_one">إضافة</button>
+                                </div>
+        </div>
+
+        <div class="form-grid2">
+          <div class="form-group">
+            <label for="areas">ملاحظات</label>
+            <input type="text" id="shipment_notes" name="shipment_notes" style="width: 1300px;"
+              onfocusout="editModalValidation_teamLeader()" />
+          </div>
+
+
+          <div class="form-group" id="mosana">
+            <label for="mohDate00">تاريخ تسليم الشحنة</label>
+            <input type="date" id="mohDate" name="mohDate" style="width: 170px;">
+          </div>
+
+          <div class="form-group">
+            <label for="mohDate00" style=" position: absolute; top: 120px; right: 1590px;">Serial <br /> سيريال</label>
+          <span style=" position: absolute; top: 130px; right: 1530px;"><input type="checkbox" id="serial_check"
+                    name="serial_check" style="width: 45px; height: 45px;"></span>
+                    
+                    </div>
+        </div>
+
+        <p id="validationMessage" style="display:none; color:rgb(92, 0, 0);">البنك غير متوفر. يرجى اختيار بنك آخر أو
+          إضافة بنك جديد.</p>
+      </div>
+    </form>
+
+    <!-- <div class="data_top" id="data_top" style="position: absolute;"></div> -->
+    <div class="export-btns" title="Export To Excel">
+      <svg onclick="exportToExcel()" style="position: relative; cursor: pointer;" xmlns="http://www.w3.org/2000/svg"
+        height="40" width="60" viewBox="-343.4625 -532.5 2976.675 3195">
+        <path
+          d="M1437.75 1011.75L532.5 852v1180.393c0 53.907 43.7 97.607 97.607 97.607h1562.036c53.907 0 97.607-43.7 97.607-97.607V1597.5z"
+          fill="#185C37" />
+        <path d="M1437.75 0H630.107C576.2 0 532.5 43.7 532.5 97.607V532.5l905.25 532.5L1917 1224.75 2289.75 1065V532.5z"
+          fill="#21A366" />
+        <path d="M532.5 532.5h905.25V1065H532.5z" fill="#107C41" />
+        <path
+          d="M1180.393 426H532.5v1331.25h647.893c53.834-.175 97.432-43.773 97.607-97.607V523.607c-.175-53.834-43.773-97.432-97.607-97.607z"
+          opacity=".1" />
+        <path
+          d="M1127.143 479.25H532.5V1810.5h594.643c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z"
+          opacity=".2" />
+        <path
+          d="M1127.143 479.25H532.5V1704h594.643c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z"
+          opacity=".2" />
+        <path
+          d="M1073.893 479.25H532.5V1704h541.393c53.834-.175 97.432-43.773 97.607-97.607V576.857c-.175-53.834-43.773-97.432-97.607-97.607z"
+          opacity=".2" />
+        <linearGradient gradientTransform="matrix(1 0 0 -1 0 2132)" y2="404.982" x2="967.987" y1="1729.018" x1="203.513"
+          gradientUnits="userSpaceOnUse" id="a">
+          <stop offset="0" stop-color="#18884f" />
+          <stop offset=".5" stop-color="#117e43" />
+          <stop offset="1" stop-color="#0b6631" />
+        </linearGradient>
+        <path
+          d="M97.607 479.25h976.285c53.907 0 97.607 43.7 97.607 97.607v976.285c0 53.907-43.7 97.607-97.607 97.607H97.607C43.7 1650.75 0 1607.05 0 1553.143V576.857c0-53.907 43.7-97.607 97.607-97.607z"
+          fill="url(#a)" />
+        <path
+          d="M302.3 1382.264l205.332-318.169L319.5 747.683h151.336l102.666 202.35c9.479 19.223 15.975 33.494 19.49 42.919h1.331a798.667 798.667 0 0121.3-44.677L725.371 747.79H864.3l-192.925 314.548L869.2 1382.263H721.378L602.79 1160.158a186.298 186.298 0 01-14.164-29.66h-1.757a140.458 140.458 0 01-13.739 28.755l-122.102 223.011z"
+          fill="#FFF" />
+        <path d="M2192.143 0H1437.75v532.5h852V97.607C2289.75 43.7 2246.05 0 2192.143 0z" fill="#33C481" />
+        <path d="M1437.75 1065h852v532.5h-852z" fill="#107C41" />
+      </svg>
+    </div>
+
+        <!-- ✅ الفلاتر -->
+<div class="filters" style="margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 5px;">
+
+  <select id="filterBank" style="width: 200px;">
+    <option value="">اسم البنك</option>
+    <% if (typeof transactions_data !== 'undefined') { 
+      const seenBanks = new Set();
+      transactions_data.forEach(t => {
+        if (t.main_bank && !seenBanks.has(t.main_bank)) { %>
+          <option value="<%= t.main_bank %>"><%= t.main_bank %></option>
+    <%    seenBanks.add(t.main_bank);
+        }
+      });
+    } %>
+  </select>
+
+  <input type="text" id="filterFrom" placeholder="من فرع" style="width: 200px;">
+  <input type="text" id="filterTo" placeholder="الى فرع" style="width: 200px;">
+  <input type="text" id="filterLeader" placeholder="قائد الطاقم" style="width: 200px;">
+
+  <!-- ✅ تاريخ التسليم -->
+  <select id="filterDelDate" style="width: 150px;">
+    <option value="">تاريخ التسليم</option>
+    <% 
+      if (typeof transactions_data !== 'undefined') { 
+        const seenDates = new Set();
+        transactions_data.forEach(t => {
+          if (t.del_date) {
+            const d = `${t.del_date.getUTCDate()}-${t.del_date.getUTCMonth()+1}-${t.del_date.getUTCFullYear()}`;
+            if (!seenDates.has(d)) { %>
+              <option value="<%= d %>"><%= d %></option>
+    <%        seenDates.add(d);
+            }
+          }
+        });
+      }
+    %>
+  </select>
+
+  <!-- ✅ تم استلامها من الخزينة -->
+  <!-- <select id="filterReceived" style="width: 150px;">
+    <option value="">استلام الخزينة</option>
+    <option value="تم الاستلام">تم الاستلام</option>
+    <option value="لم يتم">لم يتم</option>
+  </select> -->
+
+  <input type="text" id="filterArea" placeholder="المنطقة" style="width: 180px;">
+  <input type="text" id="filterNotes" placeholder="ملاحظات" style="width: 180px;">
+
+  <button type="button" class="reset" onclick="resetTransactionFilters()" style="padding: 2px 6px; margin-right: 1345px;">
+    <ion-icon src="/icons/refresh-outline.svg"></ion-icon>
+  </button>
+</div>
+
+    <div class="material">
+      <table id="transactionTable">
+        <thead>
+          <tr>
+            <th style="width: 2%;">م</th>
+            <th style="width: 3%;">السيارة</th>
+            <th style="width: 10%;">اسم البنك</th>
+            <th style="width: 14.5%;">من فرع</th>
+            <th style="width: 14.5%;;">الى فرع</th>
+            <th style="width: 4%;">العملة</th>
+            <th style="width: 10%;">قيمة الشحنه<br></th>
+            <th style="width: 10%;">قائد الطاقم</th>
+            <th style="width: 6%;">تاريخ الإستلام</th>
+            <th style="width: 6%;">تاريخ التسليم</th>
+            <th style="width: 7%;">المنطقة</th>
+            <th style="width: 10%;">ملاحظات</th>
+            <th style="width: 3%;">إستلام</th>
+          </tr>
+        </thead>
+
+        <% let v=transactions_data.length + 1; %>
+          <% transactions_data.forEach(transaction_data=> { %>
+            <% v--; %>
+              <% const hasMultipleValues=transaction_data.currencies.length> 1; %>
+                <% const baseColor=transaction_data.received===1 ? '#a9e6b8' : (transaction_data.type==='يومي'
+                  ? '#ffffff' : '#ffffff' ); %>
+                  <% const groupClass="group-" + transaction_data._id; %>
+
+                    <!-- Main row -->
+                    <tr class="shipment-group <%= groupClass %> main-row" style="background-color: <%= baseColor %>">
+                      <td>
+                        <%= v %>
+                      </td>
+                      <td>
+                        <%= transaction_data.car_num1 %>
+                      </td>
+                      <td>
+                        <%= transaction_data.main_bank %>
+                      </td>
+                      <td>
+                        <%= transaction_data.from_name %>
+                      </td>
+                      <td>
+                    <% if (transaction_data.sec_bank != transaction_data.main_bank ) { %>
+                      <span style="color: darkred; font-weight: bold;"><%=transaction_data.sec_bank%></span><br>
+                    <% } %>
+                    <%= transaction_data.to_name %>
+                  </td>
+                      <td>
+                        <%= transaction_data.currencies[0] %>
+                      </td>
+                      <td>
+                        <%= transaction_data.values[0].toString().replace(/\B(?=(\d{3})+(?!\d))/g, "," ) %>
+                      </td>
+                      <td>
+                        <%= transaction_data.leader1 %>
+                      </td>
+                      <td>
+
+                        <% if (transaction_data.rec_date) { %>
+                            <%=transaction_data.rec_date.getUTCDate()%> -
+                              <%=transaction_data.rec_date.getUTCMonth() + 1%> -
+                                <%=transaction_data.rec_date.getUTCFullYear()%>
+                          <% } %>
+                            
+
+                      </td>
+                      <td>
+                        <% if (transaction_data.del_date) { %>
+                          <%= transaction_data.del_date.getUTCDate() %> -
+                            <%= transaction_data.del_date.getUTCMonth() + 1 %> -
+                              <%= transaction_data.del_date.getUTCFullYear() %>
+                                <% } %>
+                      </td>
+                      <td>
+                        <%= transaction_data.area %>
+                      </td>
+                      <td>
+                        <%= transaction_data.notes %>
+                      </td>
+                      <td>
+                        <ion-icon name="receipt-outline" class="edit-btn" onclick="pass_data(
+                '<%= transaction_data._id %>',
+                '<%= transaction_data.main_bank %>',
+                '<%= transaction_data.from_name %>',
+                '<%= transaction_data.to_name %>',
+                '<%= transaction_data.currencies %>',
+                '<%= transaction_data.values %>',
+                '<%= transaction_data.leader1 %>',
+                '<%= transaction_data.rec_date ?? '' %>',
+                '<%= transaction_data.car_num1%>',
+                '<%if (transaction_data.del_date != null) {%><%= transaction_data.del_date %> <% } %>',
+                '<%= transaction_data.area %>',
+                '<%= transaction_data.notes %>',
+                '<%= transaction_data.serial %>',
+                '<%=transaction_data.sec_bank %>'
+              )"></ion-icon>
+                      </td>
+                    </tr>
+
+                    <!-- Additional value rows -->
+                    <% if (hasMultipleValues) { %>
+                      <% for (let t=1; t < transaction_data.values.length; t++) { %>
+                        <tr class="shipment-group <%= groupClass %>" style="background-color: <%= baseColor %>">
+                          <td colspan="5" style="background-color: #fff; border: none; color: #fff; user-select: none;">
+                          </td>
+                          <td>
+                            <%= transaction_data.currencies[t] %>
+                          </td>
+                          <td>
+                            <%= transaction_data.values[t].toString().replace(/\B(?=(\d{3})+(?!\d))/g, "," ) %>
+                          </td>
+                          <td colspan="7" style="background-color: #fff; border: none; color: #fff; user-select: none;">
+                          </td>
+                        </tr>
+                        <% } %>
+                          <% } %>
+                            <% }); %>
+
+                              <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <script>
+function filterTransactions() {
+  const bankFilter = document.getElementById("filterBank")?.value.trim().toLowerCase() || "";
+  const fromFilter = document.getElementById("filterFrom")?.value.trim().toLowerCase() || "";
+  const toFilter = document.getElementById("filterTo")?.value.trim().toLowerCase() || "";
+  const leaderFilter = document.getElementById("filterLeader")?.value.trim().toLowerCase() || "";
+  const delDateFilter = document.getElementById("filterDelDate")?.value.trim().toLowerCase() || "";
+  // const receivedFilter = document.getElementById("filterReceived")?.value.trim().toLowerCase() || "";
+  const areaFilter = document.getElementById("filterArea")?.value.trim().toLowerCase() || "";
+  const notesFilter = document.getElementById("filterNotes")?.value.trim().toLowerCase() || "";
+
+  const mainRows = document.querySelectorAll("#transactionTable tbody tr.main-row");
+
+  mainRows.forEach(mainRow => {
+    const groupClass = Array.from(mainRow.classList).find(c => c.startsWith("group-"));
+    const groupRows = document.querySelectorAll(`#transactionTable tbody tr.${groupClass}`);
+
+    const cells = mainRow.getElementsByTagName("td");
+    const bank = (cells[2]?.textContent || "").trim().toLowerCase();
+    const from = (cells[3]?.textContent || "").trim().toLowerCase();
+    const to = (cells[4]?.textContent || "").trim().toLowerCase();
+    const leader = (cells[7]?.textContent || "").trim().toLowerCase();
+    const recDate = (cells[8]?.textContent || "").trim().toLowerCase();
+    const delDate = (cells[9]?.textContent || "").trim().toLowerCase();
+    const area = (cells[10]?.textContent || "").trim().toLowerCase();
+    const notes = (cells[11]?.textContent || "").trim().toLowerCase();
+    const status = mainRow.textContent.includes("تم الإستلام") ? "تم الاستلام" : "لم يتم";
+
+    function normalizeDate(str) {
+  return str.replace(/\s|-/g, '').trim(); // يشيل المسافات والـ dashes
+}
+
+    const matches =
+      (!bankFilter || bank.includes(bankFilter)) &&
+      (!fromFilter || from.includes(fromFilter)) &&
+      (!toFilter || to.includes(toFilter)) &&
+      (!leaderFilter || leader.includes(leaderFilter)) &&
+      (!delDateFilter || 
+ normalizeDate(delDate).includes(normalizeDate(delDateFilter)) ||
+ normalizeDate(recDate).includes(normalizeDate(delDateFilter))) &&
+      // (!receivedFilter || status.includes(receivedFilter)) &&
+      (!areaFilter || area.includes(areaFilter)) &&
+      (!notesFilter || notes.includes(notesFilter));
+
+    groupRows.forEach(row => {
+      row.style.display = matches ? "" : "none";
+    });
+  });
+}
+
+document.querySelectorAll(".filters select, .filters input").forEach(el => {
+  el.addEventListener("input", filterTransactions);
+  el.addEventListener("change", filterTransactions);
+});
+
+function resetTransactionFilters() {
+  document.querySelectorAll(".filters select, .filters input").forEach(el => el.value = "");
+  filterTransactions();
+}
+</script>
+
+    <script>
+      document.querySelectorAll('.shipment-group').forEach(row => {
+        const groupClass = Array.from(row.classList).find(cls => cls.startsWith('group-'));
+        if (!groupClass) return;
+
+        row.addEventListener('mouseenter', () => {
+          const bg = getComputedStyle(row).backgroundColor;
+          if (bg === 'rgb(255, 255, 255)') {
+            document.querySelectorAll('.' + groupClass).forEach(r => r.classList.add('hover-highlight'));
+          }
+        });
+
+        row.addEventListener('mouseleave', () => {
+          document.querySelectorAll('.' + groupClass).forEach(r => r.classList.remove('hover-highlight'));
+        });
+      });
+    </script>
+
+<div id="actionForm" style="display:none; text-align:center; margin-top: 20px;">
+  <button onclick="goToEdit()" style="background-color: green; color: white; padding: 10px 20px; margin: 10px;">تعديل</button>
+  <button onclick="activateEditForm()" style="background-color: red; color: white; padding: 10px 20px; margin: 10px;">استلام</button>
+</div>
+
+
+
+
+    <div id="editModal" class="modal" style=" padding-right: 80px; padding-left: 10px;">
+      <div class="modal-content" id="modal-content" style="width: 100%;">
+        <span class="close" style="color: #ffffff; visibility: hidden;">&times;</span>
+        <h2 id="edit_text" style="color: #ffffff; font-weight: lighter; text-align: center; font-size: 40px;"> إستلام محصنة</h2>
+        <h2 id="delete_text" style="color: #ffffff; font-weight: lighter;">متأكد من حذف الشحنة ؟</h2>
+        <form id="editForm" action="/receive_mohsana" class="action_btnn1" method="POST">
+          <input type="text" id="_id_up" name="_id_up" style="display: none;" />
+          <div class="form-container">
+            <!-- <div class="form-header">
+          <h1>تشغيلة اليوم : <span id="currentDate"></span></h1>
+            
+        </div> -->
+            <div class="form-grid">
+
+
+              <!-- البنك الرئيسي -->
+              <div class="form-group">
+                <label for="mainBank_edit00">البنك الرئيسي</label>
+                <input type="text" list="mainBank00" name="mainBank_edit00" id="mainBank_edit00"
+                  placeholder="اختر البنك" required  autocomplete="off"/>
+                <datalist id="mainBank00" name="mainBank00">
+                  <% for (let i=0; i < banks.length; i++) { %>
+                    <option value="<%= banks[i] %>">
+                      <%= banks[i] %>
+                    </option>
+                    <% } %>
+                </datalist>
+              </div>
+
+              <!-- من فرع -->
+              <div class="form-group">
+                <label for="fromBranch_edit">من فرع</label>
+                <select id="fromBankEditSelect"
+                  style="position: absolute; margin-top: -5px; margin-right: 5px; width: 145px; height: 30px; padding: 0; font-size: 15px;"></select>
+                <input type="text" list="fromBranch" id="fromBranch_edit" name="fromBranch_edit"
+                  placeholder="اختر الفرع" required autocomplete="off"/>
+                <datalist id="fromBranch"></datalist>
+              </div>
+
+              <!-- إلى فرع -->
+              <div class="form-group">
+                <label for="toBranch_edit">إلي فرع</label>
+                <select id="toBankEditSelect" name="toBankEditSelect"
+                  style="position: absolute; margin-top: -5px; margin-right: 5px; width: 145px; height: 30px; padding: 0; font-size: 15px;"></select>
+                <input type="text" list="toBranch" id="toBranch_edit" name="toBranch_edit" placeholder="اختر الفرع"
+                  required autocomplete="off"/>
+                <datalist id="toBranch"></datalist>
+              </div>
+
+              <!-- المنطقة -->
+              <div class="form-group">
+                <label for="shipment_area_edit">المنطقة</label>
+                <input type="text" list="areas_edit00" id="shipment_area_edit" name="shipment_area_edit"
+                  style="width: 150px;" onfocusout="editModalValidation_teamLeader()" />
+                <datalist id="areas_edit00" name="areas_edit00">
+
+                  <% for( i=0; i < area.length; i++){ %>
+                    <option value="<%= area[i] %>">
+                      <%= area[i] %>
+                    </option>
+                    <%}%>
+
+                </datalist>
+              </div>
+
+
+              <script>
+  const allBranches_edit = <%- JSON.stringify(branches) %>;
+  const allBanks_edit = <%- JSON.stringify(banks) %>;
+
+  const mainBankInputField_edit = document.getElementById('mainBank_edit00');
+  const fromBankDropdown_edit = document.getElementById('fromBankEditSelect');
+  const toBankDropdown_edit = document.getElementById('toBankEditSelect');
+  const fromBranchDatalist_edit = document.getElementById('fromBranch');
+  const toBranchDatalist_edit = document.getElementById('toBranch');
+  const shipmentAreaInputField_edit = document.getElementById('shipment_area_edit');
+  const toBranchInputField_edit = document.getElementById('toBranch_edit');
+  const fromBranchInputField_edit = document.getElementById('fromBranch_edit');
+
+  function getBranchByName(branchName) {
+    return allBranches_edit.find(branch => branch.branche_name.trim() === branchName.trim());
+  }
+
+  function fillBankDropdown(selectElement, selectedBank) {
+    selectElement.innerHTML = '';
+    allBanks_edit.forEach(bank => {
+      const option = document.createElement('option');
+      option.value = bank;
+      option.textContent = bank;
+      if (bank === selectedBank) option.selected = true;
+      selectElement.appendChild(option);
+    });
+  }
+
+  function getAvailableBranchesForBank(bank) {
+    return allBranches_edit.filter(branch => branch.bank_ops === bank);
+  }
+
+  function updateBranchDatalist(datalist, bank) {
+    datalist.innerHTML = '';
+    const branches = getAvailableBranchesForBank(bank);
+    branches.forEach(branch => {
+      const opt = document.createElement('option');
+      opt.value = branch.branche_name;
+      datalist.appendChild(opt);
+    });
+  }
+
+  function updateAreaByBranchName(branchName) {
+    const branch = getBranchByName(branchName);
+    if (branch && branch.area) {
+      shipmentAreaInputField_edit.value = branch.area;
+    }
+  }
+
+  // 🔹 تحديث البنك عند اختيار فرع
+  function syncBankWithBranch(branchInput, bankDropdown) {
+    const branchObj = getBranchByName(branchInput.value);
+    if (branchObj && branchObj.bank_ops) {
+      fillBankDropdown(bankDropdown, branchObj.bank_ops);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    fromBranchInputField_edit.addEventListener('change', () => syncBankWithBranch(fromBranchInputField_edit, fromBankDropdown_edit));
+    toBranchInputField_edit.addEventListener('change', () => {
+      syncBankWithBranch(toBranchInputField_edit, toBankDropdown_edit);
+      updateAreaByBranchName(toBranchInputField_edit.value);
+    });
+
+    fromBankDropdown_edit.addEventListener('change', () => updateBranchDatalist(fromBranchDatalist_edit, fromBankDropdown_edit.value));
+    toBankDropdown_edit.addEventListener('change', () => updateBranchDatalist(toBranchDatalist_edit, toBankDropdown_edit.value));
+
+    mainBankInputField_edit.addEventListener('change', () => {
+      const selectedBank = mainBankInputField_edit.value;
+      if (!allBanks_edit.includes(selectedBank)) {
+        fromBankDropdown_edit.innerHTML = '';
+        toBankDropdown_edit.innerHTML = '';
+        fromBranchDatalist_edit.innerHTML = '';
+        toBranchDatalist_edit.innerHTML = '';
+        fromBranchInputField_edit.value = '';
+        toBranchInputField_edit.value = '';
+        shipmentAreaInputField_edit.value = '';
+        return;
+      }
+      fillBankDropdown(fromBankDropdown_edit, selectedBank);
+      fillBankDropdown(toBankDropdown_edit, selectedBank);
+      updateBranchDatalist(fromBranchDatalist_edit, selectedBank);
+      updateBranchDatalist(toBranchDatalist_edit, selectedBank);
+      fromBranchInputField_edit.value = '';
+      toBranchInputField_edit.value = '';
+      shipmentAreaInputField_edit.value = '';
+    });
+  });
+</script>
+
+
+
+              <div class="form-group">
+                <span style=" position: absolute; top: 18px;"><input type="checkbox" id="multi_currencyedit"
+                    name="multi_currencyedit" style="width: 18px; height: 18px;"></span>
+                <label for="currency" style="padding-right: 25px;">العملة</label>
+                <select id="currency_edit1" name="currency_edit1" style="width: 100px;" disabled=true>
+                  <%data_Lists.forEach(data_List=> {%>
+                    <option value="" selected>اخترالعملة</option>
+                    <% for( i=0; i < data_List.currencys.length; i++){ %>
+                      <option value="<%= data_List.currencys[i] %>">
+                        <%= data_List.currencys[i] %>
+                      </option>
+                      <%}%>
+                        <%})%>
+                </select>
+              </div>
+
+              <!-- Centered Currency Dropdowns - Right Side -->
+              <% const topStart4=215; const spacing4=63; %>
+                <% for (let i=2; i <=10; i++) { %>
+                  <div class="form-group" id="editcr<%= i %>" style="position: fixed; right: 762px; transform: translateX(-50%); z-index: 10;
+              top: <%= topStart4 + (i - 2) * spacing4 %>px; display: none;">
+                    <select id="editcurrency<%= i %>" name="editcurrency<%= i %>" style="width: 100px;">
+                      <option value="اخترالعملة" selected>اخترالعملة</option>
+                      <% data_Lists.forEach(data_List=> { %>
+                        <% for (let j=0; j < data_List.currencys.length; j++) { %>
+                          <option value="<%= data_List.currencys[j] %>">
+                            <%= data_List.currencys[j] %>
+                          </option>
+                          <% } %>
+                            <% }) %>
+                    </select>
+                  </div>
+                  <% } %>
+
+                    <!-- Centered Currency Dropdowns - Left Side -->
+                    <% const leftShift5=250; const topStart5=253; const spacing5=63; %>
+                      <% for (let i=11; i <=17; i++) { %>
+                        <div class="form-group" id="editcr<%= i %>" style="position: fixed; right: 896px; transform: translateX(-<%= leftShift5 %>px); z-index: 10;
+              top: <%= topStart5 + (i - 11) * spacing5 %>px; display: none;">
+                          <select id="editcurrency<%= i %>" name="editcurrency<%= i %>" style="width: 100px;">
+                            <option value="اخترالعملة" selected>اخترالعملة</option>
+                            <% data_Lists.forEach(data_List=> { %>
+                              <% for (let j=0; j < data_List.currencys.length; j++) { %>
+                                <option value="<%= data_List.currencys[j] %>">
+                                  <%= data_List.currencys[j] %>
+                                </option>
+                                <% } %>
+                                  <% }) %>
+                          </select>
+                        </div>
+                        <% } %>
+
+
+                          <div class="form-group">
+                            <label for="shipmentValue_edit">قيمة الشحنة</label>
+                            <input type='text' id="contractValue_edit" name="contractValue_edit"
+                              style="text-align: center; font-size: 25px; width: 190px;" />
+
+                          </div>
+
+                          <% const topStart6=215; const spacing6=63; %>
+
+                            <!-- Column 1 (Inputs 2–10) -->
+                            <% for (let i=2; i <=10; i++) { %>
+                              <div class="form-group" id="editva<%= i %>" style="position: fixed; right: 772px; transform: translateX(-150px);
+              top: <%= topStart6 + (i - 2) * spacing6 %>px; display: none; z-index: 10;">
+                                <input type="text" id="editcontractValue<%= i %>" name="editcontractValue<%= i %>"
+                                  placeholder="ادخل القيمة"
+                                  style="text-align: center; font-size: 25px; width: 190px;" />
+                              </div>
+                              <% } %>
+
+                                <!-- Column 2 (Inputs 11–17) -->
+                                <% for (let i=11; i <=17; i++) { %>
+                                  <div class="form-group" id="editva<%= i %>" style="position: fixed; right: 906px; transform: translateX(-350px);
+              top: <%= topStart6 + (i - 11) * spacing6 + spacing6 %>px; display: none; z-index: 10;">
+                                    <input type="text" id="editcontractValue<%= i %>" name="editcontractValue<%= i %>"
+                                      placeholder="ادخل القيمة"
+                                      style="text-align: center; font-size: 25px; width: 190px;" />
+                                  </div>
+                                  <% } %>
+
+
+                                    <div class="form-group">
+                                      <label for="teamLeader">اسم قائد الطاقم</label>
+                                      <input type="text" list="teamLeader_edit" id="teamLeader_edit00" value=""
+                                        name="teamLeader_edit" onfocusout="editModalValidation_teamLeader()" />
+                                      <datalist id="teamLeader_edit" name="teamLeader_edit">
+                                        
+                                          <option value="" selected>أختر قائد الطاقم</option>
+                                          
+                                            <option value="">
+                                              
+                                            </option>
+                                            
+                                      </datalist>
+                                    </div>
+                                    <div class="form-group">
+                                      <label for="shipmentDate">تاريخ إستلام الشحنة</label>
+                                      <input type="date" id="shipmentDate_edit" name="shipmentDate_edit"
+                                        style="width: 170px;">
+                                    </div>
+
+                                    <div class="form-group">
+                                      <label for="shipmentType_edit00">رقم السيارة</label>
+                                      <input type="text" list="shipmentType_edit_list" id="shipmentType_edit"
+                                        name="shipmentType_edit" style="width: 150px;" placeholder="رقم السيارة"
+                                        required autocomplete="off" style="width: 150px;">
+                                      <datalist id="shipmentType_edit_list" name="shipmentType_edit_list">
+
+                                        <%cars.forEach(car=> {%>
+                                          <option value="<%= car.car_code %>">
+                                            <%= car.car_code %>
+                                          </option>
+                                          <%})%>
+
+                                      </datalist>
+
+                                    </div>
+
+
+
+                                    <input type="number" id="deleted_dock" name="deleted_dock" style="display: none;">
+                                    <input type="text" id="user_name_del" name="user_name_del"
+                                      value="<%= user_data.user %>" style="display: none;">
+                                    <div class="submit-button" style="width: 100px;">
+                                      <button type="button" id="save_data" class="save_data">إيصال</button>
+                                    </div>
+                                  </div>
+
+
+                                  <div class="form-grid2">
+                                    <div class="form-group">
+                                      <label for="areas">ملاحظات</label>
+                                      <input type="text" id="shipment_notes_edit" name="shipment_notes_edit"
+                                        style="width: 1300px;" onfocusout="editModalValidation_teamLeader()" />
+                                    </div>
+
+                                    <div class="form-group" id="mosana_edit">
+                                      <label for="mohDate00">تاريخ تسليم الشحنة</label>
+                                      <input type="date" id="mohDate_edit" name="mohDate_edit" style="width: 170px;">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                      <label for="mohDate00" style=" position: absolute; top: 120px; right: 1590px; width: 50px;">Serial <br /> سيريال</label>
+                                      <span style=" position: absolute; top: 130px; right: 1530px;"><input type="checkbox" id="serial_check_edit"
+                                          name="serial_check_edit"  style="width: 45px; height: 45px;"></span>
+
+                                    </div>
+                                    
+                                    <div class="submit-button" style="width: 100px; margin-right: -10px; ">
+                                      <button id="submit_data" class="submit_data" style="background-color: #642323;">إستلام</button>
+                                    </div>
+                                    </div>
+
+            </div>
+            <p id="validationMessage00" style="display:none; color:rgb(92, 0, 0);">توجد بيانات غير متوفرة. يرجى اختيار
+              بيانات أخرى أو إضافة بيانات جديدة.
+
+          </div>
+
+          <div class="modal-content" style="margin-top: 5%; width: 100%; background-color: white;" id="modal-content">
+            
+            <div class="form-group" style="position: absolute; left: 20px;">
+            <!-- <h1>sdaf</h1> -->
+            <div style="display: flex; align-items: flex-start; gap: 5px;">
+              <!-- كل فئة عبارة عن label + input -->
+              <div style="display: flex; flex-direction: column; text-align: center;">
+                <label>0.25</label>
+                <input type="text" class="select-value" data-value="0.25" style="text-align: center; font-size: 20px; width: 70px;"
+                  value="0" />
+              </div>
+              <div style="display: flex; flex-direction: column; text-align: center;">
+                <label>0.50</label>
+                <input type="text" class="select-value" data-value="0.50" style="text-align: center; font-size: 20px; width: 70px;"
+                  value="0" />
+              </div>
+              <div style="display: flex; flex-direction: column; text-align: center;">
+                <label>1</label>
+                <input type="text" class="select-value" data-value="1" style="text-align: center; font-size: 20px; width: 70px;"
+                  value="0" />
+              </div>
+              <div style="display: flex; flex-direction: column; text-align: center;">
+                <label>5</label>
+                <input type="text" class="select-value" data-value="5" style="text-align: center; font-size: 20px; width: 70px;"
+                  value="0" />
+              </div>
+              <div style="display: flex; flex-direction: column; text-align: center;">
+                <label>10</label>
+                <input type="text" class="select-value" data-value="10" style="text-align: center; font-size: 20px; width: 70px;"
+                  value="0" />
+              </div>
+              <div style="display: flex; flex-direction: column; text-align: center;">
+                <label>20</label>
+                <input type="text" class="select-value" data-value="20" style="text-align: center; font-size: 20px; width: 70px;"
+                  value="0" />
+              </div>
+              <div style="display: flex; flex-direction: column; text-align: center;">
+                <label>50</label>
+                <input type="text" class="select-value" data-value="50" style="text-align: center; font-size: 20px; width: 70px;"
+                  value="0" />
+              </div>
+              <div style="display: flex; flex-direction: column; text-align: center;">
+                <label>100</label>
+                <input type="text" class="select-value" data-value="100" style="text-align: center; font-size: 20px; width: 70px;"
+                  value="0" />
+              </div>
+              <div style="display: flex; flex-direction: column; text-align: center;">
+                <label>200</label>
+                <input type="text" class="select-value" data-value="200" style="text-align: center; font-size: 20px; width: 70px;"
+                  value="0" />
+              </div>
+            </div>
+          </div>
+            <!-- الحقول العادية -->
+                        <div class="form-grid-x">
+            
+              <div class="form-group">
+                <label for="receipt_number">رقم الإيصال</label>
+                <input type='text' id="receipt_number" name="receipt_number" placeholder="رقم الإيصال"
+                  style="text-align: center; font-size: 25px; width: 250px;" />
+              </div>
+            
+              <div class="form-group" style="display: flex; flex-direction: column; gap: 0px;">
+                <!-- Label + Radios in one row -->
+                <div style="display: flex; align-items: center; gap: 0px;">
+                  <label for="bag_count" style="white-space: nowrap;">عدد الحقائب</label>
+            
+                  <div style="display: flex; gap: 5px; align-items: center;">
+                    <label style="font-size: 16px; display: flex; align-items: center;">
+                      <input type="radio" name="bag_multiplier" value="2" checked
+                        style="width: 14px; height: 14px; margin-right: 4px;" tabindex="-1">
+                      ×2
+                    </label>
+            
+                    <label style="font-size: 16px; display: flex; align-items: center;">
+                      <input type="radio" name="bag_multiplier" value="3" style="width: 14px; height: 14px; margin-right: 0px;" tabindex="-1">
+                      ×3
+                    </label>
+                  </div>
+                </div>
+            
+                <!-- Input below -->
+                <input type="number" id="bag_count" name="bag_count" placeholder="ادخل القيمة"
+                  style="text-align: center; font-size: 25px; width: 170px;" value="0" min="0" max="200" />
+              </div>
+            
+              <div class="form-group">
+                <label for="box_count">عدد الصناديق</label>
+                <input type="number" id="box_count" name="box_count" placeholder="ادخل القيمة"
+                  style="text-align: center; font-size: 25px; width: 170px;" value="0" min="0" max="200" />
+            
+              </div>
+            
+            
+              <div class="form-group">
+                <label for="cartoon_count">عدد الكراتين</label>
+                <input type="number" id="cartoon_count" name="cartoon_count" placeholder="ادخل القيمة"
+                  style="text-align: center; font-size: 25px; width: 170px;" value="0" min="0" max="200" />
+            
+              </div>
+            
+              <input type="hidden" id="bag_barcodes" name="bag_barcodes" style="display: none;">
+              <input type="hidden" id="box_barcodes" name="box_barcodes" style="display: none;">
+              <input type="hidden" id="denominations_up" name="denominations_up" style="display: none;">
+            </div>
+          
+          </div>
+
+
+          <!-- 🔹 سكريبت -->
+          <script>
+            window.addEventListener("DOMContentLoaded", () => {
+
+              // 🔹 دالة لتجميع القيم من الفئات
+              function getDenominationsArray() {
+                const inputs = document.querySelectorAll('.select-value');
+                const result = Array.from(inputs)
+                  .map(input => ({
+                    value: parseFloat(input.dataset.value),
+                    count: parseFloat(input.value) || 0
+                  }))
+                  .sort((a, b) => a.value - b.value)
+                  .map(item => item.count);
+                return result;
+              }
+
+              // 🔹 دالة لتحديث القيمة في hidden input
+              function updateHiddenDenominations() {
+                const hiddenInput = document.getElementById('denominations_up');
+                if (!hiddenInput) return;
+                hiddenInput.value = JSON.stringify(getDenominationsArray());
+                console.log("💾 تم تحديث denominations_up:", hiddenInput.value);
+              }
+
+              // 🔹 كل مرة المستخدم يغيّر أي input من الفئات → نحدث القيمة
+              const denominationInputs = document.querySelectorAll('.select-value');
+              denominationInputs.forEach(input => {
+                input.addEventListener('input', updateHiddenDenominations);
+              });
+
+              // 🔹 تحديث أولي عند تحميل الصفحة (لو فيها قيم محفوظة)
+              updateHiddenDenominations();
+
+            });
+          </script>
+
+          
+          <div class="modal-content" style="margin-top: 1%; width: 100%; background-color: white;" id="modal-content">
+            <div id="barcode_input"></div>
+          </div>
+
+          <script>
+            // IDs الترتيب اللي عايز التنقل بينهم
+            const inputsOrder = ["receipt_number", "bag_count", "box_count", "cartoon_count"];
+
+            // منع التنقل على الراديو بالـ Enter
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+              radio.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                }
+              });
+            });
+
+            function onlyDigitsAndMax(id, maxValue = null) {
+              const input = document.getElementById(id);
+              if (!input) return;
+
+              input.addEventListener("input", function () {
+                this.value = this.value.replace(/\D/g, "");  // أرقام فقط
+                if (maxValue !== null && this.value !== "") {
+                  let val = parseInt(this.value);
+                  if (val > maxValue) this.value = maxValue;
+                }
+              });
+
+              input.addEventListener("keydown", function (e) {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  // إلقى مكان العنصر الحالي في الترتيب وننقل للواحد اللي بعده
+                  let currentIndex = inputsOrder.indexOf(id);
+                  if (currentIndex !== -1 && currentIndex < inputsOrder.length - 1) {
+                    document.getElementById(inputsOrder[currentIndex + 1]).focus();
+                  }
+                }
+              });
+            }
+
+            window.addEventListener("DOMContentLoaded", () => {
+              onlyDigitsAndMax("receipt_number");         // بدون حد أقصى
+              onlyDigitsAndMax("bag_count", 200);
+              onlyDigitsAndMax("box_count", 200);
+              onlyDigitsAndMax("cartoon_count", 200);
+
+              // مسح القيمة عند التركيز على الحقول الثلاثة
+              ['bag_count', 'box_count', 'cartoon_count'].forEach(id => {
+                const input = document.getElementById(id);
+                if (input) {
+                  input.addEventListener('focus', function () {
+                    this.value = '';
+                  });
+                }
+              });
+            });
+          </script>
+
+
+
+
+
+
+
+          
+          <script>
+  document.getElementById("submit_data").addEventListener("click", function (e) {
+    e.preventDefault(); // prevent default form submission if it's inside another form
+    document.getElementById("editForm").submit(); // manually submit the target form
+  });
+</script>
+        
+          <!-- A4 Page -->
+          <script>
+            document.getElementById("save_data").addEventListener("click", function (event) {
+              event.preventDefault();
+
+              // البيانات الأساسية
+              const mainBank = document.getElementById("mainBank_edit00").value;
+              const fromBranch = document.getElementById("fromBranch_edit").value;
+              const toBranch = document.getElementById("toBranch_edit").value;
+              const area = document.getElementById("shipment_area_edit").value;
+              const teamLeader = document.getElementById("teamLeader_edit00").value;
+              const carNumber = document.getElementById("shipmentType_edit").value;
+              const shipmentDate = document.getElementById("shipmentDate_edit").value;
+              const deliveryDate = document.getElementById("mohDate_edit").value;
+
+              const bagCount = parseInt(document.getElementById("bag_count").value) || 0;
+              const boxCount = parseInt(document.getElementById("box_count").value) || 0;
+              const cartoonCount = parseInt(document.getElementById("cartoon_count").value) || 0;
+
+              const grouped = { حقيبة: [], صندوق: [] };
+              if (typeof allInputs !== "undefined") {
+                allInputs.forEach(({ input, label }) => {
+                  const val = input.value.trim();
+                  if (val && grouped[label]) grouped[label].push(val);
+                });
+              }
+
+
+              let currencyRows = "";
+              const currencyData = [];
+
+              const currency1 = document.getElementById("currency_edit1")?.value || "";
+              const value1 = document.getElementById("contractValue_edit")?.value || "";
+              if (currency1 && currency1 !== "اخترالعملة" && value1) {
+                currencyRows += `<tr><td>${currency1}</td><td>${value1}</td></tr>`;
+                currencyData.push({ currency: currency1, amount: value1 });
+              }
+
+              for (let i = 2; i <= 17; i++) {
+                const currencyEl = document.getElementById(`editcurrency${i}`);
+                const valueEl = document.getElementById(`editcontractValue${i}`);
+                if (currencyEl && valueEl) {
+                  const currency = currencyEl.value.trim();
+                  const value = valueEl.value.trim();
+                  if (currency && currency !== "اخترالعملة" && value) {
+                    currencyRows += `<tr><td>${currency}</td><td>${value}</td></tr>`;
+                    currencyData.push({ currency: currency, amount: value });
+                  }
+                }
+              }
+
+              function convertToArabicNumbers(input) {
+                return input.toString().replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+              }
+
+
+
+              let totalAmountNumeric = '';
+              let totalAmountText = '';
+
+              let isAllEGP = currencyData.every(c => c.currency.trim() === 'مصري');
+
+              if (isAllEGP && currencyData.length > 0) {
+                const total = currencyData.reduce((sum, c) => {
+                  const cleaned = c.amount.replace(/[^\d.]/g, ''); // إزالة أي فواصل أو رموز
+                  return sum + parseFloat(cleaned);
+                }, 0);
+
+                totalAmountNumeric = convertToArabicNumbers(total.toLocaleString('ar-EG')) + ' جنيه مصري فقط لا غير';
+
+                totalAmountText = numberToArabicWords(total);
+              } else if (currencyData.length > 0) {
+                totalAmountNumeric = totalAmountText = 'عملات أجنبية';
+              } else {
+                totalAmountNumeric = totalAmountText = '---';
+              }
+
+              const newWindow = window.open("", "_blank", "width=900,height=1300,left=100,top=50");
+
+              function getBarcodes(label) {
+                const values = [];
+                const seen = new Set();
+                const duplicates = new Set();
+
+                // اكتشاف التكرارات في كل القيم
+                allInputs.forEach(({ input }) => {
+                  const val = input.value.trim();
+                  if (val && /^[A-Z]?\d+$/.test(val)) {
+                    if (seen.has(val)) duplicates.add(val);
+                    seen.add(val);
+                  }
+                });
+
+                // جمع القيم حسب التسمية، وتجاهل المكررات
+                allInputs.forEach(({ input, label: lbl }) => {
+                  const val = input.value.trim();
+                  if (lbl === label && val && /^[A-Z]?\d+$/.test(val) && !duplicates.has(val)) {
+                    values.push(val);
+                  }
+                });
+
+                return values;
+              }
+
+
+
+              function numberToArabicWords(number) {
+                if (typeof number !== 'number') number = Number(number);
+                if (isNaN(number)) return '';
+
+                const ones = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'];
+                const tens = ['', 'عشرة', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
+                const teens = ['أحد عشر', 'اثنا عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر', 'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'];
+                const hundreds = ['', 'مائة', 'مائتان', 'ثلاثمائة', 'أربعمائة', 'خمسمائة', 'ستمائة', 'سبعمائة', 'ثمانمائة', 'تسعمائة'];
+
+                const scales = [
+                  { singular: '', dual: '', plural: '' },
+                  { singular: 'ألف', dual: 'ألفان', plural: 'آلاف' },
+                  { singular: 'مليون', dual: 'مليونان', plural: 'ملايين' },
+                  { singular: 'مليار', dual: 'ملياران', plural: 'مليارات' }
+                ];
+
+                if (number === 0) return 'صفر جنيه مصري فقط لا غير';
+
+                let groups = [];
+                while (number > 0) {
+                  groups.push(number % 1000);
+                  number = Math.floor(number / 1000);
+                }
+
+                function getGroupWord(n) {
+                  let result = [];
+
+                  const h = Math.floor(n / 100);
+                  const t = Math.floor((n % 100) / 10);
+                  const u = n % 10;
+
+                  if (h > 0) {
+                    result.push(hundreds[h]);
+                  }
+
+                  if (t === 1 && u > 0) {
+                    result.push(teens[u - 1]);
+                  } else {
+                    if (u > 0) result.push(ones[u]);
+                    if (t > 0) result.push(tens[t]);
+                  }
+
+                  return result.join(' و ');
+                }
+
+                function getScaleWord(n, scaleIdx) {
+                  if (scaleIdx === 0 || n === 0) return '';
+
+                  if (n === 1) return scales[scaleIdx].singular;
+                  if (n === 2) return scales[scaleIdx].dual;
+                  if (n >= 3 && n <= 10) return scales[scaleIdx].plural;
+                  return scales[scaleIdx].singular;
+                }
+
+                let parts = [];
+
+                for (let i = groups.length - 1; i >= 0; i--) {
+                  const group = groups[i];
+                  if (group === 0) continue;
+
+                  // معالجة خاصة لـ 1 و 2 للفئات الكبرى
+                  if (group === 1 && i > 0) {
+                    parts.push(scales[i].singular);
+                  } else if (group === 2 && i > 0) {
+                    parts.push(scales[i].dual);
+                  } else {
+                    const groupWords = getGroupWord(group);
+                    const scaleWord = getScaleWord(group, i);
+                    parts.push(`${groupWords} ${scaleWord}`.trim());
+                  }
+                }
+
+                const final = parts.join(' و ') + ' جنيه مصري فقط لا غير';
+                return final;
+              }
+
+
+              if (newWindow) {
+                newWindow.document.write(`
+                        <html>
+                        <head>
+                          <title>تقرير الشحنة - إيجي كاش</title>
+                          <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+                          <style>
+                            @media print { .no-print { display: none !important; } }
+          
+                            .no-print button {
+                              background-color: #232564;
+                              color: #fff;
+                              border: none;
+                              padding: 0px;
+                              font-size: 25px;
+                              width: 200px;
+                              height: 60px;
+                              border-radius: 10px;
+                              cursor: pointer;
+                              transition: background-color 0.3s ease;
+                              font-family: mainfonts;
+                            }
+                            @media print {
+                            body {
+                              margin-right: 0px !important;;
+                            }
+                              }
+          
+                            body {
+                              font-family: 'Bressay';
+                              direction: rtl;
+                              width: 19cm;
+                              height: 26.7cm;
+                              box-sizing: border-box;
+                              margin-right: 20px;
+                            }
+                            h1 { font-size: 24px; text-align: center; }
+                            h2 { font-size: 20px; margin-right: 16px; }
+                            table { width: 100%; border-collapse: collapse; font-size: 18px; }
+                            th, td { border: 1px solid #000; text-align: center; font-weight: lighter; }
+                            .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; font-size: 18px; margin-top: 10px; }
+                            .signatures-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+                            .sign-line { font-size: 16px; direction: rtl; }
+                          </style>
+                        </head>
+                        <body>
+                          <h1 style="text-align: right ;">إيچى كاش للحلول النقدية</h1>
+                          <h2>إدارة العمليات والتشغيل</h2>
+                    
+                          <img src="EgyCash Logo.png" alt="EgyCash Logo" style="width: 200px; height: auto; position:fixed; left: 0px; top: 0px" />
+                    
+                          <h1>إقرار تسليم عهدة</h1>
+
+                          <div class="grid">
+                            <div>مشرف العمليات: ......................</div>
+                            <div>سيارة كود: ${convertToArabicNumbers(carNumber)}</div>
+                            <div>مسئول العمليات: ......................</div>
+                            <div>قائد الطاقم: ......................</div>
+                            <div>اليوم / التاريخ: ${convertToArabicNumbers(shipmentDate)}</div>
+                            <div>وقت الاستلام (ساعة / دقيقة): ............</div>
+                          </div>
+                    
+                          <div style="height:10px"></div>
+                          <h1>بيانات الشحنة</h1>
+                          <table>
+                            <thead><tr><th>البنك الرئيسي</th><th>من فرع</th><th>إلى فرع</th><th>المنطقة</th></tr></thead>
+                            <tbody><tr><td>${mainBank}</td><td>${fromBranch}</td><td>${toBranch}</td><td>${area}</td></tr></tbody>
+                          </table>
+                    
+                          <div style="height:10px"></div>
+                          <h1>قيمة الشحنة</h1>
+                          <table>
+                            <thead><tr><th>العملة</th><th>القيمة</th></tr></thead>
+                            <tbody>${currencyRows || '<tr><td colspan="2">لا توجد بيانات</td></tr>'}</tbody>
+                          </table>
+                    
+                          
+                    
+                          <div style="height:10px"></div>
+                          <h1>تفاصيل الحقائب / الصناديق / الكراتين</h1>
+                          <table>
+                            <thead><tr><th>عدد الحقائب</th><th>عدد الصناديق</th><th>عدد الكراتين</th></tr></thead>
+                            <tbody>
+                              <tr><td>${convertToArabicNumbers(bagCount)}</td><td>${convertToArabicNumbers(boxCount)}</td><td>${convertToArabicNumbers(cartoonCount)}</td></tr>
+                              <tr><td>${summarizeRanges(getBarcodes("حقيبة"))}</td><td>${summarizeRanges(getBarcodes("صندوق"))}</td><td></td></tr>
+                            </tbody>
+                          </table>
+                    
+                          <div style="text-align: right; margin-top: 10px; font-size: 18px;">
+                            <div>قيمة إجمالي الشحنة (بالأرقام): <strong>${totalAmountNumeric}</strong></div>
+                            <div>قيمة إجمالي الشحنة (بالحروف): <strong>${totalAmountText}</strong></div>
+                          </div>
+                    
+                          <div style="height:10px"></div>
+
+                    
+                          <div class="signatures-grid">
+                            <div class="sign-line"><strong>اسم أمين الخزينة:</strong> ................................</div>
+                            <div class="sign-line">التوقيع: .........................</div>
+                            <div class="sign-line"><strong>اسم مشرف الخزينة:</strong> ................................</div>
+                            <div class="sign-line">التوقيع: .........................</div>
+                          </div>
+                    
+                          <div class="no-print" style="margin-top: 20px; text-align: center;">
+                            <button onclick="window.print()">طباعة</button>
+                            <button onclick="window.close()" style="background-color: #642323;">تعديل</button>
+                          </div>
+          
+                          
+                        </body>
+                        </html>
+                        `);
+                newWindow.document.close();
+
+                const interval = setInterval(() => {
+                  if (newWindow.closed) {
+                    clearInterval(interval);
+                    showActionForm();
+                  }
+                }, 500);
+                newWindow.onblur = () => {
+                  if (!newWindow.closed) {
+                    newWindow.close();
+                    showActionForm();
+                  }
+                };
+              } else {
+                alert("يرجى السماح بفتح النوافذ المنبثقة من المتصفح.");
+              }
+            });
+          </script>
+
+          <script>
+            let allInputs = [];
+            let groupTitles = [];
+
+            function generateInputs() {
+              
+              const bagCount = parseInt(document.getElementById("bag_count").value) || 0;
+              const cartoonCount = parseInt(document.getElementById("cartoon_count").value) || 0;
+              const boxCount = parseInt(document.getElementById("box_count").value) || 0;
+              const barcodeContainer = document.getElementById("barcode_input");
+
+              const multiplier = parseInt(document.querySelector('input[name="bag_multiplier"]:checked').value);
+              const totalBags = bagCount * multiplier;
+              const totalCartoons = cartoonCount * 2;
+
+              barcodeContainer.innerHTML = "";
+              allInputs = [];
+              groupTitles = [];
+
+              function createGroup(title, count, label) {
+                if (count <= 0) return;
+
+                const titleDiv = document.createElement("div");
+                titleDiv.style = "font-weight: bold; font-size: 20px; margin: 15px 0 5px 0; font-family: mainfonts;";
+                barcodeContainer.appendChild(titleDiv);
+                groupTitles.push({ titleDiv, label });
+
+                const hr = document.createElement("hr");
+                hr.style = "margin: 10px 0; border: 1px solid #999;";
+                barcodeContainer.appendChild(hr);
+
+                for (let i = 1; i <= count; i++) {
+                  const input = document.createElement("input");
+                  input.type = "text";
+                  input.required = true;
+                  input.placeholder = `باركود ${label} ${i}`;
+                  input.classList.add("barcode-field");
+                  input.style = "margin: 5px; font-size: 18px; text-align: center; font-family: mainfonts; font-weight: bold;";
+                  barcodeContainer.appendChild(input);
+
+                  allInputs.push({ input, label });
+
+                  input.addEventListener("input", () => {
+                    // تصحيح الحرف الأول عند الحاجة
+                    let val = input.value.trim();
+                    if (val.startsWith("ث")) {
+                      val = "E" + val.slice(1);
+                    } else if (val.startsWith("ُ")) {
+                      val = "E" + val.slice(1);
+                    }
+                    input.value = val;
+
+                    checkForDuplicates(allInputs, input);
+                    updateTitles();
+                    updateHiddenFields();
+                  });
+
+
+                  function updateHiddenFields() {
+  const bagBarcodes = allInputs
+    .filter(item => item.label === "حقيبة")
+    .map(item => item.input.value.trim())
+    .filter(val => val !== "")
+    .join(","); // تخزنهم كسلسلة مفصولة بفواصل
+
+  const boxBarcodes = allInputs
+    .filter(item => item.label === "صندوق")
+    .map(item => item.input.value.trim())
+    .filter(val => val !== "")
+    .join(",");
+
+  document.getElementById("bag_barcodes").value = bagBarcodes;
+  document.getElementById("box_barcodes").value = boxBarcodes;
+}
+
+                  input.addEventListener("keypress", (e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      const index = allInputs.findIndex(obj => obj.input === input);
+                      if (index < allInputs.length - 1) {
+                        allInputs[index + 1].input.focus();
+                      } else {
+                        playDone();
+                        input.blur();
+                      }
+                    }
+                  });
+                }
+              }
+
+              createGroup("باركود الحقائب", totalBags, "حقيبة");
+              // createGroup("باركود الكراتين", totalCartoons, "كرتونة");
+              createGroup("باركود الصناديق", boxCount * 2, "صندوق");
+
+
+              updateTitles();
+              updateHiddenFields()
+            }
+
+            function checkForDuplicates(inputs, currentInput) {
+              const value = currentInput.value.trim();
+              const values = inputs.map(i => i.input.value.trim()).filter(val => val !== "");
+
+              const duplicates = values.filter((v, i, arr) => arr.indexOf(v) !== i);
+
+              if (duplicates.includes(value)) {
+                currentInput.style.border = "2px solid red";
+                playBeep();
+                setTimeout(() => {
+                  currentInput.value = "";
+                  currentInput.style.border = "";
+                  currentInput.focus();
+                  updateTitles();
+                }, 200);
+              } else {
+                currentInput.style.border = "";
+              }
+            }
+
+            function updateTitles() {
+              const groups = { حقيبة: [], كرتونة: [], صندوق: [] };
+              const seen = new Set();
+              const duplicates = new Set();
+
+              allInputs.forEach(({ input }) => {
+                let val = input.value.replace(/^\s+/, ""); // إزالة المسافات في البداية فقط
+                if (val && /^\d+$/.test(val)) {
+                  if (seen.has(val)) duplicates.add(val);
+                  seen.add(val);
+                }
+              });
+
+              allInputs.forEach(({ input, label }) => {
+                const val = input.value.trim();
+                if (val && !duplicates.has(val)) {
+                  groups[label].push(val);
+                }
+              });
+
+              groupTitles.forEach(({ titleDiv, label }) => {
+                const values = groups[label];
+                const summary = summarizeRanges(values);
+
+                let groupTitle = `باركود الـ${label === "حقيبة" ? "حقائب" : label === "كرتونة" ? "كراتين" : "صناديق"}`;
+                if (summary) {
+                  groupTitle += ` ${summary}`;
+                }
+
+                titleDiv.innerHTML = groupTitle;
+              });
+            }
+
+function summarizeRanges(barcodes) {
+  if (barcodes.length === 0) return "";
+
+  barcodes.sort((a, b) => {
+    const numA = parseInt(a.replace(/\D/g, ""), 10);
+    const numB = parseInt(b.replace(/\D/g, ""), 10);
+    return numA - numB;
+  });
+
+  const result = [];
+  let start = barcodes[0];
+  let prev = barcodes[0];
+
+  function barcodeNumber(val) {
+    return parseInt(val.replace(/\D/g, ""), 10);
+  }
+
+  for (let i = 1; i <= barcodes.length; i++) {
+    const current = barcodes[i];
+    const currentNum = current ? barcodeNumber(current) : null;
+    const prevNum = barcodeNumber(prev);
+
+    if (current && currentNum === prevNum + 1) {
+      prev = current;
+    } else {
+      if (start === prev) {
+        result.push(`<span style="color: red;">${start}</span>`);
+      } else {
+        result.push(`<span style="color: black;">[ ${start} - ${prev} ]</span>`);
+      }
+      start = current;
+      prev = current;
+    }
+  }
+
+  return result.join(" - ");
+}
+
+
+
+            function playBeep() {
+              const context = new AudioContext();
+              const oscillator = context.createOscillator();
+              const gain = context.createGain();
+
+              oscillator.type = "sine";
+              oscillator.frequency.setValueAtTime(1200, context.currentTime);
+              gain.gain.setValueAtTime(1, context.currentTime);
+
+              oscillator.connect(gain);
+              gain.connect(context.destination);
+
+              oscillator.start();
+              oscillator.stop(context.currentTime + 0.3);
+            }
+
+            function playDone() {
+              const context = new AudioContext();
+              const oscillator = context.createOscillator();
+              const gain = context.createGain();
+
+              oscillator.type = "square";
+              oscillator.frequency.setValueAtTime(700, context.currentTime);
+              gain.gain.setValueAtTime(1, context.currentTime);
+
+              oscillator.connect(gain);
+              gain.connect(context.destination);
+
+              oscillator.start();
+              oscillator.stop(context.currentTime + 0.8);
+            }
+
+            document.getElementById("bag_count").addEventListener("input", generateInputs);
+            document.getElementById("cartoon_count").addEventListener("input", generateInputs);
+            document.getElementById("box_count").addEventListener("input", generateInputs);
+            document.querySelectorAll('input[name="bag_multiplier"]').forEach(radio => {
+              radio.addEventListener("change", generateInputs);
+            });
+          </script>
+
+
+
+
+
+          <!-- <button type="submit">حفظ التغييرات</button> -->
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+
+  <script>
+    function pass_data3(id, recevied) {
+      document.getElementById('up_id').value = id;
+      document.getElementById('up_received').value = recevied;
+      console.log(id);
+      //console.log(recevied);
+      document.getElementById('editForm_val').submit();
+
+    }
+  </script>
+
+<script>
+  let shipmentDateFlatpickr = null;
+let mohDateFlatpickr = null;
+
+document.addEventListener('DOMContentLoaded', function () {
+  const shipmentDateInput = document.getElementById('shipmentDate_edit');
+  const mohDateInput = document.getElementById('mohDate_edit');
+
+  // تفعيل flatpickr للتواريخ
+  if (shipmentDateInput) {
+    shipmentDateFlatpickr = flatpickr(shipmentDateInput, {
+      enableTime: false,
+      dateFormat: 'Y-m-d',
+      locale: { firstDayOfWeek: 0 },
+      onChange: function(selectedDates) {
+        // عندما يتغير تاريخ shipmentDate
+        updateMohDate(selectedDates[0]);
+      }
+    });
+  }
+
+  if (mohDateInput) {
+    mohDateFlatpickr = flatpickr(mohDateInput, {
+      enableTime: false,
+      dateFormat: 'Y-m-d',
+      locale: { firstDayOfWeek: 0 },
+      minDate: () => {
+        // تعيين minDate استنادًا إلى قيمة shipmentDate
+        const shipmentDate = shipmentDateInput.value;
+        return shipmentDate ? shipmentDate : new Date().fp_incr(1);
+      }
+    });
+  }
+
+  // تلوين الأيام في التواريخ
+  function updateMohDate(baseDateStr) {
+    const baseDate = new Date(baseDateStr);
+
+    // تلوين يوم السبت والأحد في shipmentDate_edit
+    const shipmentDay = baseDate.getDay();
+    shipmentDateInput.style.backgroundColor = (shipmentDay === 5 || shipmentDay === 6) ? '#ff6666' : '';
+
+    // تحديث mohDate + التلوين
+    baseDate.setDate(baseDate.getDate() + 1);
+    const mohDateStr = baseDate.toISOString().split('T')[0];
+
+    // تحديث التاريخ في Flatpickr
+    if (mohDateFlatpickr) {
+      mohDateFlatpickr.setDate(mohDateStr, true);
+    } else {
+      mohDateInput.value = mohDateStr;
+    }
+
+    // تلوين أيام السبت والأحد في mohDate_edit
+    const mohDay = baseDate.getDay();
+    mohDateInput.style.backgroundColor = (mohDay === 5 || mohDay === 6) ? '#ff6666' : '';
+    
+    // تحديث minDate لـ mohDate بعد التغيير
+    if (mohDateFlatpickr) {
+      mohDateFlatpickr.set('minDate', mohDateStr);  // تحديث الحد الأدنى لـ mohDate بناءً على shipmentDate
+    }
+  }
+
+  // عند تغيير تاريخ shipmentDate
+  shipmentDateInput.addEventListener('change', function () {
+    updateMohDate(this.value);
+  });
+
+  // أول تحميل
+  updateMohDate(shipmentDateInput.value);
+});
+
+</script>
+
+
+<script>
+  
+  function pass_data(id, main_bank, from, to, currency, value, leader, rec_date, type, moh_date, area, notes, check_box, sec_bank) {
+  document.getElementById("edit_text").style.display = "block";
+  document.getElementById("delete_text").style.display = "none";
+  document.getElementById("modal-content").style.backgroundColor = "rgba(255, 255, 255, 0.1)";
+  document.getElementById("_id_up").value = id;
+
+  // البنك الرئيسي
+  mainBankInputField_edit.value = main_bank;
+  mainBankInputField_edit.disabled = false;
+
+  // تعبئة أسماء الفروع
+  fromBranchInputField_edit.value = from;
+  toBranchInputField_edit.value = to;
+
+  // البحث عن الفروع
+  const fromBranchObj = allBranches_edit.find(b => b.branche_name.trim() === from.trim());
+  const toBranchObj = allBranches_edit.find(b => b.branche_name.trim() === to.trim());
+
+  // تحديد البنوك
+  let fromBank = main_bank;
+  let toBank = sec_bank && sec_bank.trim() !== "" ? sec_bank : main_bank;
+
+  if (fromBranchObj?.bank_ops?.trim()) fromBank = fromBranchObj.bank_ops;
+  if (toBranchObj?.bank_ops?.trim()) toBank = toBranchObj.bank_ops;
+
+  fillBankDropdown(fromBankDropdown_edit, fromBank);
+  fillBankDropdown(toBankDropdown_edit, toBank);
+  updateBranchDatalist(fromBranchDatalist_edit, fromBank);
+  updateBranchDatalist(toBranchDatalist_edit, toBank);
+
+  // تحديث المنطقة
+  shipmentAreaInputField_edit.value = toBranchObj?.area || area;
+
+  // باقي الحقول
+  document.getElementById("teamLeader_edit00").value = leader;
+  document.getElementById("shipmentType_edit").value = type;
+  document.getElementById("shipmentDate_edit").value = new Date(rec_date).toLocaleDateString('sv-SE');
+  document.getElementById("mohDate_edit").value = new Date(moh_date).toLocaleDateString('sv-SE');
+  document.getElementById("shipment_notes_edit").value = notes;
+  document.getElementById("serial_check_edit").checked =
+    check_box === true || check_box === "true" || check_box === 1 || check_box === "1";
+
+  // 🟢 التعامل مع العملة المتعددة
+  const currencyArray = currency.split(',');
+  const valueArray = value.split(',');
+
+  // checkbox للعملة المتعددة
+  const multiCurrencyCheck = document.getElementById("multi_currencyedit");
+  multiCurrencyCheck.checked = currencyArray.length > 1;
+  multiCurrencyCheck.disabled = false;
+
+  // إظهار الصفوف الإضافية للعملة والقيمة
+  for (let i = 1; i <= 17; i++) {
+    const curEl = document.getElementById(i === 1 ? "currency_edit1" : `editcurrency${i}`);
+    const valEl = document.getElementById(i === 1 ? "contractValue_edit" : `editcontractValue${i}`);
+
+    if (curEl && valEl) {
+      if (currencyArray[i - 1]) {
+        curEl.value = currencyArray[i - 1].trim();
+        valEl.value = valueArray[i - 1] ? valueArray[i - 1].trim() : "";
+        curEl.parentElement.style.display = "block";
+        valEl.parentElement.style.display = "block";
+        curEl.disabled = false;
+        valEl.disabled = false;
+      } else {
+        curEl.parentElement.style.display = "none";
+        valEl.parentElement.style.display = "none";
+      }
+    }
+  }
+
+  // تحديث flatpickr لو موجود
+  if (shipmentDateFlatpickr) shipmentDateFlatpickr.setDate(new Date(rec_date), true);
+  if (mohDateFlatpickr) mohDateFlatpickr.setDate(new Date(moh_date), true);
+}
+
+
+  var modal = document.getElementById("editModal");
+  var editButtons = document.querySelectorAll("table .edit-btn");
+  editButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      modal.style.display = "block";
+    });
+  });
+
+  function clearShipmentData() {
+    ['mainBank_edit00', 'fromBranch_edit', 'toBranch_edit', 'shipment_area_edit',
+     'teamLeader_edit00', 'shipmentType_edit', 'shipmentDate_edit', 'mohDate_edit',
+     'bag_count', 'box_count', 'cartoon_count'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+  }
+
+  document.querySelector(".modal-content .close").onclick = () => {
+    modal.style.display = "none";
+    clearShipmentData();
+  };
+
+  window.onclick = function (event) {
+    if (event.target == modal) {
+      modal.style.display = "none";
+      clearShipmentData();
+    }
+  };
+
+  document.getElementById("editForm").addEventListener("submit", function (event) {
+    modal.style.display = "none";
+    clearShipmentData();
+  });
+</script>
+
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+  <script>
+    function download(content, filename, contentType) {
+      const blob = new Blob([content], { type: contentType });
+      const link = document.createElement("a");
+      if (link.download !== undefined) {
+        const url = URL.createObjectURL(blob);
+        link.setAttribute("href", url);
+        link.setAttribute("download", filename);
+        link.style.visibility = "hidden";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+    }
+
+    function exportToExcel() {
+      const headers = [
+        "م",
+        "اسم البنك",
+        "من فرع",
+        "الى فرع",
+        "العملة",
+        "قيمة الشحنه المراد تسليمها",
+        "قائد الطاقم",
+        "التاريخ",
+        "النوع",
+        "المنطقة",
+        "ملاحظات",
+        // "تعديل / إستلام / حذف"
+      ];
+
+      const table = document.querySelector("table");
+      const rows = Array.from(table.querySelectorAll("tr"));
+      const dataRows = rows.slice(1); // Adjust the filter condition as needed
+      const data = [
+        headers, // Include headers as the first row
+        ...dataRows.map((row) =>
+          Array.from(row.querySelectorAll("th, td")).map((cell) =>
+            cell.textContent.trim()
+          )
+        ),
+      ];
+
+      const worksheet = XLSX.utils.aoa_to_sheet(data);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "تشغيلة يوم");
+      const currentDate = new Date();
+      const dateString =
+        currentDate.getFullYear() +
+        "-" +
+        (currentDate.getMonth() + 1) +
+        "-" +
+        currentDate.getDate();
+      const filename = "table_" + dateString + ".xlsx";
+
+      // Set RTL for the workbook view
+      if (workbook.Workbook) {
+        if (!workbook.Workbook.Views) {
+          workbook.Workbook.Views = [{}];
+        }
+        workbook.Workbook.Views[0].RTL = true;
+      }
+
+      XLSX.writeFile(workbook, filename);
+    }
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const shipmentDateInput = document.getElementById('shipmentDate');
+      const mohDateInput = document.getElementById('mohDate');
+      const currentDateText = document.getElementById('currentDate');
+
+      const today = new Date();
+      const todayStr = today.toISOString().split('T')[0];
+      shipmentDateInput.value = todayStr;
+
+      // Flatpickr for mohDate — define before updateMohDate
+      const mohDatePicker = flatpickr("#mohDate", {
+        enableTime: false,
+        minDate: new Date().fp_incr(1),  // تمنع اختيار النهاردة
+        locale: { firstDayOfWeek: 0 }
+      });
+
+
+      // Function to set mohDate +1 day and highlight weekends
+      function updateMohDate(baseDateStr) {
+        const baseDate = new Date(baseDateStr);
+
+        // 🔴 Highlight shipmentDate if Friday or Saturday
+        const shipmentDay = baseDate.getDay();
+        if (shipmentDay === 5 || shipmentDay === 6) {
+          shipmentDateInput.style.backgroundColor = '#ff6666';
+        } else {
+          shipmentDateInput.style.backgroundColor = '';
+        }
+
+        // ➕ 1 day for mohDate
+        baseDate.setDate(baseDate.getDate() + 1);
+        const mohDateStr = baseDate.toISOString().split('T')[0];
+        mohDatePicker.setDate(mohDateStr, true); // Set flatpickr + input value
+
+        // 🔴 Highlight mohDate if Friday or Saturday
+        const mohDay = baseDate.getDay();
+        if (mohDay === 5 || mohDay === 6) {
+          mohDateInput.style.backgroundColor = '#ff6666';
+        } else {
+          mohDateInput.style.backgroundColor = '';
+        }
+      }
+
+      updateMohDate(todayStr); // Initial set on page load
+
+      // On shipmentDate change
+      shipmentDateInput.addEventListener('change', function () {
+        updateMohDate(this.value);
+      });
+
+      // Display today's date in Arabic
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      currentDateText.textContent = today.toLocaleDateString('ar-EG', options);
+
+      // Auto-focus on next input
+      const formElements = document.querySelectorAll('.form-group select, .form-group input');
+      formElements.forEach(function (element, index) {
+        element.addEventListener('change', function () {
+          if (index < formElements.length - 1) {
+            formElements[index + 1].focus();
+          }
+        });
+      });
+
+      // Flatpickr for shipmentDate
+      flatpickr("#shipmentDate", {
+        enableTime: false,
+        minDate: "today",
+        locale: { firstDayOfWeek: 0 }
+      });
+    });
+  </script>
+
+  <script>
+    let navigation = document.querySelector('.navigation');
+    let toggle = document.querySelector('.toggle');
+    let mains = document.querySelector('.main');
+    toggle.onclick = function () {
+      navigation.classList.toggle('active');
+      mains.classList.toggle('active');
+    }  
+  </script>
+
+
+
+  <script>
+    let list = document.querySelectorAll('.list');
+    for (let i = 0; i < list.length; i++) {
+      list[i].onclick = function () {
+        let j = 0;
+        while (j < list.length) {
+          list[j++].className = 'list';
+        }
+        list[i].className = 'list active';
+      }
+    }
+  </script>
+
+  <script>
+
+    var elem = document.documentElement;
+    function openFullscreen() {
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.webkitRequestFullscreen) { /* Safari */
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) { /* IE11 */
+        elem.msRequestFullscreen();
+      }
+    }
+
+    function closeFullscreen() {
+      if (document.exitFullscreen) {
+
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) { /* Safari */
+        document.webkitExitFullscreen();
+      } else if (document.msExitFullscreen) { /* IE11 */
+        document.msExitFullscreen();
+      }
+    }
+  </script>
+
+  <script>
+
+    let fullscreen = document.querySelectorAll('.fullscreen');
+    for (let i = 0; i < fullscreen.length; i++) {
+      fullscreen[i].onclick = function () {
+        let j = 0;
+        while (j < fullscreen.length) {
+          fullscreen[j++].className = 'fullscreen';
+        }
+        fullscreen[i].className = 'fullscreen active';
+      }
+    }
+  </script>
+
+  <script>
+
+    function search_click() {
+      var num = 'hello';
+      document.getElementById("demo").innerHTML = num;
+    }
+
+  </script>
+
+
+
+  <script>
+
+    var inputField = document.getElementById("contractValue");
+
+    inputField.onkeyup = function () {
+      var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+      if (document.getElementById('multi_currency').checked == true) {
+        document.getElementById('cr2').style.display = "block";
+        document.getElementById('va2').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('cr2').style.display = "none";
+        document.getElementById('va2').style.display = "none";
+      }
+    }
+
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("contractValue2");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currency').checked == true) {
+        document.getElementById('cr3').style.display = "block";
+        document.getElementById('va3').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('cr3').style.display = "none";
+        document.getElementById('va3').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField3 = document.getElementById("contractValue3");
+
+    inputField3.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currency').checked == true) {
+        document.getElementById('cr4').style.display = "block";
+        document.getElementById('va4').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('cr4').style.display = "none";
+        document.getElementById('va4').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("contractValue4");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currency').checked == true) {
+        document.getElementById('cr5').style.display = "block";
+        document.getElementById('va5').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('cr5').style.display = "none";
+        document.getElementById('va5').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("contractValue5");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currency').checked == true) {
+        document.getElementById('cr6').style.display = "block";
+        document.getElementById('va6').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('cr6').style.display = "none";
+        document.getElementById('va6').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("contractValue6");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currency').checked == true) {
+        document.getElementById('cr7').style.display = "block";
+        document.getElementById('va7').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('cr7').style.display = "none";
+        document.getElementById('va7').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("contractValue7");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currency').checked == true) {
+        document.getElementById('cr8').style.display = "block";
+        document.getElementById('va8').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('cr8').style.display = "none";
+        document.getElementById('va8').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("contractValue8");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currency').checked == true) {
+        document.getElementById('cr9').style.display = "block";
+        document.getElementById('va9').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('cr9').style.display = "none";
+        document.getElementById('va9').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("contractValue9");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currency').checked == true) {
+        document.getElementById('cr10').style.display = "block";
+        document.getElementById('va10').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('cr10').style.display = "none";
+        document.getElementById('va10').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("contractValue10");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currency').checked == true) {
+        document.getElementById('cr11').style.display = "block";
+        document.getElementById('va11').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('cr11').style.display = "none";
+        document.getElementById('va11').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("contractValue11");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currency').checked == true) {
+        document.getElementById('cr12').style.display = "block";
+        document.getElementById('va12').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('cr12').style.display = "none";
+        document.getElementById('va12').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("contractValue12");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currency').checked == true) {
+        document.getElementById('cr13').style.display = "block";
+        document.getElementById('va13').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('cr13').style.display = "none";
+        document.getElementById('va13').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("contractValue13");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currency').checked == true) {
+        document.getElementById('cr14').style.display = "block";
+        document.getElementById('va14').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('cr14').style.display = "none";
+        document.getElementById('va14').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("contractValue14");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currency').checked == true) {
+        document.getElementById('cr15').style.display = "block";
+        document.getElementById('va15').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('cr15').style.display = "none";
+        document.getElementById('va15').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("contractValue15");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currency').checked == true) {
+        document.getElementById('cr16').style.display = "block";
+        document.getElementById('va16').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('cr16').style.display = "none";
+        document.getElementById('va16').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("contractValue16");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currency').checked == true) {
+        document.getElementById('cr17').style.display = "block";
+        document.getElementById('va17').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('cr17').style.display = "none";
+        document.getElementById('va17').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("contractValue17");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      // if (document.getElementById('multi_currency').checked == true) {
+      //     document.getElementById('cr18').style.display = "block";
+      //     document.getElementById('va18').style.display = "block";
+      //   }
+
+      //   if (this.value == "") {
+      //     document.getElementById('cr18').style.display = "none";
+      //     document.getElementById('va18').style.display = "none";
+      //   }
+    }
+
+  </script>
+
+
+
+  <script>
+    var x = document.getElementById("logout_val").value;
+    console.log(x);
+
+  </script>
+
+  <script>
+
+    document.addEventListener('DOMContentLoaded', () => {
+  var inputField = document.getElementById("contractValue_edit");
+  if (!inputField) return;
+
+  inputField.onkeyup = function () {
+    // إزالة أي حرف غير رقم أو نقطة
+    var removeChar = this.value.replace(/[^0-9.]/g, '');
+    // منع أكثر من نقطة
+    var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1');
+
+    // تقسيم الرقم قبل وبعد النقطة
+    var parts = removeExtraDot.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+    // إعادة دمج الجزء العشري (لو موجود)
+    this.value = parts.join(".");
+
+    // عرض الحقول الإضافية إذا multi_currencyedit متعلم
+    if (document.getElementById('multi_currencyedit').checked) {
+      document.getElementById('editcr2').style.display = "block";
+      document.getElementById('editva2').style.display = "block";
+    } else if (this.value === "") {
+      document.getElementById('editcr2').style.display = "none";
+      document.getElementById('editva2').style.display = "none";
+    }
+  };
+});
+
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("editcontractValue2");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currencyedit').checked == true) {
+        document.getElementById('editcr3').style.display = "block";
+        document.getElementById('editva3').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('editcr3').style.display = "none";
+        document.getElementById('editva3').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField3 = document.getElementById("editcontractValue3");
+
+    inputField3.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currencyedit').checked == true) {
+        document.getElementById('editcr4').style.display = "block";
+        document.getElementById('editva4').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('editcr4').style.display = "none";
+        document.getElementById('editva4').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("editcontractValue4");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currencyedit').checked == true) {
+        document.getElementById('editcr5').style.display = "block";
+        document.getElementById('editva5').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('editcr5').style.display = "none";
+        document.getElementById('editva5').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("editcontractValue5");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currencyedit').checked == true) {
+        document.getElementById('editcr6').style.display = "block";
+        document.getElementById('editva6').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('editcr6').style.display = "none";
+        document.getElementById('editva6').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("editcontractValue6");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currencyedit').checked == true) {
+        document.getElementById('editcr7').style.display = "block";
+        document.getElementById('editva7').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('editcr7').style.display = "none";
+        document.getElementById('editva7').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("editcontractValue7");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currencyedit').checked == true) {
+        document.getElementById('editcr8').style.display = "block";
+        document.getElementById('editva8').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('editcr8').style.display = "none";
+        document.getElementById('editva8').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("editcontractValue8");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currencyedit').checked == true) {
+        document.getElementById('editcr9').style.display = "block";
+        document.getElementById('editva9').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('editcr9').style.display = "none";
+        document.getElementById('editva9').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("editcontractValue9");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currencyedit').checked == true) {
+        document.getElementById('editcr10').style.display = "block";
+        document.getElementById('editva10').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('editcr10').style.display = "none";
+        document.getElementById('editva10').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("editcontractValue10");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currencyedit').checked == true) {
+        document.getElementById('editcr11').style.display = "block";
+        document.getElementById('editva11').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('editcr11').style.display = "none";
+        document.getElementById('editva11').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("editcontractValue11");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currencyedit').checked == true) {
+        document.getElementById('editcr12').style.display = "block";
+        document.getElementById('editva12').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('editcr12').style.display = "none";
+        document.getElementById('editva12').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("editcontractValue12");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currencyedit').checked == true) {
+        document.getElementById('editcr13').style.display = "block";
+        document.getElementById('editva13').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('editcr13').style.display = "none";
+        document.getElementById('editva13').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("editcontractValue13");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currencyedit').checked == true) {
+        document.getElementById('editcr14').style.display = "block";
+        document.getElementById('editva14').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('editcr14').style.display = "none";
+        document.getElementById('editva14').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("editcontractValue14");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currencyedit').checked == true) {
+        document.getElementById('editcr15').style.display = "block";
+        document.getElementById('editva15').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('editcr15').style.display = "none";
+        document.getElementById('editva15').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("editcontractValue15");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currencyedit').checked == true) {
+        document.getElementById('editcr16').style.display = "block";
+        document.getElementById('editva16').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('editcr16').style.display = "none";
+        document.getElementById('editva16').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("editcontractValue16");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      if (document.getElementById('multi_currencyedit').checked == true) {
+        document.getElementById('editcr17').style.display = "block";
+        document.getElementById('editva17').style.display = "block";
+      }
+
+      if (this.value == "") {
+        document.getElementById('editcr17').style.display = "none";
+        document.getElementById('editva17').style.display = "none";
+      }
+    }
+
+  </script>
+
+  <script>
+
+    var inputField = document.getElementById("editcontractValue17");
+
+    inputField.onkeyup = function () {
+            var removeChar = this.value.replace(/[^0-9.]/g, ''); // يسمح بالأرقام والنقطة فقط
+      var removeExtraDot = removeChar.replace(/(\..*?)\./g, '$1'); // يمنع أكتر من نقطة
+
+      // نقسم الرقم على النقطة (قبلها وبعدها)
+      var parts = removeExtraDot.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); // فواصل في الجزء الصحيح
+
+      // نرجعهم تاني مع بعض
+      this.value = parts.join(".");
+
+
+      // if (document.getElementById('multi_currency').checked == true) {
+      //     document.getElementById('cr18').style.display = "block";
+      //     document.getElementById('va18').style.display = "block";
+      //   }
+
+      //   if (this.value == "") {
+      //     document.getElementById('cr18').style.display = "none";
+      //     document.getElementById('va18').style.display = "none";
+      //   }
+    }
+
+  </script>
+
+  <script>
+    function mainBank_validation() {
+      let input = document.getElementById('mainBank').value;
+      let options = document.getElementById('mainBank00').options;
+      let found = false;
+      for (let i = 0; i < options.length; i++) {
+        if (options[i].value === input) {
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        document.getElementById('validationMessage').style.display = 'block';
+        document.getElementById('sub_one').disabled = true;
+        document.getElementById('sub_one').style.backgroundColor = "gray";
+      } else {
+        document.getElementById('validationMessage').style.display = 'none';
+        document.getElementById('sub_one').disabled = false;
+        document.getElementById('sub_one').style.backgroundColor = "#232564";
+      }
+    }
+
+  </script>
+
+
+
+  <script>
+    function mainBankValidation_mainBank() {
+      let input = document.getElementById('mainBank').value;
+      let options = document.getElementById('mainBank00').options;
+      let found = false;
+      for (let i = 0; i < options.length; i++) {
+        if (options[i].value === input) {
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        document.getElementById('validationMessage').style.display = 'block';
+        document.getElementById('sub_one').disabled = true;
+        document.getElementById('sub_one').style.backgroundColor = "gray";
+      } else {
+        document.getElementById('validationMessage').style.display = 'none';
+        document.getElementById('sub_one').disabled = false;
+        document.getElementById('sub_one').style.backgroundColor = "#232564";
+      }
+    }
+  </script>
+
+  <script>
+    function mainBankValidation_fromBranch() {
+      let input = document.getElementById('fromBranch00').value;
+      let options = document.getElementById('fromBranch').options;
+      let found = false;
+      for (let i = 0; i < options.length; i++) {
+        if (options[i].value === input) {
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        document.getElementById('validationMessage').style.display = 'block';
+        document.getElementById('sub_one').disabled = true;
+        document.getElementById('sub_one').style.backgroundColor = "gray";
+      } else {
+        document.getElementById('validationMessage').style.display = 'none';
+        document.getElementById('sub_one').disabled = false;
+        document.getElementById('sub_one').style.backgroundColor = "#232564";
+      }
+    }
+  </script>
+
+  <script>
+    function mainBankValidation_toBranch() {
+      let input = document.getElementById('toBranch00').value;
+      let options = document.getElementById('toBranch').options;
+      let found = false;
+      for (let i = 0; i < options.length; i++) {
+        if (options[i].value === input) {
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        document.getElementById('validationMessage').style.display = 'block';
+        document.getElementById('sub_one').disabled = true;
+        document.getElementById('sub_one').style.backgroundColor = "gray";
+      } else {
+        document.getElementById('validationMessage').style.display = 'none';
+        document.getElementById('sub_one').disabled = false;
+        document.getElementById('sub_one').style.backgroundColor = "#232564";
+      }
+    }
+  </script>
+
+  <script>
+    function mainBankValidation_teamLeader() {
+      let input = document.getElementById('teamLeader00').value;
+      let options = document.getElementById('teamLeader').options;
+      let found = false;
+      for (let i = 0; i < options.length; i++) {
+        if (options[i].value === input) {
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        document.getElementById('validationMessage').style.display = 'block';
+        document.getElementById('sub_one').disabled = true;
+        document.getElementById('sub_one').style.backgroundColor = "gray";
+      } else {
+        document.getElementById('validationMessage').style.display = 'none';
+        document.getElementById('sub_one').disabled = false;
+        document.getElementById('sub_one').style.backgroundColor = "#232564";
+      }
+    }
+  </script>
+
+
+  <script>
+    function editModalValidation_mainBank() {
+      let input = document.getElementById('mainBank_edit00').value;
+      let options = document.getElementById('mainBank_edit').options;
+      let found = false;
+      for (let i = 0; i < options.length; i++) {
+        if (options[i].value === input) {
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        document.getElementById('validationMessage00').style.display = 'block';
+        document.getElementById('save_data').disabled = true;
+        document.getElementById('_id_up').value = null;
+        document.getElementById('save_data').style.backgroundColor = "gray";
+      } else {
+        document.getElementById('validationMessage00').style.display = 'none';
+        document.getElementById('save_data').disabled = false;
+        document.getElementById('save_data').style.backgroundColor = "#232564";
+      }
+    }
+  </script>
+
+  <script>
+    function editModalValidation_fromBranch() {
+      let input = document.getElementById('fromBranch_edit').value;
+      let options = document.getElementById('fromBranch').options;
+      let found = false;
+      for (let i = 0; i < options.length; i++) {
+        if (options[i].value === input) {
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        document.getElementById('validationMessage00').style.display = 'block';
+        document.getElementById('save_data').disabled = true;
+        document.getElementById('_id_up').value = null;
+        document.getElementById('save_data').style.backgroundColor = "gray";
+      } else {
+        document.getElementById('validationMessage00').style.display = 'none';
+        document.getElementById('save_data').disabled = false;
+        document.getElementById('save_data').style.backgroundColor = "#232564";
+      }
+    }
+  </script>
+
+  <script>
+    function editModalValidation_toBranch() {
+      let input = document.getElementById('toBranch_edit').value;
+      let options = document.getElementById('toBranch').options;
+      let found = false;
+      for (let i = 0; i < options.length; i++) {
+        if (options[i].value === input) {
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        document.getElementById('validationMessage00').style.display = 'block';
+        document.getElementById('save_data').disabled = true;
+        document.getElementById('_id_up').value = null;
+        document.getElementById('save_data').style.backgroundColor = "gray";
+      } else {
+        document.getElementById('validationMessage00').style.display = 'none';
+        document.getElementById('save_data').disabled = false;
+        document.getElementById('save_data').style.backgroundColor = "#232564";
+      }
+    }
+  </script>
+
+  <script>
+    function editModalValidation_teamLeader() {
+      let input = document.getElementById('teamLeader_edit00').value;
+      let options = document.getElementById('teamLeader_edit').options;
+      let found = false;
+      for (let i = 0; i < options.length; i++) {
+        if (options[i].value === input) {
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        document.getElementById('validationMessage00').style.display = 'block';
+        document.getElementById('save_data').disabled = true;
+        document.getElementById('_id_up').value = null;
+        document.getElementById('save_data').style.backgroundColor = "gray";
+      } else {
+        document.getElementById('validationMessage00').style.display = 'none';
+        document.getElementById('save_data').disabled = false;
+        document.getElementById('save_data').style.backgroundColor = "#232564";
+      }
+    }
+  </script>
+
+  <script>
+    document.getElementById('multi_currency').addEventListener('change', function () {
+
+      if (this.checked) {
+
+        if (document.getElementById('contractValue').value != "") {
+          document.getElementById('cr2').style.display = "block";
+          document.getElementById('va2').style.display = "block";
+        }
+
+
+      } else {
+        document.getElementById('cr2').style.display = "none";
+        document.getElementById('va2').style.display = "none";
+        document.getElementById('cr3').style.display = "none";
+        document.getElementById('va3').style.display = "none";
+        document.getElementById('cr4').style.display = "none";
+        document.getElementById('va4').style.display = "none";
+        document.getElementById('cr5').style.display = "none";
+        document.getElementById('va5').style.display = "none";
+        document.getElementById('cr6').style.display = "none";
+        document.getElementById('va6').style.display = "none";
+        document.getElementById('cr7').style.display = "none";
+        document.getElementById('va7').style.display = "none";
+        document.getElementById('cr8').style.display = "none";
+        document.getElementById('va8').style.display = "none";
+        document.getElementById('cr9').style.display = "none";
+        document.getElementById('va9').style.display = "none";
+        document.getElementById('cr10').style.display = "none";
+        document.getElementById('va10').style.display = "none";
+        document.getElementById('cr11').style.display = "none";
+        document.getElementById('va11').style.display = "none";
+        document.getElementById('cr12').style.display = "none";
+        document.getElementById('va12').style.display = "none";
+        document.getElementById('cr13').style.display = "none";
+        document.getElementById('va13').style.display = "none";
+        document.getElementById('cr14').style.display = "none";
+        document.getElementById('va14').style.display = "none";
+        document.getElementById('cr15').style.display = "none";
+        document.getElementById('va15').style.display = "none";
+        document.getElementById('cr16').style.display = "none";
+        document.getElementById('va16').style.display = "none";
+        document.getElementById('cr17').style.display = "none";
+        document.getElementById('va17').style.display = "none";
+
+
+      }
+    })
+  </script>
+
+  <script>
+    document.getElementById('multi_currencyedit').addEventListener('change', function () {
+
+      if (this.checked) {
+
+        if (document.getElementById('contractValue').value != "") {
+          document.getElementById('editcr2').style.display = "block";
+          document.getElementById('editva2').style.display = "block";
+        }
+
+
+      } else {
+        document.getElementById('editcr2').style.display = "none";
+        document.getElementById('editva2').style.display = "none";
+        document.getElementById('editcr3').style.display = "none";
+        document.getElementById('editva3').style.display = "none";
+        document.getElementById('editcr4').style.display = "none";
+        document.getElementById('editva4').style.display = "none";
+        document.getElementById('editcr5').style.display = "none";
+        document.getElementById('editva5').style.display = "none";
+        document.getElementById('editcr6').style.display = "none";
+        document.getElementById('editva6').style.display = "none";
+        document.getElementById('editcr7').style.display = "none";
+        document.getElementById('editva7').style.display = "none";
+        document.getElementById('editcr8').style.display = "none";
+        document.getElementById('editva8').style.display = "none";
+        document.getElementById('editcr9').style.display = "none";
+        document.getElementById('editva9').style.display = "none";
+        document.getElementById('editcr10').style.display = "none";
+        document.getElementById('editva10').style.display = "none";
+        document.getElementById('editcr11').style.display = "none";
+        document.getElementById('editva11').style.display = "none";
+        document.getElementById('editcr12').style.display = "none";
+        document.getElementById('editva12').style.display = "none";
+        document.getElementById('editcr13').style.display = "none";
+        document.getElementById('editva13').style.display = "none";
+        document.getElementById('editcr14').style.display = "none";
+        document.getElementById('editva14').style.display = "none";
+        document.getElementById('editcr15').style.display = "none";
+        document.getElementById('editva15').style.display = "none";
+        document.getElementById('editcr16').style.display = "none";
+        document.getElementById('editva16').style.display = "none";
+        document.getElementById('editcr17').style.display = "none";
+        document.getElementById('editva17').style.display = "none";
+
+
+      }
+    })
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      populateFilters();
+      // Add event listeners to filter selects
+      document.querySelectorAll(".filter-select").forEach(select => {
+        select.addEventListener('change', () => filterTable());
+      });
+    });
+
+    function populateFilters() {
+      var table = document.getElementById("transactionTable");
+      var headers = table.querySelectorAll("thead tr th");
+      var filters = document.querySelectorAll(".filter-select");
+
+      filters.forEach((filter, index) => {
+        var uniqueValues = new Set();
+        var rows = table.querySelectorAll("tbody tr");
+        rows.forEach(row => {
+          var cell = row.cells[index + 1]; // Skip the first column (Close)
+          if (cell) {
+            uniqueValues.add(cell.textContent.trim());
+          }
+        });
+
+        uniqueValues.forEach(value => {
+          var option = document.createElement("option");
+          option.value = value;
+          option.textContent = value;
+          filter.appendChild(option);
+        });
+      });
+    }
+
+    function filterTable() {
+      var table = document.getElementById("transactionTable");
+      var rows = table.getElementsByTagName("tr");
+      var selectElements = document.querySelectorAll(".filter-select");
+      var filters = Array.from(selectElements).map(select =>
+        Array.from(select.selectedOptions).map(option => option.value.toUpperCase())
+      );
+
+      for (var i = 1; i < rows.length; i++) {
+        var row = rows[i];
+        var cells = row.getElementsByTagName("td");
+        var showRow = true;
+
+        for (var j = 0; j < filters.length; j++) {
+          var cell = cells[j + 1]; // +1 to skip the first column if necessary
+          if (filters[j].length > 0 && cell) {
+            var cellValue = cell.textContent || cell.innerText;
+            // Check if the cell value matches any of the selected values
+            if (!filters[j].some(filterValue => cellValue.toUpperCase().indexOf(filterValue) !== -1)) {
+              showRow = false;
+              break;
+            }
+          }
+        }
+
+        row.style.display = showRow ? "" : "none";
+      }
+    }
+  </script>
+
+  <script>
+    var egp = 0;
+    var usd = 0;
+    var euro = 0;
+    var gbp = 0;
+    var riyal_sau = 0;
+    var dirham = 0;
+    var dinar_jor = 0;
+    var riyal_qat = 0;
+    var dollar_can = 0;
+    var dinar_quw = 0;
+    var franc = 0;
+    var dinar_bah = 0;
+    var riyal_oma = 0;
+    var krona_swe = 0;
+    var krona_dan = 0;
+    var dollar_aus = 0;
+    var yen = 0;
+    var krona_nor = 0;
+
+    var egp1 = 0;
+    var usd1 = 0;
+    var euro1 = 0;
+    var gbp1 = 0;
+    var riyal_sau1 = 0;
+    var dirham1 = 0;
+    var dinar_jor1 = 0;
+    var riyal_qat1 = 0;
+    var dollar_can1 = 0;
+    var dinar_quw1 = 0;
+    var franc1 = 0;
+    var dinar_bah1 = 0;
+    var riyal_oma1 = 0;
+    var krona_swe1 = 0;
+    var krona_dan1 = 0;
+    var dollar_aus1 = 0;
+    var yen1 = 0;
+    var krona_nor1 = 0;
+
+    var currencyArray00 = null;
+    var valueArray00 = null;
+    var currencyArray01 = null;
+    var valueArray01 = null;
+
+    `<% transactions_data.forEach(transaction_data => { %>`
+    var currencyArray00 = (`<%=transaction_data.currencies%>`).split(',');
+    // console.log(currencyArray00);
+    var valueArray00 = (`<%=transaction_data.values%>`).split(',');
+
+    for (i = 0; i < currencyArray00.length; i++) {
+      // if (`<%=transaction_data.type%>` == "يومي") {
+      if (currencyArray00[i] == "مصري") {
+        egp = egp + parseInt(valueArray00[i]);
+      } else if (currencyArray00[i] == "يورو") {
+        euro = euro + parseInt(valueArray00[i]);
+      } else if (currencyArray00[i] == "استرلينى") {
+        gbp = gbp + parseInt(valueArray00[i]);
+      } else if (currencyArray00[i] == "دولار") {
+        usd = usd + parseInt(valueArray00[i]);
+      } else if (currencyArray00[i] == "سعودي") {
+        riyal_sau = riyal_sau + parseInt(valueArray00[i]);
+      } else if (currencyArray00[i] == "اماراتى") {
+        dirham = dirham + parseInt(valueArray00[i]);
+      } else if (currencyArray00[i] == "اردنى") {
+        dinar_jor = dinar_jor + parseInt(valueArray00[i]);
+      } else if (currencyArray00[i] == "قطرى") {
+        riyal_qat = riyal_qat + parseInt(valueArray00[i]);
+      } else if (currencyArray00[i] == "كندى") {
+        dollar_can = dollar_can + parseInt(valueArray00[i]);
+      } else if (currencyArray00[i] == "كويتي") {
+        dinar_quw = dinar_quw + parseInt(valueArray00[i]);
+      } else if (currencyArray00[i] == "سويسرى") {
+        franc = franc + parseInt(valueArray00[i]);
+      } else if (currencyArray00[i] == "بحريني") {
+        dinar_bah = dinar_bah + parseInt(valueArray00[i]);
+      } else if (currencyArray00[i] == "عماني") {
+        riyal_oma = riyal_oma + parseInt(valueArray00[i]);
+      } else if (currencyArray00[i] == "سويدى") {
+        krona_swe = krona_swe + parseInt(valueArray00[i]);
+      } else if (currencyArray00[i] == "دنماركي") {
+        krona_dan = krona_dan + parseInt(valueArray00[i]);
+      } else if (currencyArray00[i] == "استرالى") {
+        dollar_aus = dollar_aus + parseInt(valueArray00[i]);
+      } else if (currencyArray00[i] == "ياباني") {
+        yen = yen + parseInt(valueArray00[i]);
+      } else if (currencyArray00[i] == "نرويجي") {
+        krona_nor = krona_nor + parseInt(valueArray00[i]);
+      }
+      // }
+    }
+
+    `  <% }) %>`
+
+    egp1 = egp;
+    euro1 = euro;
+    gbp1 = gbp;
+    usd1 = usd;
+    riyal_sau1 = riyal_sau;
+    dirham1 = dirham;
+    dinar_jor1 = dinar_jor;
+    riyal_qat1 = riyal_qat;
+    dollar_can1 = dollar_can;
+    dinar_quw1 = dinar_quw;
+    franc1 = franc;
+    dinar_bah1 = dinar_bah;
+    riyal_oma1 = riyal_oma;
+    krona_swe1 = krona_swe;
+    krona_dan1 = krona_dan;
+    dollar_aus1 = dollar_aus;
+    yen1 = yen;
+    krona_nor1 = krona_nor;
+
+
+
+    // console.log(egp1);
+    // console.log(usd1);
+    // console.log(euro1);
+    // console.log(gbp1);
+    // console.log(riyal_sau1);
+    // console.log(dirham1);
+    // console.log(dinar_jor1);
+    // console.log(riyal_qat1);
+    // console.log(dollar_can1);
+    // console.log(dinar_quw1);
+    // console.log(franc1);
+    // console.log(dinar_bah1);
+    // console.log(riyal_oma1);
+    // console.log(krona_swe1);
+    // console.log(krona_dan1);
+    // console.log(dollar_aus1);
+    // console.log(yen1);
+    // console.log(krona_nor1);
+
+    var foregn = parseInt(euro1) + parseInt(gbp1) + parseInt(riyal_sau1) + parseInt(dirham1) + parseInt(dinar_jor1) + parseInt(riyal_qat1) + parseInt(dollar_can1) + parseInt(dinar_quw1) + parseInt(franc1) + parseInt(dinar_bah1) + parseInt(riyal_oma1) + parseInt(krona_swe1) + parseInt(krona_dan1) + parseInt(dollar_aus1) + parseInt(yen1) + parseInt(krona_nor1);
+
+
+    document.getElementById("data_top").innerHTML = "مصري = " + egp1.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+      + "            دولار = " + usd1.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+      + "            عملات أجنبية = " + foregn.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+    // + "            يورو = "+ euro1
+    // + "            استرلينى = "+ gbp1
+    // + "            سعودي = "+ riyal_sau1
+    // + "            اماراتى = "+ dirham1
+    // + "            اردنى = "+ dinar_jor1
+    // + "            قطرى = "+ riyal_qat1
+    // + "            كندى = "+ dollar_can1
+    // + "            كويتي = "+ dinar_quw1
+    // + "            سويسرى = "+ franc1
+    // + "            بحريني = "+ dinar_bah1
+    // + "            عماني = "+ riyal_oma1
+    // + "            سويدى = "+ krona_swe1
+    // + "            دنماركي = "+ krona_dan1
+    // + "            استرالى = "+ dollar_aus1
+    // + "            ياباني = "+ yen1
+    // + "            نرويجي = "+ krona_nor1
+
+
+  </script>
+
+  <script>
+document.querySelector('#editModal').addEventListener('keydown', function (e) {
+    const isBarcodeInput = e.target.classList.contains('barcode-field');
+    if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && !isBarcodeInput) {
+        e.preventDefault();
+    }
+});
+</script>
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+
+<script>
+  document.querySelectorAll('input[type="text"], input[type="number"]').forEach((input) => {
+  input.addEventListener('keydown', function(e) {
+    if (e.key === "Enter") {
+      e.preventDefault(); // منع السلوك الافتراضي (مثلاً submit)
+      
+      // إيجاد كل العناصر القابلة للتركيز ماعدا الراديو
+      const focusable = Array.from(document.querySelectorAll('input:not([type="radio"])'))
+        .filter(el => !el.disabled && el.offsetParent !== null);
+
+      let index = focusable.indexOf(e.target);
+      if (index > -1 && index < focusable.length - 1) {
+        focusable[index + 1].focus();
+      }
+    }
+  });
+});
+
+</script>
+
+</body>
+
+</html>

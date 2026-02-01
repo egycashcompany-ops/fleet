@@ -1,0 +1,856 @@
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التشغيلة</title>
+  <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+      <!--  Flatpickr  -->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/themes/dark.css">
+    
+
+  <style>
+    .form-grid {
+  display: grid;
+  grid-template-columns: 200px 200px 200px 100px 190px 200px 170px 150px 170px 100px;
+  gap: 10px;
+}
+
+table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    th, td {
+      border: 1px solid #d8d8d8;
+      padding: 8px;
+      text-align: right;
+      background-color: transparent;
+    }
+    th {
+      background-color: #ffffff;
+    }
+    .export-btns {
+      margin-top: 20px;
+    }
+    .export-btns button {
+      margin-right: 10px;
+    }
+    .edit-btn {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 16px;
+      margin: 2px 2px;
+      cursor: pointer;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgb(0,0,0);
+      background-color: rgba(0,0,0,0.7);
+      padding-top: 10%;
+    }
+    .modal-content {
+  background-color: rgba(255, 255, 255, 0.1); 
+  backdrop-filter: blur(10px); 
+  -webkit-backdrop-filter: blur(10px); 
+  margin:  5% auto;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2); 
+  width: 99%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+  border-radius: 10px; 
+ 
+}
+
+    .filter-select {
+      width: 100%;
+    }
+
+    
+</style>
+  
+  <!-- <link rel="stylesheet" href="bootstrap/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/custom.css"> -->
+  <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"> -->
+</head>
+<body>
+
+<div class="navigation">
+  <div class="toggle"></div>
+  <div class="fullscreen">
+    <i class="sicon" onclick="openFullscreen();"><ion-icon name="resize-outline"></ion-icon></i>
+  </div>
+  <div class="fullscreen active">
+    <i class="sicon" onclick="closeFullscreen();"><ion-icon name="close-circle-outline"></ion-icon></i>
+  </div>
+  <ul>
+    <li class="list">
+      <a href="/main_ops">
+        <span class="icon"><ion-icon name="swap-horizontal-outline"></ion-icon></span>
+        <span class="title">يومي</span>
+      </a>
+    </li>
+
+
+    <li class="list">
+      <a href="/mohsana">
+        <span class="icon"><ion-icon name="archive-outline"></ion-icon></span>
+        <span class="title">المحصنات</span>
+      </a>
+    </li>
+
+    <li class="list active">
+      <a href="">
+        <span class="icon"><ion-icon name="git-compare-outline"></ion-icon></span>
+        <span class="title">التشغيلة </span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/reports">
+        <span class="icon"><ion-icon name="podium-outline"></ion-icon></span>
+        <span class="title">التقارير</span>
+      </a>
+    </li>
+
+    <li class="list">
+      <a href="/data_edit">
+        <span class="icon"><ion-icon name="server-outline"></ion-icon></span>
+        <span class="title">البيانات</span>
+      </a>
+    </li>
+<!-- 
+    <li class="list">
+      <a href="/settings">
+        <span class="icon"><ion-icon name="settings-outline"></ion-icon></span>
+        <span class="title">الإعدادات</span>
+      </a>
+    </li> -->
+
+    <li class="list">
+      <form action="/login" class="action_btnn1" method="get">
+      <a href="/login">
+        
+        <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+        <span class="title">خروج</span>
+        <input class="textx160" type="number" value="1" id="logout_val" name="logout_val"/>
+      
+      </a>
+    </form>
+    </li>
+
+  </ul>
+  
+</div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const currentDateText = document.getElementById('currentDate');
+
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+      // const todayStr = today.toISOString().split('T')[0];
+
+      // updateMohDate(todayStr); // Initial set on page load
+
+      // Display today's date in Arabic
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      currentDateText.textContent = tomorrow.toLocaleDateString('ar-EG', options);
+
+
+    });
+  </script>
+  
+<div class="main">
+<div class="header">
+  <h1>تشغيلة يوم <span id="currentDate" style="color: yellow;"></span> </h1>
+
+  <div class="headerTitle" >
+    <h1 class="h1" style="left: 150px;"><%= user_data.user %></h1>
+  </div>
+
+  <span class="title" style="left: 150px;">
+
+    
+
+    <ion-icon name="person-circle"></ion-icon>
+    <a href="/home" style="text-decoration:none">
+    <ion-icon name="home"></ion-icon>
+  </a>
+  
+  </span>
+  <img style=" position: absolute; height: 30px; top: 20px; left: 20px; " src="\logo2.png" style="text-decoration:none">
+  
+</div>
+
+
+
+<!-- <div class="tools">
+
+
+  <div class="action_btnn">
+    <select  class="titlex6" type="text" id="tax" name="tax">
+      <option value="" selected>البنك الرئيسي</option>
+      <option value="غير شامل" >غير شامل</option>
+      <option value="شامل" >شامل</option>
+    </select>
+  
+  </div>
+
+  <div class="action_btnn2">
+    <select  class="titlex6" type="text" id="tax" name="tax">
+      <option value="" selected>من فرع</option>
+      <option value="غير شامل" >غير شامل</option>
+      <option value="شامل" >شامل</option>
+    </select>
+  
+  </div>
+
+  <div class="action_btnn3">
+    <select  class="titlex6" type="text" id="tax" name="tax">
+      <option value="" selected>إلي فرع</option>
+      <option value="غير شامل" >غير شامل</option>
+      <option value="شامل" >شامل</option>
+    </select>
+  
+  </div>
+
+  <div class="action_btnn4">
+    <select  class="titlex1" type="text" id="tax" name="tax">
+      <option value="" selected>العملة</option>
+      <option value="غير شامل" >غير شامل</option>
+      <option value="شامل" >شامل</option>
+    </select>
+  
+    <div class="action_btnn5">
+      <div class="titlex7"> قيمة الشحنة </div>
+      <input class="textx7" type='text' id="contractValue" name="contractValue"/>
+    </div>
+
+  </div>
+  
+
+</div> -->
+<br>
+<div style="width: 250px;">
+<button style="width: 250x;" id="Test_Print">طباعة</button>
+</div>
+
+<div class="material">
+  <div class="export-btns">
+    <button onclick="exportToCSV()">Export to CSV</button>
+    <button onclick="exportToExcel()">Export to Excel</button>
+  </div>
+  <br>
+  <table id="transactionTable">
+    <thead>
+      <tr>
+        <th>م <select class="filter-select" onchange="filterTable()" style="display: none;"></select></th>
+        <th>اسم البنك<br><select class="filter-select" onchange="filterTable()"><option value="">All</option></select></th>
+        <th>من فرع<br><select class="filter-select" onchange="filterTable()"><option value="">All</option></select></th>
+        <th>الى فرع<br><select class="filter-select" onchange="filterTable()"><option value="">All</option></select></th>
+        <th>العملة<br><select class="filter-select" onchange="filterTable()"><option value="">All</option></select></th>
+        <th>قيمة الشحنه المراد تسليمها<br><select class="filter-select" onchange="filterTable()" id="ammount" style="display: none;"></select></th>
+        <th>قائد الطاقم<br><select class="filter-select" onchange="filterTable()"><option value="">All</option></select></th>
+        <th>التاريخ<br><select class="filter-select" onchange="filterTable()"><option value="">All</option></select></th>
+        <th>النوع<br><select class="filter-select" onchange="filterTable()"><option value="">All</option></select></th>
+        <th>تاريخ تسليم المحصنة<br><select class="filter-select" onchange="filterTable()"><option value="">All</option></select></th>
+        <th>المناطق<br><select class="filter-select" onchange="filterTable()"><option value="">All</option></select></th>
+        <th>ملاحظات<br><select class="filter-select" onchange="filterTable()"><option value="">All</option></select></th>
+        <th>تعديل</th>
+      </tr>
+    </thead>
+    <%i=-1%>
+    <% transactions_data.forEach(transaction_data => { %>
+    <tbody>
+      <%i++%>
+      <% if(transaction_data.type == "يومي") { %>
+      <tr style="background-color:#ffffff">
+        <%} else {%>
+          <tr style="background-color:#cba9e6">
+          <%}%>
+        <td><%=transactions_data.length-i%></td>
+        
+        <td><%=transaction_data.main_bank%></td>
+        <td><%=transaction_data.from%></td>
+        <td><%=transaction_data.to%></td>
+        <td><%=transaction_data.currency%></td>
+        <td><%= (transaction_data.value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") %></td>
+        <td><%=transaction_data.leader%></td>
+        <td><%if (transaction_data.trans_date != null) {%><%= transaction_data.trans_date.getUTCDate(); %> - <%= transaction_data.trans_date.getUTCMonth()+1; %> - <%= transaction_data.trans_date.getUTCFullYear(); %> <% } %></td>
+        <td><%=transaction_data.type%></td>
+        <td><%if (transaction_data.moh_date != null) {%><%= transaction_data.moh_date.getUTCDate(); %> - <%= transaction_data.moh_date.getUTCMonth()+1; %> - <%= transaction_data.moh_date.getUTCFullYear(); %> <% } %></td>
+        <td>المناطق</td>
+        <td>ملاحظات</td>
+        <td><button class="edit-btn"  onclick="pass_data('<%=transaction_data._id%>','<%=transaction_data.main_bank%>','<%=transaction_data.from%>','<%=transaction_data.to%>','<%=transaction_data.currency%>','<%= (transaction_data.value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') %>','<%=transaction_data.leader%>','<%if (transaction_data.trans_date != null) {%><%= transaction_data.trans_date %><% } %>','<%=transaction_data.type%>','<%if (transaction_data.moh_date != null) {%><%= transaction_data.moh_date %> <% } %>')">تعديل</button></td>
+      </tr>
+    </tbody>
+    <%})%>
+    <tbody id="tableBody"></tbody>
+  </table>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  populateFilters();
+});
+
+function populateFilters() {
+  const table = document.getElementById("transactionTable");
+  const headers = table.querySelectorAll("thead th");
+  const rows = table.querySelectorAll("tbody tr");
+
+  headers.forEach((header, columnIndex) => {
+    // Skip "م" (index 0) and "قيمة الشحنه المراد تسليمها" (index 5) columns
+    if (columnIndex !== 0 && columnIndex !== 5 && columnIndex < headers.length - 1) {
+      const select = header.querySelector("select");
+      if (select) {
+        const uniqueValues = new Set();
+        rows.forEach(row => {
+          const cell = row.querySelectorAll("td")[columnIndex];
+          if (cell) {
+            uniqueValues.add(cell.textContent.trim());
+          }
+        });
+        uniqueValues.forEach(value => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = value;
+          select.appendChild(option);
+        });
+      }
+    }
+  });
+
+  // WebSocket connection
+  const ws = new WebSocket('ws://pola:6060');
+
+  // When a message is received from the server
+  ws.onmessage = function(event) {
+    const message = JSON.parse(event.data); // Parse the received JSON message
+    // Update the table with the new data
+    // For example:
+    updateTable(message);
+  };
+
+  // Function to update the table with new data
+  function updateTable(data) {
+    // Implement logic to update the table based on the received data
+    // For example:
+    // Find the appropriate row in the table and update its content
+  }
+}
+
+function filterTable() {
+  const table = document.getElementById("transactionTable");
+  const rows = table.querySelectorAll("tbody tr");
+  const selects = table.querySelectorAll("thead select");
+
+  rows.forEach(row => {
+    let shouldDisplay = true;
+    selects.forEach((select, index) => {
+      // Skip "م" (index 0) and "قيمة الشحنه المراد تسليمها" (index 5) columns
+      if (index !== 0 && index !== 5 && select.value !== "" && index < row.children.length) {
+        const cell = row.children[index];
+        if (cell && cell.textContent.trim() !== select.value) {
+          shouldDisplay = false;
+        }
+      }
+    });
+    row.style.display = shouldDisplay ? "" : "none";
+  });
+}
+</script>
+
+
+
+
+  
+<div id="editModal" class="modal" style=" padding-right: 80px; padding-left: 10px;">
+  <div class="modal-content">
+    <span class="close" style="color: #ffffff; visibility: hidden;">&times;</span>
+    <h2 style="color: #ffffff; font-weight: lighter;">تعديل البيانات</h2>
+    <form id="editForm" action="/main_ops" class="action_btnn1" method="POST">  
+      <input type="text" id="_id_up" name="_id_up" style="display: none;" />
+      <div class="form-container">
+        <!-- <div class="form-header">
+          <h1>تشغيلة اليوم : <span id="currentDate"></span></h1>
+            
+        </div> -->
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="mainBank00">البنك الرئيسي</label>
+                <input type="text" list="mainBank_edit" id="mainBank_edit00" name="mainBank_edit00"/>
+                <datalist  id="mainBank_edit" name="mainBank_edit">
+                  <%data_Lists.forEach(data_List => {%>
+                    <% for( i=0; i < data_List.main_banks.length; i++){ %>
+                      <option value="<%= data_List.main_banks[i] %>"><%= data_List.main_banks[i] %></option>
+                      <%}%>
+                  <%})%>
+                </datalist >
+            </div>
+            <div class="form-group">
+              <label for="fromBranch">من فرع</label>
+              <input type="text" list="fromBranch" id="fromBranch_edit" name="fromBranch_edit" placeholder="اختر الفرع" required>
+              <datalist id="fromBranch" name="fromBranch">
+                  <option value="غير شامل">غير شامل</option>
+                  <option value="شامل">شامل</option>
+                </datalist >
+          </div>
+          <div class="form-group">
+              <label for="toBranch">إلي فرع</label>
+              <input type="text" list="toBranch" id="toBranch_edit" name="toBranch_edit" placeholder="اختر الفرع" required>
+              <datalist id="toBranch" name="toBranch" placeholder="اختر الفرع" required>
+                  <option value="غير شامل">غير شامل</option>
+                  <option value="شامل">شامل</option>
+              </datalist>
+          </div>
+            <div class="form-group">
+                <label for="currency">العملة</label>
+                <select id="currency_edit" name="currency_edit" style="width: 100px;">
+                  <%data_Lists.forEach(data_List => {%>
+                    <option value="مصري" selected>مصري</option>
+                    <% for( i=0; i < data_List.currencys.length; i++){ %>
+                    <option value="<%= data_List.currencys[i] %>"><%= data_List.currencys[i] %></option>
+                    <%}%>
+                    <%})%>
+                </select>
+            </div>
+            <div class="form-group" >
+                <label for="shipmentValue_edit">قيمة الشحنة</label>
+                <input  type='text' id="contractValue_edit" name="contractValue_edit" style="text-align: center; font-size: 25px; width: 190px;"/>
+                
+            </div>
+            <div class="form-group">
+                <label for="teamLeader">اسم قائد الطاقم</label>
+                <input type="text" list="teamLeader_edit" id="teamLeader_edit00" name="teamLeader_edit" />
+                <datalist id="teamLeader_edit" name="teamLeader_edit">
+                  <%data_Lists.forEach(data_List => {%>
+                    <option value="" selected>أختر قائد الطاقم</option>
+                    <% for( i=0; i < data_List.leaders.length; i++){ %>
+                    <option value="<%= data_List.leaders[i] %>"><%= data_List.leaders[i] %></option>
+                    <%}%>
+                    <%})%>
+                </datalist>
+            </div>
+            <div class="form-group">
+              <label for="shipmentDate">تاريخ الشحنة</label>
+              <input type="date" id="shipmentDate_edit"  name="shipmentDate_edit" style="width: 170px;">
+          </div>
+            <div class="form-group">
+                <label for="shipmentType_edit00">نوع الشحنة</label>
+                <select id="shipmentType_edit" name="shipmentType_edit" style="width: 150px;">
+                  <%data_Lists.forEach(data_List => {%>
+                    <% for( i=0; i < data_List.types.length; i++){ %>
+                      <option value="<%= data_List.types[i] %>"><%= data_List.types[i] %></option>
+                      <%}%>
+                  <%})%>
+                    
+                </select>
+            </div>
+      
+
+            <div class="form-group" id="mosana_edit00" visibility = "hidden">
+                <label for="" >تاريخ تسليم المحصنة</label>
+                <input type="date" id="mohDate_edit" name="mohDate_edit" style="width: 170px;">
+            </div>
+      
+            <div class="submit-button">
+              <button type="submit">حفظ </button>
+          </div>
+        </div>
+        
+      </div>
+      
+      <!-- <button type="submit">حفظ التغييرات</button> -->
+    </form>
+  </div>
+</div>
+</div>
+
+
+
+</div>
+</div>
+
+
+
+<script>
+
+  function pass_data (id,main_bank,from,to,currency,value,leader,trans_date,type,moh_date){
+    // console.log(id,main_bank,from,to,currency,value,leader,trans_date,type,moh_date);
+    // console.log(new Date(trans_date).toLocaleDateString('sv-SE'));
+
+    var objSelect1  = document.getElementById("_id_up");
+    objSelect1.value = id;
+
+    var objSelect1  = document.getElementById("mainBank_edit00");
+    objSelect1.value = main_bank;
+
+    var objSelect2  = document.getElementById("currency_edit");
+    objSelect2.value = currency;
+
+    var objSelect3  = document.getElementById("contractValue_edit");
+    objSelect3.value = value;
+
+    var objSelect4  = document.getElementById("shipmentDate_edit");
+    objSelect4.value = new Date(trans_date).toLocaleDateString('sv-SE');
+
+    var objSelect5  = document.getElementById("shipmentType_edit");
+    objSelect5.value = type;
+
+    var objSelect6  = document.getElementById("teamLeader_edit00");
+    objSelect6.value = leader;
+
+    var objSelect7  = document.getElementById("mohDate_edit");
+    objSelect7.value = new Date(moh_date).toLocaleDateString('sv-SE');
+
+    var objSelect9  = document.getElementById("fromBranch_edit");
+    objSelect9.value = from;
+
+    var objSelect10  = document.getElementById("toBranch_edit");
+    objSelect10.value = to;
+
+  if (type == "يومي") {
+    document.getElementById("mosana_edit00").style.visibility = "hidden";
+  } else {
+    document.getElementById("mosana_edit00").style.visibility = "visible";
+  };
+  }
+
+  var modal = document.getElementById("editModal");
+  var editButtons = document.querySelectorAll("table .edit-btn");
+  editButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+      modal.style.display = "block";
+    });
+  });
+  var span = document.querySelector(".modal-content .close");
+  span.onclick = function() {
+    modal.style.display = "none";
+  }
+  window.onclick = function(event) {
+    if (event.target == modal) {
+      modal.style.display = "none";
+    }
+  }
+  document.getElementById("editForm").addEventListener("submit", function(event) {
+    // event.preventDefault();
+    modal.style.display = "none";
+  });
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+
+<script>
+  function download(content, filename, contentType) {
+    const blob = new Blob([content], { type: contentType });
+    const link = document.createElement('a');
+    if (link.download !== undefined) { 
+      const url = URL.createObjectURL(blob);
+      link.setAttribute('href', url);
+      link.setAttribute('download', filename);
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  }
+  
+  function exportToCSV() {
+    const table = document.querySelector('table');
+    const rows = Array.from(table.querySelectorAll('tr'));
+    const csv = rows.map(row => Array.from(row.querySelectorAll('th, td')).map(cell => cell.textContent).join(',')).join('\n');
+    download(csv, 'table.csv', 'text/csv;charset=utf-8;');
+    const currentDate = new Date();
+    const dateString = currentDate.getFullYear() + '-' + (currentDate.getMonth() + 1) + '-' + currentDate.getDate();
+    const filename = 'table_' + dateString + '.xlsx';
+  }
+  
+  function exportToExcel() {
+    const table = document.querySelector('table');
+    const rows = Array.from(table.querySelectorAll('tr'));
+    const data = rows.map(row => Array.from(row.querySelectorAll('th, td')).map(cell => cell.textContent));
+    
+    const worksheet = XLSX.utils.aoa_to_sheet(data);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'تشغيلة يوم');
+    const currentDate = new Date();
+    const dateString = currentDate.getFullYear() + '-' + (currentDate.getMonth() + 1) + '-' + currentDate.getDate();
+    const filename = 'table_' + dateString + '.xlsx';
+    
+    XLSX.writeFile(workbook, filename);
+  }
+  </script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      var today = new Date();
+      var dateString = today.toISOString().split('T')[0];
+      document.getElementById('shipmentDate').value = dateString;
+      // document.getElementById('deliveryDate').value = dateString;
+
+      var options = { year: 'numeric', month: 'long', day: 'numeric' };
+      var todayString = today.toLocaleDateString('ar-EG', options);
+      document.getElementById('currentDate').textContent = todayString;
+
+      var formElements = document.querySelectorAll('.form-group select, .form-group input');
+      formElements.forEach(function(element, index) {
+          element.addEventListener('change', function() {
+              if (index < formElements.length - 1) {
+                  formElements[index + 1].focus();
+              }
+          });
+      });
+
+  });
+
+  $("#shipmentDate").flatpickr({
+  enableTime: false,
+  // dateFormat: "y-m-d",
+  minDate: "today",
+  "disable": [
+      function(date) {
+         return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+      }
+  ],
+  "locale": {
+      "firstDayOfWeek": 0 // set start day of week to Monday
+  }
+});
+</script>
+
+<script>
+
+
+  $("#mohDate").flatpickr({
+  enableTime: false,
+  // dateFormat: "y-m-d",
+  minDate: "today",
+  "disable": [
+      function(date) {
+         return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+      }
+  ],
+  "locale": {
+      "firstDayOfWeek": 0 // set start day of week to Monday
+  }
+});
+</script>
+
+<script>
+  document.getElementById("shipmentType").onchange = function(){ 
+  var xt = document.getElementById("shipmentType").value;
+  if (xt == "يومي") {
+    document.getElementById("mosana").style.visibility = "hidden";
+  } else {
+    document.getElementById("mosana").style.visibility = "visible";
+  };
+};
+</script>
+
+
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<script>
+  let navigation = document.querySelector('.navigation');
+  let toggle = document.querySelector('.toggle');
+  let mains = document.querySelector('.main');
+  toggle.onclick = function (){
+    navigation.classList.toggle('active');
+    mains.classList.toggle('active');
+  }  
+</script>
+
+
+
+<script>
+  let list = document.querySelectorAll('.list');
+  for (let i=0; i<list.length; i++){
+    list[i].onclick = function(){
+      let j = 0;
+      while(j < list.length){
+        list[j++].className = 'list';
+      }
+      list[i].className = 'list active';
+    }
+  }
+</script>
+
+<script>
+
+  var elem = document.documentElement;
+  function openFullscreen() {
+    if (elem.requestFullscreen) {
+      elem.requestFullscreen();
+    } else if (elem.webkitRequestFullscreen) { /* Safari */
+      elem.webkitRequestFullscreen();
+    } else if (elem.msRequestFullscreen) { /* IE11 */
+      elem.msRequestFullscreen();
+    }
+  }
+  
+  function closeFullscreen() {
+    if (document.exitFullscreen) {
+    
+      document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) { /* Safari */
+      document.webkitExitFullscreen();
+    } else if (document.msExitFullscreen) { /* IE11 */
+      document.msExitFullscreen();
+    }
+  }
+  </script>
+
+<script>
+  
+  let fullscreen = document.querySelectorAll('.fullscreen');
+  for (let i=0; i<fullscreen.length; i++){
+    fullscreen[i].onclick = function(){
+      let j = 0;
+      while(j < fullscreen.length){
+        fullscreen[j++].className = 'fullscreen';
+      }
+      fullscreen[i].className = 'fullscreen active';
+    }
+  }
+</script>
+
+<script>
+
+  function search_click(){
+    var num = 'hello';
+  document.getElementById("demo").innerHTML = num;
+  }
+
+</script>
+
+<script>
+  function getVal() {
+  let val1 = document.getElementById('projectId').value;
+  let val2 = document.getElementById('contractId').value;
+  let val3 = document.getElementById('contractorId').value;
+  
+  console.log(val1 + val2 + val3);
+}
+</script>
+
+
+<script>
+
+var inputField = document.getElementById("contractValue");
+// var inputInsurance = document.getElementById("insurance");
+
+inputField.onkeyup = function(){
+  var removeChar = this.value.replace(/[^0-9\.]/g,'');
+  var removeDot = removeChar.replace(/\./g,'');
+  this.value = removeDot;
+
+  var formatedNumber = this.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+  this.value = formatedNumber;
+
+//   inputInsurance.value = parseInt(removeDot*0.05);
+
+//   var formatedNumber2 = inputInsurance.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+//   inputInsurance.value = formatedNumber2;
+
+}
+
+// inputInsurance.onkeyup = function(){
+//   var removeChar = this.value.replace(/[^0-9\.]/g,'');
+//   var removeDot = removeChar.replace(/\./g,'');
+//   this.value = removeDot;
+
+//   var formatedNumber = this.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+//   this.value = formatedNumber;
+// }
+</script>
+
+<!-- <script>
+
+  var inputField = document.getElementById("amm");
+  
+  inputField.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+</script> -->
+
+
+<script>
+
+// var x = 50;
+var x = document.getElementById("logout_val").value;
+console.log(x);
+
+</script>
+
+<script>
+
+  var inputField = document.getElementById("contractValue_edit");
+  
+  inputField.onkeyup = function(){
+    var removeChar = this.value.replace(/[^0-9\.]/g,'');
+    var removeDot = removeChar.replace(/\./g,'');
+    this.value = removeDot;
+  
+    var formatedNumber = this.value.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+    this.value = formatedNumber;
+  
+  }
+  
+  </script>
+
+<script>
+  document.getElementById("shipmentType_edit").onchange = function(){ 
+  var xt = document.getElementById("shipmentType_edit").value;
+  if (xt == "يومي") {
+    document.getElementById("mosana_edit00").style.visibility = "hidden";
+  } else {
+    document.getElementById("mosana_edit00").style.visibility = "visible";
+  };
+};
+
+</script>
+
+
+  <!-- ======================================================================== -->
+  <!-- ================================  طباعة ================================ -->
+  <!-- ======================================================================== -->
+
+  <script>
+
+    var butto = document.getElementById("Test_Print");
+    butto.addEventListener("click", printBayanunder);
+
+    function printBayanunder() {
+      var prtContent = document.getElementById("Test_Print");
+      var WinPrint = window.open('', '', 'left=0,top=0,width=800,height=900,align=center,toolbar=0,scrollbars=0,status=0');
+      WinPrint.document.write("<html lang=ar, dir=rtl> <head> <title>حساب مستحقات بيان إستقطاعات طلب دفعة تحت الحساب</title></head></html>");
+      WinPrint.document.write("<center><h3>حساب مستحقات بيان إستقطاعات طلب دفعة تحت الحساب</h3></center>");
+
+      // WinPrint.document.write(prtContent.innerHTML);
+      WinPrint.document.close();
+      WinPrint.focus();
+      WinPrint.print();
+      // WinPrint.close();
+    }
+
+  </script>
+</body>
+</html>

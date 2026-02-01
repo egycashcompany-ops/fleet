@@ -1,0 +1,36 @@
+{
+  "name": "pola",
+  "version": "1.0.0",
+  "description": "",
+  "main": "people.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "bootstrap": "^5.2.3",
+    "cloudinary": "^1.36.4",
+    "connect-multiparty": "^2.2.0",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "ionicons": "^8.0.8",
+    "jquery": "^3.6.4",
+    "lodash": "^4.17.21",
+    "moment": "^2.30.1",
+    "moment-timezone": "^0.5.45",
+    "mongodb": "^2.2.12",
+    "mongoose": "^6.13.0",
+    "multer": "^1.4.5-lts.1",
+    "node-windows": "^1.0.0-beta.8",
+    "os": "^0.1.2",
+    "pdf-parse": "^1.1.1",
+    "pola": "file:"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.4"
+  }
+}

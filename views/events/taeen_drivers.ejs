@@ -1,0 +1,1262 @@
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التعيين</title>
+  <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <!--  Flatpickr  -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/themes/dark.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+
+
+  <style>
+
+.car-list-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  max-height: 60vh;
+  width: 400px;
+  overflow-y: auto;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  display: none;
+  z-index: 2000;
+  font-family: 'Cairo', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.car-list-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  z-index: 1999;
+}
+
+
+  #carsCounter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+      .counter-card {
+    flex: 1;
+    padding: 0 10px 0 10px;
+    width: 90px;
+    height: 70px;
+    border-radius: 12px;
+    text-align: center;
+    color: #fff;
+    font-family: "Cairo", sans-serif;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease;
+  }
+
+  /* .counter-card:hover { transform: translateY(-5px); } */
+
+  .counter-title { font-size: 16px; font-weight: bold; opacity: 0.9; }
+  .counter-value { font-size: 22px; font-weight: bold; }
+
+  .total { background: linear-gradient(135deg, #3498db, #2980b9); }
+  .maintenance { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+  .others { background: linear-gradient(135deg, #27ae60, #1e8449); }
+
+  /* ألوان لباقي الكروت */
+  .atm { background: linear-gradient(135deg, #8e44ad, #71368a); }
+  .ehtyati { background: linear-gradient(135deg, #16a085, #0e6655); }
+  .ehtyati-travel { background: linear-gradient(135deg, #f39c12, #d68910); }
+  .aswan { background: linear-gradient(135deg, #1abc9c, #117864); }
+  .ibag { background: linear-gradient(135deg, #2ecc71, #1e8449); }
+  .safar { background: linear-gradient(135deg, #e67e22, #ca6f1e); }
+  .shalateen { background: linear-gradient(135deg, #9b59b6, #6c3483); }
+  .zm-atm { background: linear-gradient(135deg, #2980b9, #1f618d); }
+  .mohasana { background: linear-gradient(135deg, #c0392b, #922b21); }
+  .masai { background: linear-gradient(135deg, #7f8c8d, #616a6b); }
+  .naql { background: linear-gradient(135deg, #27ae60, #196f3d); }
+
+    body {
+      zoom: 90%;
+    }
+
+    .emp_data {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      position: fixed;
+      top: 130px;
+      left: 10px;
+      font-family: mainfonts;
+    }
+
+    .black-card {
+      background-color: #3e5d96;
+      /* color: white;
+  border: 1px solid white; */
+    }
+
+    .black-card:hover {
+      background-color: hsl(219, 42%, 62%);
+      color: #000000;
+    }
+
+
+    .card {
+      padding: 0 5px 0px 0px;
+      height: 30px;
+      width: 100%;
+      margin: 5px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      cursor: grab;
+      text-align: right;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      font-family: mainfonts;
+      user-select: none;
+    }
+
+    /* ألوان حسب الصندوق */
+    .leader-card {
+      background-color: #365e3d;
+    }
+
+    .leader-card:hover {
+      background-color: hsl(131, 27%, 60%);
+      color: #000000;
+    }
+
+    .specialist-card {
+      background-color: #963e3e;
+    }
+
+    .specialist-card:hover {
+      background-color: hsl(0, 42%, 62%);
+      color: #000000;
+    }
+
+
+    /* ==================== */
+
+    input {
+      padding: 10px;
+      font-size: 25px;
+      height: 60px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-family: mainfonts;
+      width: 270px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: mainfonts;
+      border: 1px solid black;
+    }
+
+    thead th {
+      background-color: #2f2f35;
+      color: #ccc;
+      text-align: left;
+      padding: 12px;
+      font-size: 20px;
+      text-align: center;
+
+    }
+
+    tbody tr {
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+
+    tbody td {
+      padding: 12px;
+      border-bottom: 1px solid #444;
+      text-align: center;
+    }
+
+    tbody tr:hover {
+      background-color: #dde0f1;
+    }
+
+
+    /* Responsive design */
+    @media (max-width: 600px) {
+
+      table,
+      thead,
+      tbody,
+      th,
+      td,
+      tr {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tr {
+        margin-bottom: 10px;
+      }
+
+      td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+      }
+
+      td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        text-align: left;
+        font-weight: bold;
+      }
+    }
+
+    /* From Uiverse.io by Praashoo7 */
+    /* Hide the default checkbox */
+    .container input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+      height: 0;
+      width: 0;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      cursor: pointer;
+      font-size: 20px;
+      user-select: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Create a custom checkbox */
+    .checkmark {
+      position: relative;
+      top: 0;
+      left: 0;
+      height: 2.3em;
+      width: 2.3em;
+      background-color: #ccc;
+      border-radius: 50%;
+      transition: .4s;
+    }
+
+    .checkmark:hover {
+      box-shadow: inset 17px 17px 16px #b3b3b3,
+        inset -17px -17px 16px #ffffff;
+    }
+
+    /* When the checkbox is checked, add a blue background */
+    .container input:checked~.checkmark {
+      box-shadow: none;
+      background-color: limegreen;
+      transform: rotateX(360deg);
+    }
+
+    .container input:checked~.checkmark:hover {
+      box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Create the checkmark/indicator (hidden when not checked) */
+    .checkmark:after {
+      content: "";
+      position: absolute;
+      display: none;
+    }
+
+    /* Show the checkmark when checked */
+    .container input:checked~.checkmark:after {
+      display: block;
+    }
+
+    /* Style the checkmark/indicator */
+    .container .checkmark:after {
+      left: 0.96em;
+      top: 0.7em;
+      width: 0.25em;
+      height: 0.5em;
+      border: solid white;
+      border-width: 0 0.15em 0.15em 0;
+      box-shadow: 0.1em 0.1em 0em 0 rgba(0, 0, 0, 0.3);
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+
+<body>
+
+
+
+  <div class="navigation">
+    <div class="toggle"></div>
+    <ul>
+
+      <li class="list">
+        <a href="/fleet">
+          <span class="icon"><ion-icon src="/icons/car-outline.svg"></ion-icon></span>
+          <span class="title">السيارات</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/one_car">
+          <span class="icon"><ion-icon src="/icons/document-text-outline.svg"></ion-icon></span>
+          <span class="title">بيانات سيارة</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/drivers">
+          <span class="icon"><ion-icon src="/icons/man-outline.svg"></ion-icon></span>
+          <span class="title">السائقين</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/fleet_attendance">
+          <span class="icon"><ion-icon src="/icons/finger-print-outline.svg"></ion-icon></span>
+          <span class="title">تمام الإدارة</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/cars_log">
+          <span class="icon"><ion-icon src="/icons/trail-sign-outline.svg"></ion-icon></span>
+          <span class="title">كشف حركة</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/cars_maintenance">
+          <span class="icon"><ion-icon src="/icons/build-outline.svg"></ion-icon></span>
+          <span class="title">الصيانات</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="">
+          <span class="icon"><ion-icon src="/icons/speedometer-outline.svg"></ion-icon></span>
+          <span class="title">التفويل</span>
+        </a>
+      </li>
+
+              <li class="list">
+      <a href="/fleet_accident">
+        <span class="icon"><ion-icon name="train"></ion-icon></span>
+        <span class="title">الحوادث</span>
+      </a>
+    </li>
+
+      <li class="list active">
+        <a href="/taeen_drivers">
+          <span class="icon"><ion-icon src="/icons/checkbox-outline.svg"></ion-icon></span>
+          <span class="title">التعيين</span>
+        </a>
+      </li>
+
+      <!-- <li class="list">
+        <a href="/tash_cars">
+          <span class="icon"><ion-icon src="/icons/sync-outline.svg"></ion-icon></span>
+          <span class="title">التشغيل</span>
+        </a>
+      </li> -->
+
+      <li class="list">
+        <a href="/fleet_data_edit">
+          <span class="icon"><ion-icon src="/icons/server.svg"></ion-icon></span>
+          <span class="title">البيانات</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/fleet_dashboard">
+          <span class="icon"><ion-icon src="/icons/grid.svg"></ion-icon></span>
+          <span class="title">Dashboard</span>
+        </a>
+      </li>
+
+       <li class="list">
+      <a href="/cars_alarm">
+        <span class="icon"><ion-icon name="settings-outline"></ion-icon></span>
+        <span class="title">إنذارات</span>
+      </a>
+    </li>
+
+      <li class="list">
+        <form action="/login" class="action_btnn1" method="get">
+          <a href="/login">
+
+            <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+            <span class="title">خروج</span>
+            <input class="textx160" type="number" value="1" id="logout_val" name="logout_val" />
+
+          </a>
+        </form>
+      </li>
+
+    </ul>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const currentDateText = document.getElementById('currentDate');
+
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+
+      // جلب اسم اليوم بالعربي
+      const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+      const dayName = days[tomorrow.getDay()];
+
+      // تنسيق التاريخ مع السنة والشهر واليوم
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      const formattedDate = tomorrow.toLocaleDateString('ar-EG', options);
+
+      // عرض النص كامل
+      currentDateText.textContent = `${dayName} ${formattedDate}`;
+    });
+
+  </script>
+
+  <div class="main">
+    <div class="header">
+      <h1>تعيين يوم <span id="currentDate" style="color: yellow;"></span> </h1>
+
+
+      <div class="headerTitle">
+        <h1 class="h1" style="left: 150px;">
+          <%= user_data.user %>
+        </h1>
+      </div>
+
+      <span class="title" style="left: 150px;">
+
+
+
+        <ion-icon name="person-circle"></ion-icon>
+        <a href="/home" style="text-decoration:none">
+          <ion-icon name="home"></ion-icon>
+        </a>
+
+      </span>
+      <img style=" position: absolute; height: 30px; top: 20px; left: 20px; " src="\logo2.png"
+        style="text-decoration:none">
+
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const idInput = document.getElementById('searchID');
+        const nameInput = document.getElementById('searchName');
+        const titleInput = document.getElementById('searchTitle');
+        const table = document.getElementById('myTable');
+        const rows = table.querySelectorAll('tbody tr');
+
+        function filterTable() {
+          const idValue = idInput.value.toLowerCase();
+          const nameValue = nameInput.value.toLowerCase();
+          const titleValue = titleInput.value;
+
+          rows.forEach(row => {
+            const idCell = row.querySelector('td[name="id"]').textContent.toLowerCase();
+            const nameCell = row.children[1].textContent.toLowerCase();
+            const titleCell = row.getAttribute('data-title');
+
+            const idMatch = idCell.includes(idValue);
+            const nameMatch = nameCell.includes(nameValue);
+            const titleMatch = !titleValue || titleCell === titleValue;
+
+            row.style.display = (idMatch && nameMatch && titleMatch) ? '' : 'none';
+          });
+        }
+
+        // فلترة عند تغيير أي مدخل
+        idInput.addEventListener('input', function () {
+          this.value = this.value.replace(/[^\d]/g, ''); // السماح بالأرقام فقط
+          filterTable();
+        });
+
+        nameInput.addEventListener('input', function () {
+          this.value = this.value.replace(/[^ء-ي\s]/g, ''); // السماح بالحروف العربية والمسافات فقط
+          filterTable();
+        });
+
+        titleInput.addEventListener('change', filterTable); // تغيير المسمى الوظيفي
+      });
+    </script>
+
+
+
+
+
+
+    <div class="material1010" style="width: 70%;">
+      <table id="myTable">
+        <thead style="position: sticky; top: 0; z-index: 10;">
+          <tr>
+            <th style="width: 8%;">السيارة</th>
+            <th style="width: 20%;">سائق 1</th>
+            <th style="width: 20%;">سائق 2</th>
+            <th style="width: 15%;">القيد</th>
+            <th>ملاحظات</th>
+          </tr>
+        </thead>
+        <tbody style="font-weight: bold;">
+          <% for(let i=0; i < result.length; i++) { const car=result[i]; const carCode=car.car_code; const
+            driver1=car.driver1_code || "" ; const driver2=car.driver2_code || "" ; const tash4el=car.department || "" ;
+            %>
+            <tr data-department="<%= car.department || '' %>" 
+            class="<%= car.value === 1 ? 'blocked-row' : '' %>"
+            style="<%= car.value === 1 ? 'background-color: #F08080;' : '' %>"
+            data-driver1="<%= driver1 %>" 
+            data-driver2="<%= driver2 %>" 
+            data-status="<%= car.value %>">
+              <td>
+                <%= carCode %>
+              </td>
+
+              <td>
+                    <% if (driver1) { const driver1Name=empIdNameMap[driver1] || driver1; const driver1Id="card-" +
+                      driver1.replace(/\s/g, '-' ); %>
+                      <div class="card leader-card" id="<%= driver1Id %>" draggable="true" data-role="leader"
+                        data-empid="<%= driver1 %>" data-empname="<%= driver1Name %>"
+                        title="<%= driver1Name %> ⏺ <%= driver1 %>" style="cursor: grab; background-color: #365e3d;">
+                        <%= driver1Name %>
+                      </div>
+                      <% } %>
+                  </td>
+
+                  <td>
+                    <% if (driver2) { const driver2Name=empIdNameMap[driver2] || driver2; const driver2Id="card-" +
+                      driver2.replace(/\s/g, '-' ); %>
+                      <div class="card leader-card" id="<%= driver2Id %>" draggable="true" data-role="leader"
+                        data-empid="<%= driver2 %>" data-empname="<%= driver2Name %>"
+                        title="<%= driver2Name %> ⏺ <%= driver2 %>" style="cursor: grab; background-color: #365e3d;">
+                        <%= driver2Name %>
+                      </div>
+                      <% } %>
+                  </td>
+                  
+              <% if (car.value===1) { %>
+                 <td style="font-size: 24px;" data-qeyd="صيانة">صيانة</td>
+                <% } else { %>
+                
+                  <% if (tash4el=="نقل اموال" ) { %>
+
+                    <td data-qeyd="<%= car.status || '' %>">
+                      <select name="restriction" class="restriction-dropdown"
+                        style="font-weight: bold; padding: 4px; width: 100%;">
+
+                        <option value="" disabled <%=!car.status ? 'selected' : '' %>>اختر</option>
+
+                        <% for (let x=0; x < fleetOpsArray.length; x++) { const optionValue=fleetOpsArray[x]; const
+                          isSelected=(car.status===optionValue || (!car.status && optionValue==="نقل أموال (يومي)" ))
+                          ? 'selected' : '' ; %>
+                          <option value="<%= optionValue %>" <%=isSelected %>><%= optionValue %>
+                          </option>
+                          <% } %>
+                      </select>
+                    </td>
+                  
+
+                    <% } else { %>
+                      <td style="font-size: 24px;" data-qeyd="<%= tash4el %>">
+                        <%= tash4el %>
+                      </td>
+                      <% } %>
+                        <% } %>
+
+                          <td>
+                            <input type="text" name="notes" value="<%= car.notes || '' %>" class="notes-input"
+                              style="width: 100%; padding: 4px; font-weight: bold;" data-car="<%= carCode %>">
+                          </td>
+            </tr>
+            <% } %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="emp_data" style="height: calc(100vh - 40px); display: flex; gap: 10px;">
+      <!-- السائقين المتاحين -->
+      <div id="leadersBox"
+        style="background-color: hsl(131, 27%, 75%); padding: 10px; border-radius: 8px; width: 300px; overflow-y: auto;">
+        <h3 style="text-align: center;">السائقين المتاحين (<span id="leaderCount">
+            <%= presentDrivers.length %>
+          </span>)</h3>
+        <input type="text" id="filterPresentInput" placeholder="بحث بالاسم أو الكود"
+          style="margin-bottom: 10px; width: 100%; padding: 5px; font-size: 16px;">
+
+        <% presentDrivers.forEach(function(driver) { const
+          trimmedName=driver.employee_name.trim().split(' ').slice(0, 3).join(' ');
+         const cardId = "card-" + trimmedName.replace(/\s/g, ' -'); %>
+          <div class="card leader-card" id="<%= cardId %>"
+            title="<%= driver.employee_name %> ⏺ <%= driver.employee_id %>" draggable="true" data-role="leader"
+            data-empid="<%= driver.employee_id %>" data-empname="<%= driver.employee_name %>">
+            <span>
+              <%= trimmedName %>
+            </span>
+          </div>
+          <% }); %>
+      </div>
+
+      <!-- السائقين الغير متاحين -->
+      <div id="absentBox"
+        style="background-color: hsl(0, 27%, 75%); padding: 10px; border-radius: 8px; width: 300px; overflow-y: auto;">
+        <h3 style="text-align: center;">السائقين الغير متاحين (<span id="absentCount">
+            <%= absentDrivers.length %>
+          </span>)</h3>
+        <input type="text" id="filterAbsentInput" placeholder="بحث بالاسم أو الكود"
+          style="margin-bottom: 10px; width: 100%; padding: 5px; font-size: 16px;">
+        <% absentDrivers.forEach(function(driver) { const
+          trimmedName=driver.employee_name.trim().split(' ').slice(0, 3).join(' ');
+    %>
+      <div class="card specialist-card"
+           style="cursor: not-allowed; opacity: 0.6;"
+           title="<%= driver.employee_name %> ⏺ <%= driver.employee_id %>">
+        <span><%= trimmedName %></span>
+      </div>
+    <% }); %>
+  </div>
+</div>
+
+<script>
+  function addFilter(inputId, containerId) {
+    const input = document.getElementById(inputId);
+    const container = document.getElementById(containerId);
+    input.addEventListener("input", function () {
+      const search = this.value.trim().toLowerCase();
+      const cards = container.querySelectorAll(".card");
+      cards.forEach(card => {
+        const nameText = card.textContent.trim().toLowerCase();
+        const titleText = card.title?.toLowerCase() || "";
+        const match = nameText.includes(search) || titleText.includes(search);
+        card.style.display = match ? "flex" : "none";
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    addFilter("filterPresentInput", "leadersBox");
+    addFilter("filterAbsentInput", "absentBox");
+
+    document.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("dragstart", function (e) {
+        e.dataTransfer.setData("text", this.id);
+      });
+    });
+
+    document.querySelectorAll("#myTable td").forEach(cell => {
+      cell.addEventListener("dragover", e => {
+        e.preventDefault();
+      });
+
+      cell.addEventListener("drop", function (e) {
+        e.preventDefault();
+
+        const cardId = e.dataTransfer.getData("text");
+        const dragged = document.getElementById(cardId);
+        if (!dragged) return;
+
+        const name = dragged.textContent.trim();
+        const columnIndex = cell.cellIndex;
+
+        if (columnIndex !== 1 && columnIndex !== 2) {
+          alert("لا يمكنك إسقاط السائق إلا في عمود سائق 1 أو سائق 2.");
+          return;
+        }
+
+        // ✅ ممنوع إسقاط سائق في العمود 2 إذا كان العمود 1 فاضي
+        if (columnIndex === 2) {
+          const row = cell.parentElement;
+          const driver1Cell = row.cells[1];
+          const hasDriver1 = driver1Cell.querySelector(".card");
+          if (!hasDriver1) {
+            alert("لا يمكنك تعيين سائق 2 قبل تعيين سائق 1.");
+            return;
+          }
+        }
+
+        const isAlreadyAssigned = Array.from(document.querySelectorAll("#myTable td .card"))
+          .some(card => card.textContent.trim() === name && card.id !== cardId);
+
+        if (isAlreadyAssigned) {
+          alert("هذا الاسم مستخدم بالفعل في الجدول.");
+          return;
+        }
+
+        if (cell.querySelector(".card")) {
+          alert("هذه الخانة مشغولة.");
+          return;
+        }
+
+        cell.innerHTML = "";
+        cell.appendChild(dragged);
+        updateCounts();
+      });
+    });
+
+    const leadersBox = document.getElementById("leadersBox");
+
+    leadersBox.addEventListener("dragover", function (e) {
+      e.preventDefault();
+    });
+
+    leadersBox.addEventListener("drop", function (e) {
+      e.preventDefault();
+
+      const cardId = e.dataTransfer.getData("text");
+      const dragged = document.getElementById(cardId);
+      if (!dragged) return;
+
+      const parentTd = dragged.closest("td");
+      if (parentTd) parentTd.innerHTML = "";
+
+      dragged.classList.remove("driver-card");
+      dragged.classList.add("leader-card");
+      dragged.setAttribute("data-role", "leader");
+      dragged.style.backgroundColor = "";
+      dragged.title = dragged.dataset.empname + " ⏺ " + dragged.dataset.empid;
+
+      leadersBox.appendChild(dragged);
+      updateCounts();
+    });
+
+    function updateCounts() {
+      const leaderCount = document.querySelectorAll("#leadersBox .card").length;
+      const absentCount = document.querySelectorAll("#absentBox .card").length;
+      document.getElementById("leaderCount").textContent = leaderCount;
+      document.getElementById("absentCount").textContent = absentCount;
+    }
+
+    updateCounts();
+  });
+</script>
+
+
+
+
+<form id="tashghela" action="/taeen_drivers" method="POST">
+  <input type="hidden" name="driverAssignments" id="driverAssignmentsInput">
+  <input type="hidden" name="user_name_up" id="user_name_up" value="<%= user_data.user %>">
+
+  <div style="position: fixed; right: 80px; top: 70px; display: flex; gap: 10px; align-items: center;">
+  <input type="date" id="date_up" name="date_up" value="<%= dateUpp %>" placeholder="التاريخ"
+    style="text-align: center; font-size: 20px; width: 170px;" required autocomplete="off" />
+
+  <select id="departmentFilter" class="departmentFilter" name="departmentFilter" style="padding: 4px;">
+  <option value="" <%= !filter_data || !filter_data.taeen_filter ? 'selected' : '' %>>كل الإدارات</option>
+  <% 
+    const departments = [...new Set(result.map(c => c.department).filter(Boolean))]; 
+    departments.forEach(dep => { 
+  %>
+    <option value="<%= dep %>" <%= (filter_data && filter_data.taeen_filter === dep) ? 'selected' : '' %>><%= dep %></option>
+  <% }) %>
+</select>
+
+
+  <!-- ✅ عداد السيارات (مودرن UI) -->
+<div id="carsCounter">
+
+  <div class="counter-card total" data-type="total">
+    <div class="counter-title">إجمالي</div>
+    <div class="counter-value" id="count-total">0</div>
+  </div>
+
+  <div class="counter-card maintenance" data-type="maintenance">
+    <div class="counter-title">صيانة</div>
+    <div class="counter-value" id="count-maintenance">0</div>
+  </div>
+
+  <div class="counter-card others" data-type="others">
+    <div class="counter-title">تشغيل</div>
+    <div class="counter-value" id="count-others">0</div>
+  </div>
+
+  <div class="counter-card naql" data-type="نقل أموال (يومي)">
+    <div class="counter-title">(يومي)</div>
+    <div class="counter-value" id="count-naql">0</div>
+  </div>
+
+  <!-- ✅ كروت التشغيل مفصلة -->
+  <div class="counter-card atm" data-type="ATM">
+    <div class="counter-title">ATM</div>
+    <div class="counter-value" id="count-atm">0</div>
+  </div>
+
+  <div class="counter-card ehtyati" data-type="إحتياطى">
+    <div class="counter-title">إحتياطى</div>
+    <div class="counter-value" id="count-ehtyati">0</div>
+  </div>
+
+  <div class="counter-card aswan" data-type="أسوان">
+    <div class="counter-title">أسوان</div>
+    <div class="counter-value" id="count-aswan">0</div>
+  </div>
+
+  <div class="counter-card ibag" data-type="إيباج">
+    <div class="counter-title">إيباج</div>
+    <div class="counter-value" id="count-ibag">0</div>
+  </div>
+
+  <div class="counter-card safar" data-type="سفر">
+    <div class="counter-title">سفر</div>
+    <div class="counter-value" id="count-safar">0</div>
+  </div>
+
+  <div class="counter-card ehtyati-travel" data-type="إحتياطى سفر">
+    <div class="counter-title" style="line-height: 15px;">إحتياطى سفر</div>
+    <div class="counter-value" id="count-ehtyati-travel">0</div>
+  </div>
+
+  <div class="counter-card shalateen" data-type="شلاتين">
+    <div class="counter-title">شلاتين</div>
+    <div class="counter-value" id="count-shalateen">0</div>
+  </div>
+
+  <div class="counter-card zm-atm" data-type="ضم ATM">
+    <div class="counter-title">ضم ATM</div>
+    <div class="counter-value" id="count-zm-atm">0</div>
+  </div>
+
+  <div class="counter-card mohasana" data-type="محصنة">
+    <div class="counter-title">محصنة</div>
+    <div class="counter-value" id="count-mohasana">0</div>
+  </div>
+
+  <div class="counter-card masai" data-type="مسائي">
+    <div class="counter-title">مسائي</div>
+    <div class="counter-value" id="count-masai">0</div>
+  </div>
+
+</div>
+
+
+<!-- ✅ Popup Modal -->
+<!-- الخلفية -->
+<div class="car-list-overlay" id="carOverlay" onclick="closePopup()"></div>
+
+<!-- البوب اب -->
+<div class="car-list-popup" id="carPopup">
+  <h3 style="margin-bottom: 10px;">🚗 السيارات</h3>
+  <ul id="carList" style="list-style: none; padding: 0; margin: 0;"></ul>
+  <button type="button" onclick="closePopup()" 
+    style="margin-top: 15px; padding: 8px 16px; background:#365e3d; color:#fff; border:none; border-radius:8px; cursor:pointer;">
+    إغلاق
+  </button>
+</div>
+
+
+
+</div>
+
+
+      <div class="submit-button" style="position: fixed; left: 40px; top: 50px;">
+        <button type="submit" id="sub_one1">حــفــظ</button>
+      </div>
+      </form>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const filter = document.getElementById("departmentFilter");
+    const rows = document.querySelectorAll("#myTable tbody tr");
+
+    function updateCounter() {
+      let total = 0, maintenance = 0, others = 0;
+
+      const subCounts = {
+        "ATM": 0, "إحتياطى": 0, "إحتياطى سفر": 0, "أسوان": 0,
+        "إيباج": 0, "سفر": 0, "شلاتين": 0, "ضم ATM": 0,
+        "محصنة": 0, "مسائي": 0, "نقل أموال (يومي)": 0
+      };
+
+      rows.forEach(row => {
+        if (row.style.display !== "none") {
+          total++;
+          const qeydCell = row.querySelector("td[data-qeyd]");
+          const qeydValue = qeydCell ? qeydCell.dataset.qeyd.trim() : "";
+
+          if (qeydValue === "صيانة" || qeydValue === "بدون سائق") {
+            maintenance++;
+          } else {
+            others++;
+            if (subCounts.hasOwnProperty(qeydValue)) subCounts[qeydValue]++;
+          }
+        }
+      });
+
+      document.getElementById("count-total").textContent = total;
+      document.getElementById("count-maintenance").textContent = maintenance;
+      document.getElementById("count-others").textContent = others;
+
+      document.getElementById("count-atm").textContent = subCounts["ATM"];
+      document.getElementById("count-ehtyati").textContent = subCounts["إحتياطى"];
+      document.getElementById("count-ehtyati-travel").textContent = subCounts["إحتياطى سفر"];
+      document.getElementById("count-aswan").textContent = subCounts["أسوان"];
+      document.getElementById("count-ibag").textContent = subCounts["إيباج"];
+      document.getElementById("count-safar").textContent = subCounts["سفر"];
+      document.getElementById("count-shalateen").textContent = subCounts["شلاتين"];
+      document.getElementById("count-zm-atm").textContent = subCounts["ضم ATM"];
+      document.getElementById("count-mohasana").textContent = subCounts["محصنة"];
+      document.getElementById("count-masai").textContent = subCounts["مسائي"];
+      document.getElementById("count-naql").textContent = subCounts["نقل أموال (يومي)"];
+    }
+
+    function applyFilter() {
+      const selectedDep = filter.value;
+      rows.forEach(row => {
+        const dep = row.dataset.department || "";
+        row.style.display = !selectedDep || dep === selectedDep ? "" : "none";
+      });
+      updateCounter();
+    }
+
+    applyFilter();
+    filter.addEventListener("change", applyFilter);
+
+    // ✅ إظهار السيارات عند الضغط على الكارت
+    document.querySelectorAll(".counter-card").forEach(card => {
+      card.addEventListener("click", function (e) {
+        e.stopPropagation(); // مهم علشان مايقفلش البوب أب فورًا
+
+        const type = this.querySelector(".counter-title").textContent.trim();
+        let cars = [];
+
+        rows.forEach(row => {
+          if (row.style.display !== "none") {
+            const qeydCell = row.querySelector("td[data-qeyd]");
+            const qeydValue = qeydCell ? qeydCell.dataset.qeyd.trim() : "";
+            const carNumber = row.cells[0].textContent.trim();
+
+            if (
+              (type === "إجمالي") ||
+              (type === "صيانة" && (qeydValue === "صيانة" || qeydValue === "بدون سائق")) ||
+              (type === "تشغيل" && !(qeydValue === "صيانة" || qeydValue === "بدون سائق")) ||
+              (type === qeydValue)
+            ) {
+              if (carNumber) cars.push(carNumber);
+            }
+          }
+        });
+
+        const list = document.getElementById('carList');
+        list.innerHTML = cars.length
+          ? cars.map(c => `<li style="padding:5px; border-bottom:1px solid #eee;">🚘 ${c}</li>`).join('')
+          : '<li style="color:#888;">لا توجد سيارات</li>';
+
+        document.getElementById("carOverlay").style.display = "block";
+        document.getElementById("carPopup").style.display = "block";
+      });
+    });
+
+    // ✅ وقف الانتشار داخل البوب أب
+    document.getElementById("carPopup").addEventListener("click", e => {
+      e.stopPropagation();
+    });
+
+  });
+</script>
+
+
+
+<script>
+  function closePopup() {
+    document.getElementById("carPopup").style.display = "none";
+    document.getElementById("carOverlay").style.display = "none";
+  }
+</script>
+
+
+
+
+
+
+
+      <script>
+        // دالة جديدة لجمع بيانات السائقين
+        function collectDriverAssignments() {
+  const rows = document.querySelectorAll("#myTable tbody tr");
+  const assignments = [];
+
+  rows.forEach(row => {
+    const cells = row.querySelectorAll("td");
+
+    const carCode = cells[0]?.textContent.trim();
+    const driver1Card = cells[1]?.querySelector(".card");
+    const driver2Card = cells[2]?.querySelector(".card");
+    const restrictionSelect = cells[3]?.querySelector("select");
+    const restrictionText = cells[3]?.textContent.trim();
+    const notesInput = cells[4]?.querySelector("input");
+
+    // 🟢 ناخد الـ department من data-attribute (تضيفه في الصف مثلاً <tr data-department="نقل أموال">)
+    const department = row.dataset.department || "";
+
+    let status = "";
+    if (restrictionText === "صيانة" && department === "نقل اموال") {
+      status = "صيانة";
+    } else if (restrictionSelect) {
+      status = restrictionSelect.value || "";
+    }
+
+    const assignment = {
+      car_code: carCode,
+      driver1_code: driver1Card ? driver1Card.dataset.empid : "",
+      driver2_code: driver2Card ? driver2Card.dataset.empid : "",
+      status: status,
+      notes: notesInput ? notesInput.value.trim() : ""
+    };
+
+    assignments.push(assignment);
+  });
+
+  document.getElementById("driverAssignmentsInput").value = JSON.stringify(assignments);
+}
+
+
+
+
+        document.addEventListener("DOMContentLoaded", function () {
+          const form = document.getElementById("tashghela");
+
+          form.addEventListener("submit", function (e) {
+            e.preventDefault(); // وقف الإرسال
+
+            // فك الفلتر مؤقتًا
+  document.querySelectorAll("#myTable tbody tr").forEach(row => row.style.display = "");
+  
+            collectDriverAssignments(); // جمع البيانات
+
+            const hiddenInput = document.getElementById("driverAssignmentsInput");
+            try {
+              const parsed = JSON.parse(hiddenInput.value);
+              if (parsed.length === 0) {
+                alert("لا يوجد بيانات لإرسالها");
+                return;
+              }
+            } catch (err) {
+              alert("حدث خطأ في تجهيز البيانات");
+              return;
+            }
+
+            this.submit(); // إرسال النموذج
+          });
+        });
+      </script>
+
+
+
+
+
+
+      <!-- ============================== ============================== ============================== -->
+      <!-- ============================== ============================== ============================== -->
+
+    </div>
+
+
+  </div>
+
+  <script>
+
+    function extractTableData() {
+      // Get the table element
+      const table = document.getElementById(' myTable'); // Initialize an empty array to store table data const
+      tableData = []; // Loop through each row in the tbody const rows=table.querySelectorAll('tbody tr');
+      rows.forEach(row => {
+        const rowData = [];
+
+        // Loop through each cell in the current row
+        const cells = row.querySelectorAll('td');
+
+        cells.forEach((cell, index) => {
+          // Skip the second column (index 1)
+          if (index === 1) return;
+
+          // Check if the cell contains an input (for checkbox)
+          const checkbox = cell.querySelector('input[type="checkbox"]');
+
+          if (checkbox) {
+            // If there is a checkbox, push '1' for checked, '0' for unchecked
+            rowData.push(checkbox.checked ? 1 : 0);
+          } else {
+            // Otherwise, push the text content of the cell
+            rowData.push(cell.textContent.trim());
+          }
+        });
+
+        // Push the row data into the tableData array
+        tableData.push(rowData);
+      });
+
+      return tableData;
+    }
+
+    document.getElementById('tashghela').addEventListener('submit', function (event) {
+      event.preventDefault(); // Prevent the default form submission
+
+      // Extract the table data
+      const tableDataArray = extractTableData();
+
+      // Convert the array to a JSON string
+      const jsonData = JSON.stringify(tableDataArray);
+
+      // Find the hidden input field and set its value to the JSON data
+      document.getElementById('tableDataInput').value = jsonData;
+
+      // Now submit the form with the JSON data
+      this.submit();
+    });
+
+  </script>
+
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+    let navigation = document.querySelector('.navigation');
+    let toggle = document.querySelector('.toggle');
+    let mains = document.querySelector('.main');
+    toggle.onclick = function () {
+      navigation.classList.toggle('active');
+      mains.classList.toggle('active');
+    }  
+  </script>
+
+
+
+  <script>
+    let list = document.querySelectorAll('.list');
+    for (let i = 0; i < list.length; i++) {
+      list[i].onclick = function () {
+        let j = 0;
+        while (j < list.length) {
+          list[j++].className = 'list';
+        }
+        list[i].className = 'list active';
+      }
+    }
+  </script>
+
+  <script>
+
+    var elem = document.documentElement;
+    function openFullscreen() {
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.webkitRequestFullscreen) { /* Safari */
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) { /* IE11 */
+        elem.msRequestFullscreen();
+      }
+    }
+
+    function closeFullscreen() {
+      if (document.exitFullscreen) {
+
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) { /* Safari */
+        document.webkitExitFullscreen();
+      } else if (document.msExitFullscreen) { /* IE11 */
+        document.msExitFullscreen();
+      }
+    }
+  </script>
+
+  <script>
+
+    let fullscreen = document.querySelectorAll('.fullscreen');
+    for (let i = 0; i < fullscreen.length; i++) {
+      fullscreen[i].onclick = function () {
+        let j = 0;
+        while (j < fullscreen.length) {
+          fullscreen[j++].className = 'fullscreen';
+        }
+        fullscreen[i].className = 'fullscreen active';
+      }
+    }
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var today = new Date(`<%= dateUpp %>`);
+
+      var dateString = today.toISOString().split('T')[0];
+      document.getElementById('date_up').value = dateString; // ✨ استخدم القيمة مباشرة
+
+      var options = { year: 'numeric', month: 'long', day: 'numeric' };
+      var todayString = today.toLocaleDateString('ar-EG', options);
+      document.getElementById('currentDate').textContent = todayString;
+
+      var formElements = document.querySelectorAll('.form-group select, .form-group input');
+      formElements.forEach(function (element, index) {
+        element.addEventListener('change', function () {
+          if (index < formElements.length - 1) {
+            formElements[index + 1].focus();
+          }
+        });
+      });
+
+      // Flatpickr هيقرأ القيمة اللي جوه input تلقائيًا
+      flatpickr("#date_up", {
+        enableTime: false,
+        // dateFormat: "y-m-d",
+        minDate: "today",
+        // "disable": [
+        //   function (date) {
+        //     return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+        //   }
+        // ],
+        locale: {
+          firstDayOfWeek: 0
+        }
+      });
+    });
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const dateInput = document.getElementById("date_up");
+
+      dateInput.addEventListener("change", function () {
+        const selectedDate = this.value;
+        if (selectedDate) {
+          // إعادة تحميل الصفحة مع التاريخ في GET
+          window.location.href = `/taeen_drivers?date_up=${selectedDate}`;
+        }
+      });
+    });
+  </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1197 @@
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إضافة عامل جديد</title>
+  <link rel="stylesheet" type="text/css" href="https://pola:6060/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <!--  Flatpickr  -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/flatpickr.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.2.3/themes/dark.css">
+
+
+  <style>
+
+.autocomplete-list {
+  position: absolute;
+  /* border: 1px solid #ccc; */
+  background-color: white;
+  z-index: 9999;
+  max-height: 150px;
+  overflow-y: auto;
+  width: 16%;
+  font-size: 18px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.autocomplete-item {
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.autocomplete-item:hover {
+  background-color: #eee;
+}
+
+.error-message {
+  color: darkred;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+
+      #sub_one:disabled {
+    background-color: #ccc !important; /* رمادي */
+    cursor: not-allowed;
+    color: #666; /* لون النص أفتح */
+    border: 1px solid #aaa;
+  }
+
+  /* #sub_one:not(:disabled) {
+    background-color: #007bff; 
+    color: white;
+    cursor: pointer;
+  } */
+  
+      .error-msg {
+    color: red;
+    font-size: 14px;
+    display: none;
+    position: absolute;
+    top: 92px;
+    right: 12px;
+  }
+
+  .error-msg2 {
+    color: red;
+    font-size: 14px;
+    display: none;
+    position: absolute;
+    top: 442px;
+    right: 290px;
+  }
+
+    .form-grid0 {
+      display: grid;
+      grid-template-columns: 204px 204px 410px;
+      gap: 5px;
+    }
+
+    .form-grid00 {
+      display: grid;
+      grid-template-columns: 170px;
+      gap: 5px;
+    }
+
+    .form-grid000 {
+      display: grid;
+      grid-template-columns: 200px 200px 200px;
+      gap: 5px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 413px 413px;
+      gap: 5px;
+    }
+
+    .form-gridd {
+      display: grid;
+      grid-template-columns: 204px 204px 204px 204px ;
+      gap: 5px;
+    }
+
+    .form-grid2 {
+      display: grid;
+      grid-template-columns: 170px 100px 200px 170px 170px;
+      gap: 5px;
+    }
+
+    .form-grid3 {
+      display: grid;
+      grid-template-columns: 170px 170px 480px;
+      gap: 5px;
+    }
+
+    .form-grid4 {
+      display: grid;
+      grid-template-columns: 204px 204px 204px 204px;
+      gap: 5px;
+    }
+
+    .form-grid5 {
+      display: grid;
+      grid-template-columns: 210px 210px 210px 170px;
+      gap: 5px;
+    }
+
+    .form-grid6 {
+      display: grid;
+      grid-template-columns: 170px 150px 170px 155px 150px;
+      gap: 5px;
+    }
+
+    .filters {
+      margin: 10px 0 10px 0;
+    }
+
+    .export-btns {
+      direction: ltr;
+      position: fixed;
+      left: 10px;
+      margin-top: 40px;
+    }
+
+    .export-btns button {
+      margin-right: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: #f9f9f9;
+    }
+
+    th,
+    td {
+      border: 1px solid #d8d8d8;
+      padding: 12px 8px;
+      text-align: center;
+      /* ← توسيط أفقي */
+      vertical-align: middle;
+      /* ← توسيط رأسي */
+      /* background-color: white; */
+      font-size: 16px;
+    }
+
+    th {
+      background-color: #dbdbdb;
+      color: #333;
+      font-weight: bold;
+    }
+
+
+    tbody tr:hover {
+      background-color: #ececec;
+    }
+
+    .filter-select {
+      width: 100%;
+      padding: 4px;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .edit-btn,
+    .edit-btn2,
+    .edit-btn3 {
+      border: none;
+      cursor: pointer;
+      font-size: 1.3em;
+      vertical-align: middle;
+    }
+
+    .edit-btn {
+      color: black;
+    }
+
+    .edit-btn2 {
+      color: red;
+      padding-right: 10px;
+    }
+
+    .edit-btn3 {
+      color: green;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 20;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.7);
+      /* padding-top: 10%; */
+    }
+
+    .modal-content {
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      margin: 5% auto;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 1600px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+    }
+
+    /* البحث والفلترة أعلى الجدول */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 15px;
+      margin-top: 10px;
+      justify-content: flex-end;
+    }
+
+    .filter-bar input[type="text"],
+    .filter-bar select {
+      padding: 6px 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      min-width: 160px;
+    }
+  </style>
+
+
+
+</head>
+
+<body>
+
+  <div class="navigation">
+    <div class="toggle"></div>
+    <ul>
+
+      <li class="list active">
+        <a href="">
+          <span class="icon"><ion-icon name="person-add-outline"></ion-icon></span>
+          <span class="title">إضافة عامل</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/employees">
+          <span class="icon"><ion-icon name="people-outline"></ion-icon></span>
+          <span class="title">العاملين</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/remove_emp">
+          <span class="icon"><ion-icon name="person-remove-outline"></ion-icon></span>
+          <span class="title">استبعاد عامل</span>
+        </a>
+      </li>
+
+      <li class="list">
+        <a href="/hr_data_edit">
+          <span class="icon"><ion-icon src="/icons/grid.svg"></ion-icon></span>
+          <span class="title">بيانات</span>
+        </a>
+      </li>
+
+
+      <li class="list">
+        <form action="/login" class="action_btnn1" method="get">
+          <a href="/login">
+
+            <span class="icon"><ion-icon src="/icons/log-out-outline.svg"></ion-icon></span>
+            <span class="title">خروج</span>
+            <input class="textx160" type="number" value="1" id="logout_val" name="logout_val" />
+
+          </a>
+        </form>
+      </li>
+
+    </ul>
+
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <h1>إضافة عامل جديد</h1>
+
+      <div class="headerTitle">
+        <h1 class="h1" style="left: 150px;">
+          <%= user_data.user %>
+        </h1>
+      </div>
+
+      <span class="title" style="left: 150px;">
+
+
+
+        <ion-icon name="person-circle"></ion-icon>
+        <a href="/home" style="text-decoration:none">
+          <ion-icon name="home"></ion-icon>
+        </a>
+
+      </span>
+      <img style=" position: absolute; height: 30px; top: 20px; left: 20px; " src="\logo2.png"
+        style="text-decoration:none">
+
+    </div>
+
+
+
+    <form name="main_ops-form" action="/add_emp" class="action_btnn1" method="POST">
+
+      <input type="text" name="validation_test" id="validation_test" style="display: none;" value="0" />
+      <input type="text" name="user_name" style="display: none;" value="<%= user_data.user %>" />
+
+      <div class="form-contain" style="max-width: 850px; ">
+
+        <div class="form-grid0" style="margin-bottom: 5px;">
+          <div class="form-group">
+            <label for="emp_code">كود العامل <span style="color: darkred; font-weight: bolder;">*</span></label>
+            
+<input type="text"
+       id="emp_code"
+       name="emp_code"
+       placeholder="كود العامل"
+       required
+       autocomplete="off"
+       oninput="checkEmployeeCode(); autoSelectGovernorateFromEmpCode();"
+       onkeypress="return event.charCode >= 48 && event.charCode <= 57" />
+<div id="emp_code_error" class="error-msg"></div>
+          </div>
+
+                    <div class="form-group">
+            <label for="hiring_date">تاريخ التعيين <span style="color: darkred; font-weight: bolder;">*</span></label>
+            <input type='date' id="hiring_date" name="hiring_date" placeholder="تاريخ التعيين"
+              style="text-align: center; font-size: 20px; width: 204px;" required autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="">ملاحظات</label>
+            <input type="text" name="notes" style="width: 410px;" id=""
+              onfocusout="mainBankValidation_mainBank()" placeholder="ملاحظات" autocomplete="off" />
+          </div>
+<!-- 
+          <div class="form-group">
+            <label for="">الاسم (تقديمات)</label>
+            <input type="text" name="taq_name" style="width: 400px;" id=""
+              onfocusout="mainBankValidation_mainBank()" onkeypress="return /^[\u0621-\u064A\s]+$/.test(event.key)" placeholder="الاسم (تقديمات)" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="">الرقم القومي (تقديمات)</label>
+            <input type="text" name="taq_id" style="width: 215px;" id=""
+              onfocusout="mainBankValidation_mainBank()" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="الرقم القومي (تقديمات)" autocomplete="off" />
+          </div> -->
+
+        </div>
+      </div>
+
+      <div class="form-contain" style="max-width: 850px;">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="name">الاسم <span style="color: darkred; font-weight: bolder;">*</span></label>
+            <input type="text" name="name" style="width: 413px;" id="name"
+              onfocusout="mainBankValidation_mainBank()" onkeypress="return /^[\u0621-\u064A\s]+$/.test(event.key)" placeholder="الاسم" required autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="name_eng" style="margin-right: 355px;"><span style="color: darkred; font-weight: bolder;">*</span> Name</label>
+            <input type="text" name="name_eng" style="width: 413px;" id="name_eng" dir="ltr" onkeypress="return /^[a-zA-Z\s]+$/.test(event.key)"
+              onfocusout="mainBankValidation_mainBank()" placeholder="Name" required autocomplete="off" />
+          </div>
+        </div>
+          <div class="form-gridd">
+
+          <div class="form-group" id="tarkh" disabled-days="0, 6">
+            <label for="branch">الفرع <span style="color: darkred; font-weight: bolder;">*</span></label>
+            <select type="text"  name="branch" id="branch" style=" width: 204px;"
+              onfocusout="mainBankValidation_mainBank()" required autocomplete="off">
+              <option value="" disabled selected>اختر الفرع</option>
+                  <%data_Lists.forEach(data_List=> {%>
+                    <% for( i=0; i < data_List.company_branches.length; i++){ %>
+                      <option value="<%= data_List.company_branches[i] %>"><%= data_List.company_branches[i] %></option>
+                      <%}%>
+                        <%})%>
+                  </select>
+          </div>
+
+          <div class="form-group" id="tarkh" disabled-days="0, 6">
+            <label for="department">الإدارة <span style="color: darkred; font-weight: bolder;">*</span></label>
+            <select type="text" list="department_up00" name="department" id="department" style=" width: 204px;"
+              onfocusout="mainBankValidation_mainBank()" required autocomplete="off" >
+              <option value="" disabled selected>اختر الإدارة</option>
+                  <%data_Lists.forEach(data_List=> {%>
+                    <% for( i=0; i < data_List.department.length; i++){ %>
+                      <option value="<%= data_List.department[i] %>"><%= data_List.department[i] %></option>
+                      <%}%>
+                        <%})%>
+                  </select>
+            <datalist id="department_up00">
+
+                <option value="">
+                  
+                </option>
+
+            </datalist>
+          </div>
+
+          <div class="form-group" id="tarkh" disabled-days="0, 6">
+            <label for="sub_department">القسم <span style="color: darkred; font-weight: bolder;">*</span></label>
+            <select type="text" list="sub_department_up00" name="sub_department" id="sub_department" style=" width: 204px;"
+              onfocusout="mainBankValidation_mainBank()" required autocomplete="off">
+              <option value="" disabled selected>اختر القسم</option>
+                  <%data_Lists.forEach(data_List=> {%>
+                    <% for( i=0; i < data_List.sub_department.length; i++){ %>
+                      <option value="<%= data_List.sub_department[i] %>"><%= data_List.sub_department[i] %></option>
+                      <%}%>
+                        <%})%>
+                  </select>
+            <datalist id="sub_department_up00">
+
+                <option value="">
+                  
+                </option>
+
+            </datalist>
+          </div>
+
+          <div class="form-group" id="tarkh" disabled-days="0, 6">
+            <label for="employee_title">الوظيفة <span style="color: darkred; font-weight: bolder;">*</span></label>
+            <input type="text" name="employee_title" id="employee_title"
+    style="width: 100%;" placeholder="اختر الوظيفة" required autocomplete="off"
+    oninput="filterJobTitles(this)" onfocus="filterJobTitles(this)" onblur="hideSuggestionsDelayed()" />
+
+  <div id="title_suggestions" class="autocomplete-list"></div>
+  <div id="title_error" class="error-message"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-contain" style=" max-width: 850px;">
+
+        <div class="form-grid2" style="margin-bottom: 5px;">
+
+          <div class="form-group">
+  <label for="birth_date">تاريخ الميلاد <span style="color: darkred; font-weight: bolder;">*</span></label>
+  <input type="date" id="birth_date" name="birth_date" placeholder="تاريخ الميلاد"
+    style="text-align: center; font-size: 20px; width: 170px;" required autocomplete="off" 
+    onchange="calculateAge()" />
+</div>
+
+<div class="form-group">
+  <label for="age">السن <span style="color: darkred; font-weight: bolder;">*</span></label>
+  <input type="text" name="age" style="width: 100px; text-align: center;" id="age"
+    onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+    placeholder="السن" required autocomplete="off" readonly disabled />
+</div>
+
+<div class="form-group">
+  <label for="na_id">الرقم القومي <span style="color: darkred; font-weight: bolder;">*</span></label>
+  <input type="text"
+       id="na_id"
+       name="na_id"
+       placeholder="الرقم القومي"
+       required
+       autocomplete="off"
+       maxlength="14"
+       oninput="validateNationalID()"
+       onkeypress="return event.charCode >= 48 && event.charCode <= 57" />
+<div id="na_id_error" class="error-msg2"></div>
+</div>
+
+
+
+          <div class="form-group">
+            <label for="na_id_end">تاريخ إنتهاء البطاقة</label>
+            <input type='date' id="na_id_end" name="na_id_end" placeholder="تاريخ التعيين"
+              style="text-align: center; font-size: 20px; width: 170px;" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="license_date">تاريخ إنتهاء ترخيص القيادة</label>
+            <input type='date' id="license_date" name="license_date" placeholder="تاريخ إنتهاء ترخيص القيادة"
+              style="text-align: center; font-size: 20px; width: 170px;" autocomplete="off" />
+          </div>
+
+        </div>
+
+        <div class="form-grid3" style="margin-bottom: 5px;">
+          <div class="form-group">
+            <label for="birth_governorate">محافظة الميلاد</label>
+            <select type="text" name="birth_governorate" style="width: 170px; text-align: center;" id="birth_governorate"
+              onfocusout="mainBankValidation_mainBank()" autocomplete="off"> 
+              <option value="" disabled selected>اختر المحافظة</option>
+              <% for (let i=0; i < GovernoratesNames.length; i++) { %>
+                <option value="<%= GovernoratesNames[i] %>"><%= GovernoratesNames[i] %></option>
+                  <% } %>
+                  </select>
+          </div>
+
+          <div class="form-group">
+            <label for="governorate2">محافظة السكن</label>
+            <select type="text" name="governorate2" style="width: 170px; text-align: center;" id="governorate2"
+              onfocusout="mainBankValidation_mainBank()" autocomplete="off" >
+              <option value="" disabled selected>اختر المحافظة</option>
+              <% for (let i=0; i < GovernoratesNames.length; i++) { %>
+                <option value="<%= GovernoratesNames[i] %>"><%= GovernoratesNames[i] %></option>
+                  <% } %>
+                  </select>
+          </div>
+
+          <div class="form-group">
+            <label for="address">العنوان <span style="color: darkred; font-weight: bolder;">*</span></label>
+            <input type="text" name="address" style="width: 480px; text-align: center;" id="address"
+              onfocusout="mainBankValidation_mainBank()" placeholder="العنوان" required autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="form-grid4" style="margin-bottom: 5px;">
+          <div class="form-group">
+            <label for="phone">رقم الهاتف <span style="color: darkred; font-weight: bolder;">*</span></label>
+            <input type="text" name="phone" style="width: 204px; text-align: center;" id="phone" onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+              onfocusout="mainBankValidation_mainBank()" placeholder="رقم الهاتف" required autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="phone2">رقم هاتف الطوارئ</label>
+            <input type="text" name="phone2" style="width: 204px; text-align: center;" id="phone2" onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+              onfocusout="mainBankValidation_mainBank()" placeholder="رقم هاتف الطوارئ" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="marital_status">الحالة الإجتماعية</label>
+            <select type="text" name="marital_status" style="width: 204px; text-align: center;" id="marital_status"
+              onfocusout="mainBankValidation_mainBank()" placeholder="الحالة الإجتماعية" autocomplete="off" >
+              <option value="" selected disabled>اختر</option>
+              <option value="أعزب">أعزب</option>
+                <option value="متزوج">متزوج</option>
+                <option value="مطلق">مطلق</option>
+                <option value="أرمل">أرمل</option>
+                <option value="منفصل">منفصل</option>
+                <option value="خاطب">خاطب</option>
+                  </select>
+          </div>
+
+          <div class="form-group">
+            <label for="religion">الديانة</label>
+            <select type="text" name="religion" style="width: 204px; text-align: center;" id="religion"
+              onfocusout="mainBankValidation_mainBank()" autocomplete="off">
+              <option value="" selected disabled>اختر</option>
+                <option value="مسلم">مسلم</option>
+                <option value="مسيحي">مسيحي</option>
+                  </select>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="form-contain" style=" position: absolute; max-width: 850px; top: -20px; right: 870px;">
+
+        <div class="form-grid5" style="margin-bottom: 5px;">
+
+          <div class="form-group">
+            <label for="qualification1">المؤهل الدراسي</label>
+            <input type="text" name="qualification1" style="width: 210px; text-align: center;" id="qualification1" onkeypress="return /^[\u0621-\u064A\s]+$/.test(event.key)"
+              onfocusout="mainBankValidation_mainBank()" placeholder="المؤهل الدراسي" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="authority1">القسم / الشعبة</label>
+            <input type="text" name="authority1" style="width: 210px; text-align: center;" id="authority1" onkeypress="return /^[\u0621-\u064A\s]+$/.test(event.key)"
+              onfocusout="mainBankValidation_mainBank()" placeholder="القسم / الشعبة" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="department1">جهة الحصول</label>
+            <input type="text" name="department1" style="width: 210px; text-align: center;" id="department1" onkeypress="return /^[\u0621-\u064A\s]+$/.test(event.key)"
+              onfocusout="mainBankValidation_mainBank()" placeholder="جهة الحصول" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="date1">تاريخ المؤهل</label>
+            <input type='date' id="date1" name="date1" placeholder="تاريخ المؤهل"
+              style="text-align: center; font-size: 20px; width: 170px;" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="qualification2">مؤهلات اخرى</label>
+            <input type="text" name="qualification2" style="width: 210px; text-align: center;" id="qualification2" onkeypress="return /^[\u0621-\u064A\s]+$/.test(event.key)"
+              onfocusout="mainBankValidation_mainBank()" placeholder="مؤهلات اخرى" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="department2">القسم / الشعبة</label>
+            <input type="text" name="department2" style="width: 210px; text-align: center;" id="department2" onkeypress="return /^[\u0621-\u064A\s]+$/.test(event.key)"
+              onfocusout="mainBankValidation_mainBank()" placeholder="القسم / الشعبة" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="authority2">جهة الحصول</label>
+            <input type="text" name="authority2" style="width: 210px; text-align: center;" id="authority2" onkeypress="return /^[\u0621-\u064A\s]+$/.test(event.key)"
+              onfocusout="mainBankValidation_mainBank()" placeholder="جهة الحصول" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="date2">تاريخ المؤهل</label>
+            <input type='date' id="date2" name="date2" placeholder="تاريخ المؤهل"
+              style="text-align: center; font-size: 20px; width: 170px;" autocomplete="off" />
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="form-contain" style=" position: absolute; top:200px; max-width: 850px; right: 870px;">
+
+        <div class="form-grid000" style="margin-bottom: 5px;">
+          <div class="form-group">
+            <label for="ssn">الرقم التأميني</label>
+            <input type="text" name="ssn" style="width: 200px; text-align: center;" id="ssn" onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+              onfocusout="mainBankValidation_mainBank()" placeholder="الرقم التأميني" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="profession">المهنة</label>
+            <input type="text" name="profession" style="width: 200px; text-align: center;" id="profession"
+              onfocusout="mainBankValidation_mainBank()" placeholder="المهنة" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="profession_code">كود المهنة</label>
+            <input type="text" name="profession_code" style="width: 200px; text-align: center;" id="profession_code" onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+              onfocusout="mainBankValidation_mainBank()" placeholder="كود المهنة" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="total_wage">الأجر الشامل</label>
+            <input type="text" name="total_wage" style="width: 200px; text-align: center;" id="total_wage" onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+              onfocusout="mainBankValidation_mainBank()" placeholder="الأجر الشامل" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="subscription_wage">أجر الاشتراك</label>
+            <input type="text" name="subscription_wage" style="width: 200px; text-align: center;" id="subscription_wage" onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+              onfocusout="mainBankValidation_mainBank()" placeholder="أجر الاشتراك" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="basic_wage">الأجر الأساسي</label>
+            <input type="text" name="basic_wage" style="width: 200px; text-align: center;" id="basic_wage" onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+              onfocusout="mainBankValidation_mainBank()" placeholder="الأجر الأساسي" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="company_share">حصة الشركة</label>
+            <input type="text" name="company_share" style="width: 200px; text-align: center;" id="company_share" onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46"
+              onfocusout="mainBankValidation_mainBank()" placeholder="حصة الشركة" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="employee_share">حصة العامل</label>
+            <input type="text" name="employee_share" style="width: 200px; text-align: center;" id="employee_share" onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46"
+              onfocusout="mainBankValidation_mainBank()" placeholder="حصة العامل" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="incentive">الحافز</label>
+            <input type="text" name="incentive" style="width: 200px; text-align: center;" id="incentive" onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+              onfocusout="mainBankValidation_mainBank()" placeholder="الحافز" autocomplete="off" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-contain" style=" position: absolute; top:205px; max-width: 850px; right: 1515px;">
+
+        <div class="form-grid00" style="margin-bottom: 5px;">
+          <div class="form-group">
+            <label for="conscription_Status">الموقف من التجنيد</label>
+            <select type="text" name="conscription_Status" style="width: 170px; text-align: center;" id="conscription_Status"
+              onfocusout="mainBankValidation_mainBank()" autocomplete="off">
+              <option value="" selected disabled>اختر</option>
+              <option value="إعفاء نهائي">إعفاء نهائي</option>
+                <option value="إعفاء مؤقت">إعفاء مؤقت</option>
+                <option value="تأجيل">تأجيل</option>
+                <option value="أدى الخدمة">أدى الخدمة</option>
+                <option value="التخلف عن التجنيد">التخلف عن التجنيد</option>
+                <option value="التجنيد كضابط">التجنيد كضابط</option>
+                <option value="ازدواج الجنسية">ازدواج الجنسية</option>
+                  </select>
+          </div>
+
+          <div class="form-group">
+            <label for="update_date">تاريخ التحديث</label>
+            <input type='date' id="update_date" name="update_date" placeholder="تاريخ التحديث"
+              style="text-align: center; font-size: 20px; width: 170px;" autocomplete="off" />
+          </div>
+
+          <div class="form-group" style="padding-right: 40px;">
+            <label for="reserve_officer">ظابط احتياط</label>
+            <input type="checkbox" name="reserve_officer" style="width: 80px; transform: scale(0.6);" id="reserve_officer"
+              onfocusout="mainBankValidation_mainBank()" placeholder="ظابط احتياط" autocomplete="off" />
+          </div>
+
+        </div>
+      </div>
+
+      <div class="form-contain" style=" position: absolute; max-width: 850px; top: 510px; right: 870px;">
+
+        <div class="form-grid6" style="margin-bottom: 5px;">
+
+          <div class="form-group">
+            <label for="weapon_license">رخصة السلاح</label>
+            <input type="text" name="weapon_license" style="width: 170px; text-align: center;" id="weapon_license"
+              onfocusout="mainBankValidation_mainBank()" placeholder="رخصة السلاح" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="expiry_Date">تاريخ إنتهاء الرخصة</label>
+            <input type='date' id="expiry_Date" name="expiry_Date" placeholder="تاريخ إنتهاء الرخصة"
+              style="text-align: center; font-size: 20px; width: 150px;" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="rank">الرتبة</label>
+            <input type="text" name="rank" style="width: 170px; text-align: center;" id="rank" onkeypress="return /^[\u0621-\u064A\s]+$/.test(event.key)"
+              onfocusout="mainBankValidation_mainBank()" placeholder="الرتبة" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="mozawla" style="padding-right: 20px;">مزاولة المهنة</label>
+            <input type="checkbox" name="mozawla" style="width: 120px; transform: scale(0.6); text-align: center;" id="mozawla"
+              onfocusout="mainBankValidation_mainBank()" placeholder="مزاولة المهنة" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="retirement_date">تاريخ الاحالة للمعاش</label>
+            <input type='date' id="retirement_date" name="retirement_date" placeholder="تاريخ الاحالة للمعاش للظباط"
+              style="text-align: center; font-size: 20px; width: 150px;" autocomplete="off" />
+          </div>
+
+
+        </div>
+
+      </div>
+
+      <div class="submit-button" style="position: absolute; top: 640px;">
+        <button type="submit" id="sub_one" style="width: 1710px; height: 60px;" disabled>إضافة عامل جديد</button>
+      </div>
+
+  </form>
+  </div>
+
+
+
+  </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var today = new Date();
+      var dateString = today.toISOString().split('T')[0];
+      document.getElementById('license_date_up').value = dateString;
+      // document.getElementById('deliveryDate').value = dateString;
+
+      var options = { year: 'numeric', month: 'long', day: 'numeric' };
+      var todayString = today.toLocaleDateString('ar-EG', options);
+      document.getElementById('currentDate').textContent = todayString;
+
+      var formElements = document.querySelectorAll('.form-group select, .form-group input');
+      formElements.forEach(function (element, index) {
+        element.addEventListener('change', function () {
+          if (index < formElements.length - 1) {
+            formElements[index + 1].focus();
+          }
+        });
+      });
+
+    });
+
+    $("#license_date_up").flatpickr({
+      enableTime: false,
+      // dateFormat: "y-m-d",
+      minDate: "today",
+      "disable": [
+        function (date) {
+          return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+        }
+      ],
+      "locale": {
+        "firstDayOfWeek": 0 // set start day of week to Monday
+      }
+    });
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var today = new Date();
+      var dateString = today.toISOString().split('T')[0];
+      document.getElementById('hiring_date').value = dateString;
+      // document.getElementById('deliveryDate').value = dateString;
+
+      var options = { year: 'numeric', month: 'long', day: 'numeric' };
+      var todayString = today.toLocaleDateString('ar-EG', options);
+      document.getElementById('currentDate').textContent = todayString;
+
+      var formElements = document.querySelectorAll('.form-group select, .form-group input');
+      formElements.forEach(function (element, index) {
+        element.addEventListener('change', function () {
+          if (index < formElements.length - 1) {
+            formElements[index + 1].focus();
+          }
+        });
+      });
+
+    });
+
+    $("#hiring_date").flatpickr({
+      enableTime: false,
+      // dateFormat: "y-m-d",
+      // minDate: "today",
+      // "disable": [
+      //   function (date) {
+      //     return (date.getDay() === 5 || date.getDay() === 6);  // disable weekends
+      //   }
+      // ],
+      "locale": {
+        "firstDayOfWeek": 0 // set start day of week to Monday
+      }
+    });
+  </script>
+
+
+  <script>
+    document.getElementById("shipmentType").onchange = function () {
+      var xt = document.getElementById("shipmentType").value;
+      if (xt == "يومي") {
+        document.getElementById("mosana").style.visibility = "hidden";
+      } else {
+        document.getElementById("mosana").style.visibility = "visible";
+      };
+    };
+  </script>
+
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+    let navigation = document.querySelector('.navigation');
+    let toggle = document.querySelector('.toggle');
+    let mains = document.querySelector('.main');
+    toggle.onclick = function () {
+      navigation.classList.toggle('active');
+      mains.classList.toggle('active');
+    }  
+  </script>
+
+
+
+  <script>
+    let list = document.querySelectorAll('.list');
+    for (let i = 0; i < list.length; i++) {
+      list[i].onclick = function () {
+        let j = 0;
+        while (j < list.length) {
+          list[j++].className = 'list';
+        }
+        list[i].className = 'list active';
+      }
+    }
+  </script>
+
+  <script>
+
+    var elem = document.documentElement;
+    function openFullscreen() {
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.webkitRequestFullscreen) { /* Safari */
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) { /* IE11 */
+        elem.msRequestFullscreen();
+      }
+    }
+
+    function closeFullscreen() {
+      if (document.exitFullscreen) {
+
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) { /* Safari */
+        document.webkitExitFullscreen();
+      } else if (document.msExitFullscreen) { /* IE11 */
+        document.msExitFullscreen();
+      }
+    }
+  </script>
+
+  <script>
+
+    let fullscreen = document.querySelectorAll('.fullscreen');
+    for (let i = 0; i < fullscreen.length; i++) {
+      fullscreen[i].onclick = function () {
+        let j = 0;
+        while (j < fullscreen.length) {
+          fullscreen[j++].className = 'fullscreen';
+        }
+        fullscreen[i].className = 'fullscreen active';
+      }
+    }
+  </script>
+
+  <script>
+
+    function search_click() {
+      var num = 'hello';
+      document.getElementById("demo").innerHTML = num;
+    }
+
+  </script>
+
+  <script>
+    function getVal() {
+      let val1 = document.getElementById('projectId').value;
+      let val2 = document.getElementById('contractId').value;
+      let val3 = document.getElementById('contractorId').value;
+
+      console.log(val1 + val2 + val3);
+    }
+  </script>
+
+
+
+  <script>
+
+    // var x = 50;
+    var x = document.getElementById("logout_val").value;
+    console.log(x);
+
+  </script>
+
+
+  <script>
+    document.getElementById("shipmentType_edit").onchange = function () {
+      var xt = document.getElementById("shipmentType_edit").value;
+      if (xt == "يومي") {
+        document.getElementById("mosana_edit00").style.visibility = "hidden";
+      } else {
+        document.getElementById("mosana_edit00").style.visibility = "visible";
+      };
+    };
+
+  </script>
+
+<script>
+  const employeeIdsRaw = <%- JSON.stringify(employeeIds) %>;
+  const employeeNaIds = <%- JSON.stringify(employeeNaIds) %>;
+
+  const employeeIds = employeeIdsRaw.map(code => code.substring(2));
+
+  function calculateAge() {
+    const birthInput = document.getElementById("birth_date").value;
+    const ageInput = document.getElementById("age");
+    if (birthInput) {
+      const birthDate = new Date(birthInput);
+      const today = new Date();
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const m = today.getMonth() - birthDate.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+      }
+      ageInput.value = age;
+    }
+  }
+
+  function validateNationalID() {
+    const input = document.getElementById("na_id");
+    const errorDiv = document.getElementById("na_id_error");
+    const enteredID = input.value.trim();
+    const birthInput = document.getElementById("birth_date");
+
+    errorDiv.style.display = "none";
+
+    // تحقق من التكرار والطول
+    if (enteredID.length !== 14 || employeeNaIds.includes(enteredID)) {
+      errorDiv.textContent = "⚠️ هذا الرقم القومي موجود بالفعل أو غير صالح.";
+      errorDiv.style.display = "block";
+      input.classList.add("input-error");
+      checkFormValidity();
+      return;
+    } else {
+      input.classList.remove("input-error");
+    }
+
+    // استخراج تاريخ الميلاد من الرقم القومي
+    const centuryCode = enteredID.substring(0, 1);
+    const year = parseInt(enteredID.substring(1, 3));
+    const month = parseInt(enteredID.substring(3, 5));
+    const day = parseInt(enteredID.substring(5, 7));
+
+    let fullYear;
+    if (centuryCode === "2") {
+      fullYear = 1900 + year;
+    } else if (centuryCode === "3") {
+      fullYear = 2000 + year;
+    } else {
+      alert("الرقم القومي يحتوي على رمز قرن غير صحيح.");
+      return;
+    }
+
+    const nationalDOB = new Date(fullYear, month - 1, day); // بدون +1
+    const formattedDOB = nationalDOB.toISOString().split("T")[0];
+
+    // تعبئة أو التحقق من تاريخ الميلاد
+    if (!birthInput.value) {
+      birthInput.value = formattedDOB;
+      calculateAge();
+    } else if (birthInput.value !== formattedDOB) {
+      alert("⚠️ تاريخ الميلاد " + birthInput.value + " لا يتطابق مع الرقم القومي (" + formattedDOB + ").");
+    }
+
+    checkFormValidity();
+  }
+
+  function checkEmployeeCode() {
+    const input = document.getElementById("emp_code");
+    const errorMsg = document.getElementById("emp_code_error");
+    const enteredCode = input.value.trim();
+
+    errorMsg.style.display = "none";
+
+    if (!enteredCode || enteredCode.length <= 2) {
+      input.classList.add("input-error");
+      checkFormValidity();
+      return;
+    }
+
+    const trimmedCode = enteredCode.substring(2);
+
+    if (employeeIds.includes(trimmedCode)) {
+      errorMsg.textContent = "⚠️ هذا الكود موجود بالفعل، يرجى إدخال كود مختلف.";
+      errorMsg.style.display = "block";
+      input.classList.add("input-error");
+    } else {
+      input.classList.remove("input-error");
+    }
+
+    checkFormValidity();
+  }
+
+  function checkFormValidity() {
+    const empCodeInput = document.getElementById("emp_code")?.value.trim();
+    const naId = document.getElementById("na_id").value.trim();
+
+    const trimmedEmpCode = empCodeInput && empCodeInput.length > 2 ? empCodeInput.substring(2) : '';
+    const empCodeValid = trimmedEmpCode && !employeeIds.includes(trimmedEmpCode);
+    const naIdValid = naId.length === 14 && !employeeNaIds.includes(naId);
+
+    const submitBtn = document.getElementById("sub_one");
+    if (submitBtn) {
+      submitBtn.disabled = !(empCodeValid && naIdValid);
+    }
+  }
+</script>
+
+
+<script>
+  const codeToGovernorate = {
+    "01": "المهندسين",
+    "02": "طنطا",
+    "03": "اسيوط",
+    "04": "اكتوبر",
+    "05": "الاسكندرية",
+    "06": "بورسعيد"
+  };
+
+  function autoSelectGovernorateFromEmpCode() {
+    const empCodeInput = document.getElementById("emp_code");
+    const branchSelect = document.getElementById("branch");
+
+    const enteredCode = empCodeInput.value.trim();
+
+    if (enteredCode.length >= 2) {
+      const prefix = enteredCode.substring(0, 2);
+      const targetBranch = codeToGovernorate[prefix];
+
+      if (targetBranch) {
+        let found = false;
+        for (let i = 0; i < branchSelect.options.length; i++) {
+          const option = branchSelect.options[i];
+          if (option.value.trim() === targetBranch.trim()) {
+            branchSelect.selectedIndex = i;
+            found = true;
+            break;
+          }
+        }
+
+        if (!found) {
+          branchSelect.selectedIndex = 0; // fallback
+        }
+
+      } else {
+        branchSelect.selectedIndex = 0;
+      }
+
+    } else {
+      branchSelect.selectedIndex = 0;
+    }
+  }
+</script>
+
+
+<script>
+  // متغير يستخدم لإخفاء الاقتراحات بعد التأخير
+  let hideTimer;
+
+  const job_titles_data = <%- JSON.stringify(
+    data_Lists.flatMap(list => list.employee_titles)
+  ) %>;
+
+  function filterJobTitles(input) {
+    clearTimeout(hideTimer);
+    const value = input.value.trim();
+    const suggestionBox = document.getElementById('title_suggestions');
+    suggestionBox.innerHTML = '';
+
+    const matched = job_titles_data.filter(title =>
+      value === '' || title.includes(value)
+    );
+
+    matched.forEach(title => {
+      const item = document.createElement('div');
+      item.className = 'autocomplete-item';
+      item.textContent = title;
+      item.onclick = () => {
+        input.value = title;
+        suggestionBox.innerHTML = '';
+        clearJobError();
+      };
+      suggestionBox.appendChild(item);
+    });
+  }
+
+  function hideSuggestionsDelayed() {
+    hideTimer = setTimeout(() => {
+      document.getElementById('title_suggestions').innerHTML = '';
+    }, 200);
+  }
+
+  function clearJobError() {
+    document.getElementById('title_error').textContent = '';
+  }
+</script>
+
+
+
+
+
+</body>
+
+</html>
