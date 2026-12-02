@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 mongoose.set("strictQuery", false);
 
-mongoose.connect('mongodb://192.168.9.141:27017/egycash', (err) =>{ 
+mongoose.connect(process.env.MONGODB_URI, (err) =>{ // set MONGODB_URI on the server; never in git
   if (err) {
     console.log(err)
   } else {
