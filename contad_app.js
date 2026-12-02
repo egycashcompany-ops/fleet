@@ -49,7 +49,7 @@ app.set('view engine', 'ejs');
 
 // Session Configuration
 app.use(session({
-  secret: 'your-secret-key', // Replace with your secret key
+  secret: process.env.SESSION_SECRET || require('crypto').randomBytes(32).toString('hex'), // set SESSION_SECRET on the server; never in git
   resave: false,
   saveUninitialized: true,
   cookie: { secure: false } // Set to true if using HTTPS
@@ -62,8 +62,8 @@ app.use(session({
 
 // Load SSL certificates
 const sslOptions = {
-  key: fs.readFileSync('key.pem'),
-  cert: fs.readFileSync('cert.pem')
+  key: fs.readFileSync(process.env.TLS_KEY_PATH || 'key.pem'), // the key file lives on the server only; never in git
+  cert: fs.readFileSync(process.env.TLS_CERT_PATH || 'cert.pem')
 };
 
 // Start HTTPS server

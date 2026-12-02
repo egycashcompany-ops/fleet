@@ -1,1 +1,13 @@
 node_modules/
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.rar
+*.zip
+*.7z
+*.xlsx
+*.xls
+*.csv
+.vscode/
